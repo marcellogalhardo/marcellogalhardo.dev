@@ -1,5 +1,6 @@
 ---
 title: "About"
+layout: "about"
 draft: false
 cover:
   image: "/images/kotlinconf-2026.jpg"

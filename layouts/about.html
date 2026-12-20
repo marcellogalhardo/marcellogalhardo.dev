@@ -1,0 +1,128 @@
+{{- define "main" }}
+<article class="page-article">
+    <div class="container">
+        <header class="article-header">
+            <h1>{{ .Title }}</h1>
+            <p class="page-lead">Android Software Engineer in London · AndroidX · Kotlin Multiplatform</p>
+        </header>
+
+        {{- with .Params.cover.image }}
+        <figure class="about-cover">
+            <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" />
+            {{- with $.Params.cover.caption }}
+            <figcaption>{{ . }}</figcaption>
+            {{- end }}
+        </figure>
+        {{- end }}
+
+        <div class="prose md-content">
+            <p>
+                I am an Android Software Engineer on the <a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">AndroidX team</a> at <a href="https://www.linkedin.com/company/google" target="_blank" rel="noopener">Google</a> in London, bringing Kotlin Multiplatform support to some of the most widely used Android libraries.
+            </p>
+            <p>
+                I have been building software professionally since 2012, starting in web and backend, moving through desktop, and focusing on Android. Along the way, I have gone from small teams to large engineering organisations building apps used by millions across more than 20 countries.
+            </p>
+            <p>
+                I am also a moderator of <a href="https://androiddevbr.org" target="_blank" rel="noopener">Android Dev BR</a>, the largest network of Android developers in Brazil. You can browse my <a href="{{ "/talks/" | relURL }}">talks</a> or check my <a href="{{ "/uses/" | relURL }}">uses</a> page for the software and hardware I work with.
+            </p>
+        </div>
+
+        <section class="about-section">
+            <h2 class="mono-heading">Experience</h2>
+            <div class="entry-list">
+                <div class="exp-row">
+                    <span class="entry-date">2022 – Now</span>
+                    <span class="entry-title"><strong>Google</strong> · Android Software Engineer (AndroidX: Lifecycle, ViewModel, SavedState, Navigation; prev. Large Screens)</span>
+                    <span class="entry-time">London</span>
+                </div>
+                <div class="exp-row">
+                    <span class="entry-date">2021 – 2022</span>
+                    <span class="entry-title"><strong>Phunware</strong> · Software Engineering Consultant</span>
+                    <span class="entry-time">Remote</span>
+                </div>
+                <div class="exp-row">
+                    <span class="entry-date">2021</span>
+                    <span class="entry-title"><strong>Delivery Hero</strong> · Staff Software Engineer (Android Developer Experience)</span>
+                    <span class="entry-time">Berlin</span>
+                </div>
+                <div class="exp-row">
+                    <span class="entry-date">2019 – 2021</span>
+                    <span class="entry-title"><strong>N26</strong> · Android Tech Lead &amp; Senior Android Engineer (Core Platform)</span>
+                    <span class="entry-time">Berlin</span>
+                </div>
+                <div class="exp-row">
+                    <span class="entry-date">2017 – 2019</span>
+                    <span class="entry-title"><strong>Quandoo</strong> · Senior Android Engineer</span>
+                    <span class="entry-time">Berlin</span>
+                </div>
+                <div class="exp-row">
+                    <span class="entry-date">2012 – 2017</span>
+                    <span class="entry-title"><strong>Earlier in Brazil</strong> · Concrete Solutions (Accenture), Mobicare, Alterdata, DIGICRIATIVA</span>
+                    <span class="entry-time">Rio de Janeiro</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2 class="mono-heading">Education</h2>
+            <div class="entry-list">
+                <div class="exp-row">
+                    <span class="entry-date">2014 – 2016</span>
+                    <span class="entry-title"><strong>MBA, Software Engineering</strong> · Federal University of Rio de Janeiro (UFRJ)</span>
+                    <span class="entry-time">Brazil</span>
+                </div>
+                <div class="exp-row">
+                    <span class="entry-date">2010 – 2014</span>
+                    <span class="entry-title"><strong>B.Sc., Computer Science</strong> · UNIFESO</span>
+                    <span class="entry-time">Brazil</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2 class="mono-heading">Community</h2>
+            <p class="brand-desc">
+                Moderator at <a class="inline-accent" href="https://androiddevbr.org" target="_blank" rel="noopener">Android Dev BR</a> since 2016, the largest network of Android developers in Brazil (3,000+ members across 15 time zones).
+            </p>
+            <figure class="about-cover" style="margin-bottom:0">
+                <img src="{{ "images/android-dev-br-droidcon-london.jpg" | relURL }}" alt="Android Dev BR community at Droidcon London" loading="lazy" />
+                <figcaption>Android Dev BR crew at Droidcon London</figcaption>
+            </figure>
+        </section>
+
+        <section class="about-section">
+            <h2 class="mono-heading">Connect</h2>
+            <div class="connect-grid">
+                <a class="connect-card" href="mailto:marcello@duck.com">
+                    <strong>Email</strong>
+                    <span>marcello@duck.com</span>
+                </a>
+                <a class="connect-card" href="https://bsky.app/profile/marcellogalhardo.dev" target="_blank" rel="noopener">
+                    <strong>Bluesky</strong>
+                    <span>@marcellogalhardo.dev</span>
+                </a>
+                <a class="connect-card" href="https://github.com/marcellogalhardo" target="_blank" rel="noopener">
+                    <strong>GitHub</strong>
+                    <span>@marcellogalhardo</span>
+                </a>
+                <a class="connect-card" href="https://www.linkedin.com/in/marcellogalhardo/" target="_blank" rel="noopener">
+                    <strong>LinkedIn</strong>
+                    <span>/in/marcellogalhardo</span>
+                </a>
+                <a class="connect-card" href="https://speakerdeck.com/marcellogalhardo" target="_blank" rel="noopener">
+                    <strong>SpeakerDeck</strong>
+                    <span>Talk slides</span>
+                </a>
+                <a class="connect-card" href="{{ "/uses/" | relURL }}">
+                    <strong>Uses</strong>
+                    <span>Hardware &amp; tools</span>
+                </a>
+            </div>
+        </section>
+
+        <aside class="disclaimer-box">
+            <strong>Disclaimer:</strong> Opinions expressed on this site are solely my own and do not express the views or opinions of my employer.
+        </aside>
+    </div>
+</article>
+{{- end }}
