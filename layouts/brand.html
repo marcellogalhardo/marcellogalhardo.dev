@@ -1,0 +1,135 @@
+{{- define "main" }}
+<section class="page-article">
+    <div class="container">
+        <header class="article-header">
+            <h1>Brand</h1>
+            <p class="page-lead">Minimal, code-first, stoic. Logos, palette, typography, and rights for conference organisers and media.</p>
+        </header>
+
+        <section class="brand-section">
+            <h2 class="mono-heading">01 · Marks &amp; Downloads</h2>
+            <p class="brand-desc">
+                The <code>&lt;|&gt;</code> mark pairs code brackets with a single upright stoic pillar: structured engineering, clarity, and restraint.
+            </p>
+            <div class="brand-grid">
+                <div class="brand-card">
+                    <div class="brand-preview brand-preview-light">
+                        <img src="{{ "brand/logo-wordmark-light.svg" | relURL }}" alt="Marcello Galhardo wordmark (light)" height="40" />
+                    </div>
+                    <div class="brand-card-body">
+                        <strong>Wordmark (Light)</strong>
+                        <div class="brand-dl">
+                            <a href="{{ "brand/logo-wordmark-light.svg" | relURL }}" download>SVG</a>
+                            <a href="{{ "brand/logo-wordmark-light.png" | relURL }}" download>PNG (1200px)</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-card">
+                    <div class="brand-preview brand-preview-dark">
+                        <img src="{{ "brand/logo-wordmark-dark.svg" | relURL }}" alt="Marcello Galhardo wordmark (dark)" height="40" />
+                    </div>
+                    <div class="brand-card-body">
+                        <strong>Wordmark (Dark)</strong>
+                        <div class="brand-dl">
+                            <a href="{{ "brand/logo-wordmark-dark.svg" | relURL }}" download>SVG</a>
+                            <a href="{{ "brand/logo-wordmark-dark.png" | relURL }}" download>PNG (1200px)</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-card">
+                    <div class="brand-preview brand-preview-light">
+                        <img src="{{ "brand/logo-mark-light.svg" | relURL }}" alt="Marcello Galhardo symbol mark" height="64" />
+                    </div>
+                    <div class="brand-card-body">
+                        <strong>Symbol Mark</strong>
+                        <div class="brand-dl">
+                            <a href="{{ "brand/logo-mark-light.svg" | relURL }}" download>Light SVG</a>
+                            <a href="{{ "brand/logo-mark-light-512.png" | relURL }}" download>Light PNG</a>
+                            <a href="{{ "brand/logo-mark-dark.svg" | relURL }}" download>Dark SVG</a>
+                            <a href="{{ "brand/logo-mark-dark-512.png" | relURL }}" download>Dark PNG</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-card">
+                    <div class="brand-preview brand-preview-light">
+                        <img src="{{ "brand/logo-tile-512.png" | relURL }}" alt="Marcello Galhardo social and favicon tile" height="68" />
+                    </div>
+                    <div class="brand-card-body">
+                        <strong>Social &amp; Favicon Tile</strong>
+                        <div class="brand-dl">
+                            <a href="{{ "favicon.svg" | relURL }}" download>SVG</a>
+                            <a href="{{ "brand/logo-tile-512.png" | relURL }}" download>PNG (512px)</a>
+                            <a href="{{ "apple-touch-icon.png" | relURL }}" download>PNG (180px)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="brand-section">
+            <h2 class="mono-heading">02 · Palette</h2>
+            <p class="brand-desc">Monochrome marble and obsidian grounded by a single muted stoic bronze accent.</p>
+            <div class="swatch-grid">
+                <div class="swatch-card">
+                    <div class="swatch-chip swatch-border" style="background:#f8f7f4"></div>
+                    <div class="swatch-meta"><strong>Marble</strong><code>#F8F7F4</code></div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-chip swatch-border" style="background:#f0eee9"></div>
+                    <div class="swatch-meta"><strong>Stone</strong><code>#F0EEE9</code></div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-chip" style="background:#141413"></div>
+                    <div class="swatch-meta"><strong>Ink</strong><code>#141413</code></div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-chip" style="background:#0f0f0e"></div>
+                    <div class="swatch-meta"><strong>Obsidian</strong><code>#0F0F0E</code></div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-chip" style="background:#7c633e"></div>
+                    <div class="swatch-meta"><strong>Bronze (Light)</strong><code>#7C633E</code></div>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-chip" style="background:#c2a574"></div>
+                    <div class="swatch-meta"><strong>Bronze (Dark)</strong><code>#C2A574</code></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="brand-section">
+            <h2 class="mono-heading">03 · Typography</h2>
+            <div class="brand-grid">
+                <div class="brand-card" style="padding:20px">
+                    <span class="type-demo-sans">Aa Bb Cc</span>
+                    <strong>Inter</strong>
+                    <p class="brand-desc" style="margin:6px 0 0">Primary prose, headings, and reading flow.</p>
+                </div>
+                <div class="brand-card" style="padding:20px">
+                    <span class="type-demo-mono">Aa Bb Cc</span>
+                    <strong>JetBrains Mono</strong>
+                    <p class="brand-desc" style="margin:6px 0 0">Code blocks, wordmark, metadata, and navigation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="rights" class="brand-section">
+            <h2 class="mono-heading">04 · Rights &amp; Attribution</h2>
+            <div class="prose">
+                <p>
+                    &copy; {{ now.Year }} Marcello Galhardo. All rights reserved. Original articles, talks, custom theme, photography, and brand assets on this site belong to Marcello Galhardo.
+                </p>
+                <p>
+                    Conference organisers, podcasts, and publications may use the logos and portrait assets on this page to credit or promote Marcello Galhardo without modification.
+                </p>
+                <p style="margin-bottom:0">
+                    Opinions expressed on this site are solely my own and do not represent the views of my employer.
+                </p>
+            </div>
+        </section>
+    </div>
+</section>
+{{- end }}

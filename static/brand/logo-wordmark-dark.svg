@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 44" fill="none">
+  <g transform="translate(2 2)">
+    <rect x="2" y="2" width="36" height="36" rx="8" stroke="#ecebe6" stroke-width="1.75"/>
+    <path d="M13.5 14L8.5 20L13.5 26" stroke="#ecebe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26.5 14L31.5 20L26.5 26" stroke="#ecebe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="20" y1="11.5" x2="20" y2="28.5" stroke="#c2a574" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="54" y="27" fill="#ecebe6" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="18" font-weight="600" letter-spacing="-0.4">Marcello Galhardo</text>
+</svg>
