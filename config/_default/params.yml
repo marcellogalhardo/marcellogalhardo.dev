@@ -7,7 +7,7 @@ ShowToc: false
 ShowBreadCrumbs: true
 ShowRssButtonInSectionTermList: true
 author: "Marcello Galhardo"
-description: "Android Software Engineer. Articles and talks on Kotlin, Kotlin Multiplatform, Jetpack Compose, and Android architecture."
+description: "Software Engineer. Articles and talks on Android, Kotlin, Kotlin Multiplatform, Jetpack Compose, and architecture."
 keywords:
   - Android
   - Kotlin
@@ -28,7 +28,7 @@ assets:
 
 homeInfoParams:
   Title: "Marcello Galhardo"
-  Content: "Android Software Engineer. Opinions are my own."
+  Content: "Software Engineer. Opinions are my own."
   ImageUrl: "https://avatars.githubusercontent.com/u/4348197?s=400&u=c27e3f938a61471e2eebc00d6c8ab8826b0af816&v=4"
 
 socialIcons:
