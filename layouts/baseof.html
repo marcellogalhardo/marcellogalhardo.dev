@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ if .IsHome }}{{ site.Title }} — Software Engineer{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <title>{{ if .IsHome }}{{ site.Title }} · Software Engineer{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
     {{- $desc := .Description | default .Summary | default site.Params.description | plainify | truncate 160 -}}
     <meta name="description" content="{{ $desc }}" />
     <meta name="author" content="{{ site.Params.author }}" />
@@ -76,12 +76,29 @@
                     </a>
                     {{- end }}
                 </nav>
+                <a class="header-search-mobile" href="{{ "/search/" | relURL }}" aria-label="Search" title="Search">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </a>
                 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
                     <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                     <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 </button>
+                <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+                    <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                    <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
             </div>
         </div>
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+            <div class="container container-wide mobile-nav-inner">
+                {{- range site.Menus.main }}
+                {{- $menuUrl := .URL | relURL }}
+                {{- $active := or (eq $.RelPermalink $menuUrl) (and (ne $menuUrl "/") (strings.HasPrefix $.RelPermalink $menuUrl)) }}
+                <a href="{{ $menuUrl }}" class="{{ if $active }}active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+                {{- end }}
+                <a href="{{ "/brand/" | relURL }}" class="{{ if strings.HasPrefix .RelPermalink ("/brand/" | relURL) }}active{{ end }}">Brand</a>
+            </div>
+        </nav>
     </header>
 
     <main id="main">
@@ -138,6 +155,27 @@
                 } else {
                     localStorage.setItem("theme-override", nextDark ? "dark" : "light");
                 }
+            });
+        }
+
+        var menuBtn = document.querySelector(".menu-toggle");
+        var mobileNav = document.getElementById("mobile-nav");
+        if (menuBtn && mobileNav) {
+            function setMenu(open) {
+                menuBtn.setAttribute("aria-expanded", String(open));
+                mobileNav.hidden = !open;
+            }
+            menuBtn.addEventListener("click", function () {
+                setMenu(mobileNav.hidden);
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && !mobileNav.hidden) setMenu(false);
+            });
+            document.addEventListener("click", function (e) {
+                if (!mobileNav.hidden && !e.target.closest(".site-header")) setMenu(false);
+            });
+            mobileNav.querySelectorAll("a").forEach(function (a) {
+                a.addEventListener("click", function () { setMenu(false); });
             });
         }
 
