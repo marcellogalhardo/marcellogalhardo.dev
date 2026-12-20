@@ -13,14 +13,18 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}" />
 
+    {{- $ogImage := (.Params.image | default "brand/logo-tile-512.png") | absURL -}}
     <meta property="og:site_name" content="{{ site.Title }}" />
     <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}" />
     <meta property="og:description" content="{{ $desc }}" />
     <meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}" />
     <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta property="og:image:alt" content="{{ site.Title }}" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}" />
     <meta name="twitter:description" content="{{ $desc }}" />
+    <meta name="twitter:image" content="{{ $ogImage }}" />
 
     {{- with .OutputFormats.Get "RSS" }}
     <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}" />
