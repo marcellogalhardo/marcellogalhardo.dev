@@ -220,6 +220,10 @@ a {
     background: var(--bg);
 }
 
+:root[data-theme="dark"] .hero-avatar {
+    filter: brightness(0.88) contrast(1.04);
+}
+
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
