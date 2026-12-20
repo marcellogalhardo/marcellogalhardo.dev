@@ -1,7 +1,7 @@
 ---
 title: "SavedStateContainer"
-date: 2026-12-20T00:00:00+00:00
-draft: true
+date: 2026-12-20T15:36:00Z
+draft: false
 tags: ["android", "kotlin", "kmp", "savedstate"]
 ---
 
