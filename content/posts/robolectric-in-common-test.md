@@ -11,6 +11,7 @@ tags:
   - android
   - kotlin
   - kmp
+  - testing
 ---
 
 Sharing tests across Kotlin Multiplatform (KMP) projects can be tricky when dealing with platform-specific APIs like Android's `Bundle`. `commonTest` on Android relies on the `androidTest` source set, which uses an empty `android.jar`, leading to test failures.

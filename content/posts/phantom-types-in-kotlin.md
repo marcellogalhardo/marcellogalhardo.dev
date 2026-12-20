@@ -2,7 +2,7 @@
 title: "Phantom Types in Kotlin"
 date: 2026-12-20T00:00:00+00:00
 draft: true
-tags: ["kotlin", "android"]
+tags: ["kotlin", "software-engineering"]
 ---
 
 A phantom type is a type parameter that appears in a class declaration but is never used in its properties or methods. Its only job is to give the compiler extra information so invalid states fail at compile time instead of runtime.

@@ -12,6 +12,7 @@ tags:
   - kotlin
   - kmp
   - compose
+  - lifecycle
 ---
 
 Lifecycle ViewModel [2.11.0-alpha02](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0-alpha02) introduces `rememberViewModelStoreOwner`, an API to scope `ViewModelStore` directly within the Compose hierarchy.

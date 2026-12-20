@@ -10,6 +10,8 @@ categories:
 tags:
   - android
   - kotlin
+  - testing
+  - software-engineering
 ---
 
 **Disclaimer:** It has been brought to my attention the title can be seen as clickbait. That wasn't my intention and I'm sorry. I wanted to reference the Fallout game series and the [No Mutants Allowed](https://www.nma-fallout.com/) community.
