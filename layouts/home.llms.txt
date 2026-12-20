@@ -24,6 +24,7 @@ Marcello Galhardo is a Software Engineer focused on Android, Jetpack, and Kotlin
 
 ## Links
 
+- Email: hi@marcellogalhardo.dev
 - GitHub: https://github.com/marcellogalhardo/
 - LinkedIn: https://www.linkedin.com/in/marcellogalhardo/
 - Bluesky: https://bsky.app/profile/marcellogalhardo.dev
