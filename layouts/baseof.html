@@ -111,7 +111,7 @@
 
     <footer class="site-footer">
         <div class="container container-wide footer-inner">
-            <p class="footer-copy"><a href="{{ "/brand/#rights" | relURL }}">&copy; {{ now.Year }} {{ site.Title }}</a> &middot; <a href="{{ "/brand/" | relURL }}">Brand</a></p>
+            <p class="footer-copy"><a href="{{ "/brand/#rights" | relURL }}">&copy; {{ now.Year }} {{ site.Title }}</a> &middot; <a href="{{ "/brand/" | relURL }}">Brand</a>{{- if site.Config.Services.GoogleAnalytics.ID }} &middot; <button type="button" class="footer-link-btn" id="cookie-settings-btn">Cookies</button>{{- end }}</p>
             <div class="footer-links">
                 <a href="mailto:marcello@duck.com" aria-label="Email" title="marcello@duck.com">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -140,6 +140,92 @@
             </div>
         </div>
     </footer>
+
+    {{- with site.Config.Services.GoogleAnalytics.ID }}
+    <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie preferences" aria-hidden="true">
+        <p class="cookie-banner-text">This site uses Google Analytics cookies to understand how visitors read and find articles.</p>
+        <p class="cookie-banner-status" id="cookie-status" hidden></p>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-btn cookie-btn-secondary" id="cookie-decline">Decline</button>
+            <button type="button" class="cookie-btn cookie-btn-primary" id="cookie-accept">Accept</button>
+        </div>
+    </aside>
+    <script>
+    (function () {
+        var gaId = {{ . | jsonify | safeJS }};
+        var isProd = {{ hugo.IsProduction }};
+        var key = "cookie_consent";
+        var banner = document.getElementById("cookie-banner");
+        var statusEl = document.getElementById("cookie-status");
+        var acceptBtn = document.getElementById("cookie-accept");
+        var declineBtn = document.getElementById("cookie-decline");
+        var settingsBtn = document.getElementById("cookie-settings-btn");
+        var loaded = false;
+
+        function setVisible(show) {
+            if (!banner) return;
+            banner.classList.toggle("is-visible", show);
+            banner.setAttribute("aria-hidden", show ? "false" : "true");
+        }
+
+        function getChoice() {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+
+        function updateStatus(choice) {
+            if (!statusEl) return;
+            if (choice === "granted" || choice === "denied") {
+                statusEl.textContent = "Current choice: " + (choice === "granted" ? "Analytics enabled" : "Analytics declined");
+                statusEl.hidden = false;
+            } else {
+                statusEl.hidden = true;
+            }
+        }
+
+        function loadGA() {
+            if (loaded || !isProd || !gaId) return;
+            window["ga-disable-" + gaId] = false;
+            loaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag("js", new Date());
+            window.gtag("config", gaId);
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
+            document.head.appendChild(s);
+        }
+
+        var choice = getChoice();
+        if (choice === "granted") {
+            loadGA();
+        } else if (choice !== "denied" && banner) {
+            requestAnimationFrame(function () { setVisible(true); });
+        }
+
+        if (acceptBtn) {
+            acceptBtn.addEventListener("click", function () {
+                try { localStorage.setItem(key, "granted"); } catch (e) {}
+                setVisible(false);
+                loadGA();
+            });
+        }
+        if (declineBtn) {
+            declineBtn.addEventListener("click", function () {
+                try { localStorage.setItem(key, "denied"); } catch (e) {}
+                if (gaId) window["ga-disable-" + gaId] = true;
+                setVisible(false);
+            });
+        }
+        if (settingsBtn && banner) {
+            settingsBtn.addEventListener("click", function () {
+                updateStatus(getChoice());
+                setVisible(true);
+            });
+        }
+    })();
+    </script>
+    {{- end }}
 
     <script>
     (function () {

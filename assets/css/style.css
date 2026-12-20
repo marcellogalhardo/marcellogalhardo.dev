@@ -1221,3 +1221,118 @@ input:focus-visible {
     .post-nav { grid-template-columns: 1fr; }
     .post-nav-next { text-align: left; }
 }
+
+/* Cookie consent banner */
+.footer-link-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.footer-link-btn:hover {
+    color: var(--ink);
+}
+
+.cookie-banner {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    max-width: 380px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.cookie-banner.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cookie-banner {
+        transition: none;
+        transform: none;
+    }
+}
+
+.cookie-banner-text {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+}
+
+.cookie-banner-status {
+    margin: -4px 0 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.cookie-banner-status[hidden] {
+    display: none;
+}
+
+.cookie-banner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.cookie-btn {
+    appearance: none;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cookie-btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+}
+
+.cookie-btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cookie-btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+}
+
+.cookie-btn-primary:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 520px) {
+    .cookie-banner {
+        left: 14px;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        max-width: none;
+    }
+}
