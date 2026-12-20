@@ -15,7 +15,7 @@ Today, I came across the term "Trampoline Activities". Although it's not an offi
 
 ## What are Trampoline Activities?
 
-A Trampoline Activity is an `Activity` that launches another activity and finishes itself. It may include conditional logic to determine which activity to launch or transforming the parameters before sending it to the next `Activity`.
+A Trampoline Activity is an `Activity` that launches another activity and finishes itself. It may include conditional logic to determine which activity to launch or transform the parameters before sending them to the next `Activity`.
 
 Here is an example: [Trampoline Activity](https://android.googlesource.com/platform/packages/apps/ManagedProvisioning/+/b949b1f/src/com/android/managedprovisioning/TrampolineActivity.java).
 
@@ -54,9 +54,9 @@ If you want a transparent `Activity`, consider using the `Translucent` theme ins
 
 ## When should you use a Trampoline Activity?
 
-Avoid using Trampoline Activities in every situation (or even better, use a [Single Activity](https://www.youtube.com/watch?v=2k8x8V77CrU)) and always consider alternative solutions before relying on them. However, there are some scenarios in which it can be helpful, including:
-* When you need to access Activity context APIs, from a different context.
-* When you want to transform or sanitize parameters, before passing them forward to the next Activity.
+Avoid using Trampoline Activities in every situation (or even better, use a [Single Activity](https://www.youtube.com/watch?v=2k8x8V77CrU)) and always consider alternative solutions before relying on them. However, there are some scenarios in which they can be helpful, including:
+* When you need to access Activity context APIs from a different context.
+* When you want to transform or sanitize parameters before passing them forward to the next Activity.
 * When you need to perform conditional routing logic between multiple activities.
 
 ---

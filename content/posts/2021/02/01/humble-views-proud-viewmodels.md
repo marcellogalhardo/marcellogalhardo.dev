@@ -12,7 +12,7 @@ tags:
 - kotlin
 ---
 
-The Android Community has long advocated that Activities and Fragments were views  -  but this perception has changed over time. For good. Let's dive deep into how to design views and view models, how they wire to a LifecycleOwner, and how this can positively impact your's app testability.
+The Android Community has long advocated that Activities and Fragments were views  -  but this perception has changed over time. For good. Let's dive deep into how to design views and view models, how they wire to a LifecycleOwner, and how this can positively impact your app's testability.
 
 ![Sign-Up Form](/images/2021/02/01/sign-up-form.png)
 
@@ -24,9 +24,9 @@ To better describe how to build humble views we will be developing an elementary
 
 # Views
 
-`View`s represent your UI. They can be written in code or, the most common way, using XML. Android views can not have a custom constructor as they must be created by the OS using reflection when inflating it from XML, during a configuration change, or process death.
+`View`s represent your UI. They can be written in code or, the most common way, using XML. Android views cannot have a custom constructor as they must be created by the OS using reflection when inflating them from XML, during a configuration change, or process death.
 
-`View`s should not be aware of your architecture decisions. If you use MVP, MVC, MVVM, or MVI is irrelevant for a well-designed view.
+`View`s should not be aware of your architecture decisions. Whether you use MVP, MVC, MVVM, or MVI is irrelevant for a well-designed view.
 
 `View`s are hard to test and require an Instrumentation or Robolectric environment, which makes them slow. For that reason, we might want our views to be a [Humble Object](https://martinfowler.com/bliki/HumbleObject.html).
 
@@ -70,11 +70,11 @@ class SignUpView @JvmOverloads constructor(
 
 #### What is going on with this ViewBinding?
 
-In my `View`'s XML root, I use a `<merge>` tag, and `ViewBinding` understands that: it provides me with an inflate function that attaches the view automatically to its parent.
+In my `View`s XML root, I use a `<merge>` tag, and `ViewBinding` understands that: it provides me with an inflate function that attaches the view automatically to its parent.
 
 # ViewModels
 
-`ViewModel`'s are a lightweight representation of your UI. The `ViewModel` is responsible for coordinating any user interaction to any business model required. It may offer a one or two-way binding to let those business models interact with the GUI.
+`ViewModel`s are a lightweight representation of your UI. The `ViewModel` is responsible for coordinating any user interaction to any business model required. It may offer a one or two-way binding to let those business models interact with the GUI.
 
 ```kotlin
 class SignUpViewModel(
@@ -124,25 +124,25 @@ class SignUpViewModel(
 }
 ```
 
-#### Why expose some flows as MutableStateFlow and others no?
+#### Why expose some flows as MutableStateFlow and others not?
 
 Each field has a different requirement: two-way or one-way binding.
 
-TextFields requires a two-way binding as we want to get updates when the user types a new content while preserving the ability to update its content whenever necessary. Exposing it as a `MutableStateFlow` allows us to move all sanitization logic to the view model (see `onSignUpClicked`) and ensure the View is as humble as possible.
+TextFields require a two-way binding as we want to get updates when the user types new content while preserving the ability to update its content whenever necessary. Exposing it as a `MutableStateFlow` allows us to move all sanitization logic to the view model (see `onSignUpClicked`) and ensure the View is as humble as possible.
 
-The sign-up button state requires a one-way binding (see `isSignUpEnabled`)  -  only the `ViewModel` can change its state based in a validation logic.
+The sign-up button state requires a one-way binding (see `isSignUpEnabled`)  -  only the `ViewModel` can change its state based on validation logic.
 
-#### Why not modeling my UI State as a single flow in the ViewModel?
+#### Why not model my UI State as a single flow in the ViewModel?
 
 The concepts here do not exclude a single view state, I believe they complement each other.
 
-You can easily keep your view humble while modeling UI State as a single object on top of the ViewModel. In this case, the `ViewModel` would be responsible for handling the unidirectional data flow and doing the required diffs between each state emission within your bindings to enforce your UI is not being updated without demand. Therefore, let your view humble allow you to keep it agnostic of how you handle state, architecture decisions, and it enable you to test your `ViewModel` and classes above it as a unit very closely of how it would behave in the real world with a GUI: remember, the `View` is humble!
+You can easily keep your view humble while modeling UI State as a single object on top of the ViewModel. In this case, the `ViewModel` would be responsible for handling the unidirectional data flow and doing the required diffs between each state emission within your bindings to enforce your UI is not being updated without demand. Therefore, keeping your view humble allows you to keep it agnostic of how you handle state and architecture decisions, and it enables you to test your `ViewModel` and classes above it as a unit very close to how it would behave in the real world with a GUI: remember, the `View` is humble!
 
-I will not cover these concepts here but for a better understanding of why you would like to model your UI State as a single sealed hierarchy and how to do it well, I highly recommend my friend's [Stojan Anastasov](https://twitter.com/s_anastasov) post about the subject: [Modeling UI State](https://lordraydenmk.github.io/2021/modelling-ui-state/).
+I will not cover these concepts here but for a better understanding of why you would like to model your UI State as a single sealed hierarchy and how to do it well, I highly recommend my friend [Stojan Anastasov](https://twitter.com/s_anastasov)'s post about the subject: [Modeling UI State](https://lordraydenmk.github.io/2021/modelling-ui-state/).
 
 # LifecycleOwner
 
-The UI Controller. Usually, a `Fragment` responsible for a section of the screen. A `LifecycleOwner` is responsible to wire up a `View` to a `ViewModel`, delegate callbacks from the Android OS, handle configuration changes and more.
+The UI Controller. Usually, a `Fragment` responsible for a section of the screen. A `LifecycleOwner` is responsible for wiring up a `View` to a `ViewModel`, delegate callbacks from the Android OS, handle configuration changes and more.
 
 ```kotlin
 class SignUpFragment : Fragment() {
@@ -236,19 +236,19 @@ class SignUpViewTest {
 
 # Conclusion
 
-It is relatively easy to see that `View`'s, in Android, are strongly tied to the concept of their functionality. Humble View's is a way to create a clear separation between them and the Android Framework aiming for scalability, readability, and maybe the most essential point, testing.
+It is relatively easy to see that `View`s, in Android, are strongly tied to the concept of their functionality. Humble Views is a way to create a clear separation between them and the Android Framework aiming for scalability, readability, and maybe the most essential point, testing.
 
-In this article, we applied Humble Object pattern and MVVM concepts to create the circumstances that would allow developers to test `View`'s and `ViewModel`'s with ease even when they are strongly tied conceptually. Additionally, understanding that the `LifecycleOwner` is not your `View` will help you to ensure your code is highly testable.
+In this article, we applied Humble Object pattern and MVVM concepts to create the circumstances that would allow developers to test `View`s and `ViewModel`s with ease even when they are strongly tied conceptually. Additionally, understanding that the `LifecycleOwner` is not your `View` will help you to ensure your code is highly testable.
 
-Other than testing, projects that use this approach can easily compose more complex `View`'s, and `ViewModel`'s, from smaller objects. Lastly, this approach fit with Jetpack's Compose: replace the `View` with a `@Composable` and reuse the `ViewModel`!
+Other than testing, projects that use this approach can easily compose more complex `View`s, and `ViewModel`s, from smaller objects. Lastly, this approach fits with Jetpack Compose: replace the `View` with a `@Composable` and reuse the `ViewModel`!
 
 **Happy Coding!** 😎
 
 # Helper functions & credits!
 
-I used [Retained](http://github.com/marcellogalhardo/retained) library to keep the state of the `ViewModel` in configuration changes. I also published all the helper functions as [Github GISTs](https://gist.github.com/marcellogalhardo/a9985f7b3875fa41c379a2ba65d8ac9c), so you can use them as you please.
+I used [Retained](http://github.com/marcellogalhardo/retained) library to keep the state of the `ViewModel` in configuration changes. I also published all the helper functions as [GitHub Gists](https://gist.github.com/marcellogalhardo/a9985f7b3875fa41c379a2ba65d8ac9c), so you can use them as you please.
 
-Special thanks to [Maria Chietera](https://twitter.com/mchietera), [Tiago Dávila](https://twitter.com/TiagoDvl), [Rafael Araujo](https://twitter.com/orafaaraujo), [Tiago Cunha](https://twitter.com/laggedHero), [Felipe Pedroso](https://twitter.com/felipeapedroso), and [Stojan Anastasov](https://twitter.com/s_anastasov) proofread review! 🔍
+Special thanks to [Maria Chietera](https://twitter.com/mchietera), [Tiago Dávila](https://twitter.com/TiagoDvl), [Rafael Araujo](https://twitter.com/orafaaraujo), [Tiago Cunha](https://twitter.com/laggedHero), [Felipe Pedroso](https://twitter.com/felipeapedroso), and [Stojan Anastasov](https://twitter.com/s_anastasov) for their proofread review! 🔍
 
 ---
 

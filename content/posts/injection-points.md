@@ -16,7 +16,7 @@ Android has made significant progress in becoming a [DI-Friendly Framework](http
 
 The purpose of this article is to highlight some of the Android APIs that are utilised behind the scenes. By exploring these APIs, developers can gain a better understanding of the underlying mechanisms employed by popular libraries (such as [Dagger Hilt](https://developer.android.com/training/dependency-injection/hilt-android) and [Koin Android](https://insert-koin.io/docs/quickstart/android/)).
 
-Please keep in mind that I will not delve into the concept of DI, SL, specific libraries or its significance. Instead, the focus will be solely on the Android APIs that enable constructor injection. If you are interested in learning more about the concepts of DI, I recommend exploring resources on [Dependency Injection in Android](https://developer.android.com/training/dependency-injection).
+Please keep in mind that I will not delve into the concept of DI, SL, specific libraries, or their significance. Instead, the focus will be solely on the Android APIs that enable constructor injection. If you are interested in learning more about the concepts of DI, I recommend exploring resources on [Dependency Injection in Android](https://developer.android.com/training/dependency-injection).
 
 ## AppComponentFactory
 
@@ -96,7 +96,7 @@ class MyLayoutInflaterFactory : LayoutInflater.Factory2 {
 }
 ```
 
-2. Set your custom `LayoutInflater.Factory2` on your `Activity` .
+2. Set your custom `LayoutInflater.Factory2` on your `Activity`.
 
 ```kotlin
 class MyActivity : Activity() {
@@ -123,9 +123,9 @@ That is by design. `AppCompat` relies on a custom `LayoutInflater.Factory2` that
 
 Here's a workaround.
 
-1. Remove the previous code from from your Activity's `onCreate`.
+1. Remove the previous code from your Activity's `onCreate`.
 2. Create a new class that implements `LayoutInflater.Factory2`, and receives 2 `LayoutInflater.Factory2` as parameters:
-   - `base` to handle your custom views with constructor injector.
+   - `base` to handle your custom views with constructor injection.
    - `fallback` which will be used to handle all other views.
 
 ```kotlin
@@ -176,7 +176,7 @@ class MyContextWrapper(
 }
 ```
 
-4. Set your custom `ContextWrapper` on your `Activity` .
+4. Set your custom `ContextWrapper` on your `Activity`.
 
 ```kotlin
 class MyActivity : AppCompatActivity() {
@@ -189,7 +189,7 @@ class MyActivity : AppCompatActivity() {
 }
 ```
 
-# FragmentFactory
+## FragmentFactory
 
 Starting from [androidx.fragment version 1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/fragment#1.1.0-alpha01), you can use the `FragmentFactory` abstract class to customise the creation of a `Fragment` instance.
 
@@ -250,7 +250,7 @@ class MyViewModelFactory : ViewModelProvider.Factory {
 }
 ```
 
-2. When you need to create an instance of `MyViewModel`,  use the `MyViewModelFactory`.
+2. When you need to create an instance of `MyViewModel`, use the `MyViewModelFactory`.
 
 ```kotlin
 val viewModel by viewModels { MyViewModelFactory() }
@@ -258,7 +258,7 @@ val viewModel by viewModels { MyViewModelFactory() }
 
 ## WorkManager and WorkerFactory
 
-Starting from [androidx.work version 1.0.0-alpha09](https://developer.android.com/jetpack/androidx/releases/work#1.0.0-alpha09), you can use the `WorkerFactory` interface to customise the creation of an `Worker` instance.
+Starting from [androidx.work version 1.0.0-alpha09](https://developer.android.com/jetpack/androidx/releases/work#1.0.0-alpha09), you can use the `WorkerFactory` interface to customise the creation of a `Worker` instance.
 
 Here's how you can use it.
 
@@ -308,7 +308,7 @@ The article covered several key APIs used by the two most popular DI frameworks 
 
 # Credits
 
-Special thanks to [Maria Chietera](https://twitter.com/mchietera), and [Fred Porciúncula](https://twitter.com/tfcporciuncula) proofread review! 🔍
+Special thanks to [Maria Chietera](https://twitter.com/mchietera), and [Fred Porciúncula](https://twitter.com/tfcporciuncula) for their proofread review! 🔍
 
 ---
 

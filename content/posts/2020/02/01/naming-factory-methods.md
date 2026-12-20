@@ -33,7 +33,7 @@ fun <VM : ViewModel> Provider<out VM>.asViewModelProviderFactory(): ViewModelPro
 
 ## Mapping Data
 
-When you need to transform an instance by copying its data into a different format—like converting a `UserResponse` (DTO) into a `User` (domain entity) — a mapper is the right tool. Kotlin's Standard Library provides a great example with [toList](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/to-list.html).
+When you need to transform an instance by copying its data into a different format—like converting a `UserResponse` (DTO) into a `User` (domain entity)—a mapper is the right tool. Kotlin's Standard Library provides a great example with [toList](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/to-list.html).
 
 ```kotlin
 fun UserDto.toUser(): User {

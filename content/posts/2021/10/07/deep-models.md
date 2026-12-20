@@ -42,7 +42,7 @@ At first glance, these models will look good, but let's have a closer look.
 2. [Absence of Invariants](https://medium.com/code-design/invariants-in-code-design-557c7864a047): it is unrealistic to define a quantity as a number between `-2147483648` and `2147483647`. What is a quantity `-1`?
 3. [Error Prone](https://www.youtube.com/watch?v=t3DBzaeid74): what happens if you create an `Order` with an empty `accountId`? What will happen if you call `findOrderById` with an `OrderItem.id` by mistake?
 
-Good models get out of developers' way by making invalid state impossible. More than that, it leverages the compiler to not allow human's mistake (e.g., an `OrderItemId` should not be used as an `OrderId`).
+Good models get out of developers' way by making invalid state impossible. More than that, they leverage the compiler to not allow human mistakes (e.g., an `OrderItemId` should not be used as an `OrderId`).
 
 Let's redesign the previous model.
 
@@ -110,7 +110,7 @@ value class OrderItemPrice(val value: BigDecimal) {
 }
 ```
 
-The new API makes it impossible to create an invalid instance of an `Order`. It ensures all invariants of an `Order` are respected during the application's lifetime and reduces corner cases by providing a type-safe API: the function `findOrderById` knows that you are calling it with an `OrderId`, it will be a valid `UUID`.
+The new API makes it impossible to create an invalid instance of an `Order`. It ensures all invariants of an `Order` are respected during the application's lifetime and reduces corner cases by providing a type-safe API: the function `findOrderById` knows that if you are calling it with an `OrderId`, it will be a valid `UUID`.
 
 ## F.A.Q.
 

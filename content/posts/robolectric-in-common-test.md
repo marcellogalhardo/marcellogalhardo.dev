@@ -26,7 +26,7 @@ If that’s not an option, you can use Robolectric in your `commonTest` source s
 
 ### How It’s Done
 
-1. Add the Robolectric dependency to your `androidTest` :
+1. Add the Robolectric dependency to your `androidTest`:
 
 ```groovy
 implementation("org.robolectric:robolectric:4.14")
@@ -54,7 +54,7 @@ For other platforms, provide an empty actual implementation:
 actual abstract class RobolectricTest actual constructor()
 ```
 
-3. Write your tests in `commonTest` extending the expected declaration.
+3. Write your tests in `commonTest` extending the `expect` declaration.
 
 ```kotlin
 class SavedStateTest : RobolectricTest()

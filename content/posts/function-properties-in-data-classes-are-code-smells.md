@@ -27,11 +27,11 @@ Kotlin generates key methods for data classes based on the properties in the pri
 - `equals()` and `hashCode()` for comparing instances.
 - `toString()` for readable output like `"Person(name=John Doe, age=30)"`.
 
-When you add functions as properties, you breaks the `data class` contract of holding only data, and these generated methods will misbehave.
+When you add functions as properties, you break the `data class` contract of holding only data, and these generated methods will misbehave.
 
 ### Example: Data vs. Functions
 
-#### Expected Behavior: Data Class with Data.
+#### Expected Behavior: Data Class with Data
 
 ```kotlin
 data class Person(
@@ -94,7 +94,7 @@ You can find the example above at [this link](https://pl.kotl.in/49cN7r5Wu).
 ### Issues in Detail
 
 1. **Equality** (`equals`): Functions are never equal, even if they are duplicates of each other. 
-2. **Hash Codes** (`hashCode`): Different instances with same data generates different hashes.
+2. **Hash Codes** (`hashCode`): Different instances with the same data generate different hashes.
 3. **String Representation** (`toString`): Functions produce generic output, leading to misleading comparisons.
 
 For example, using an assertion library? You might encounter:
@@ -116,13 +116,13 @@ By using a regular class, you clarify intent, avoid unintended behavior from gen
 
 #### 1. Functions are considered equal if they refer to the same instance. For example, you can assign them to a `val`.
 
-Exactly. Data is compared based on their content, not their instance reference. This supports my argument.
+Exactly. Data is compared based on its content, not its instance reference. This supports my argument.
 
 #### 2. You can override `equals()`, `hashCode()`, and `toString()` in a `data class`.
 
 Yes, but my point is about the semantic definition of a "data class" and how the compiler's assumptions about what is `data` can lead to issues with the generated methods.
 
-#### 3. The example you put forth looks a lot like what Circuit does, was that what part of prompted this article?
+#### 3. The example you put forth looks a lot like what Circuit does, was that part of what prompted this article?
 
 No. I'm not familiar with Circuit, so I don’t feel qualified to comment on it. My goal was to discuss `data class` as a Kotlin construct, separate from Compose or any library.
 

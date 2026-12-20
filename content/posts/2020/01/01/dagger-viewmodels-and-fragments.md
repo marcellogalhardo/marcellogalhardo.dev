@@ -6,7 +6,7 @@ draft: true
 
 Dagger is a powerful DI framework but when combined with Architecture Components from Android it might cause some boilerplate: mainly when using ViewModels and Fragments with constructor injection.
 
-Kotlin offers many options to deal with this boilerplate in an elegante way for simple use cases.
+Kotlin offers many options to deal with this boilerplate in an elegant way for simple use cases.
 
 #### ViewModelProvider.Factory
 
@@ -38,14 +38,14 @@ class MyActivity : AppCompatActivity() {
 
 ##### Composable ViewModelProvider.Factory
 
-However, sometimes a single ViewModelProvider.Factory is not enough and a composable approach might be needed. Luckly, Dagger also allows you to easily accomplish that.
+However, sometimes a single ViewModelProvider.Factory is not enough and a composable approach might be needed. Luckily, Dagger also allows you to easily accomplish that.
 
 ```kotlin
 // ViewModelFactory.kt
 internal typealias ViewModelProviderMap = Map<Class<out ViewModel>, @JvmSuppressWildcards Provider<ViewModel>>
 
 /**
- * A [ViewModelProvider.Factory] that can hold onto multiple other ViewModel [Provider]'s.
+ * A [ViewModelProvider.Factory] that can hold onto multiple other ViewModel [Provider]s.
  *
  * Note this was designed to be used with [ViewModelKey].
  */
@@ -109,7 +109,7 @@ The same idea can be applied to FragmentFactories for both single and composable
 ```kotlin
 // FragmentFactory.kt
 /**
- * Creates a [ViewModelProvider.Factory] that wraps the original ViewModel [Provider].
+ * Creates a [FragmentFactory] that wraps the original Fragment [Provider].
  */
 inline fun <reified F : Fragment> Provider<out F>.asFragmentFactory(): FragmentFactory {
     return object : FragmentFactory() {
@@ -144,7 +144,7 @@ class MyActivity : AppCompatActivity() {
 typealias FragmentProviderMap = Map<Class<out Fragment>, @JvmSuppressWildcards Provider<Fragment>>
 
 /**
- * A [FragmentFactory] that can hold onto multiple other FragmentFactory [Provider]'s.
+ * A [FragmentFactory] that can hold onto multiple other Fragment [Provider]s.
  *
  * Note this was designed to be used with [FragmentKey].
  */
@@ -205,9 +205,9 @@ class MyActivity : AppCompatActivity() {
 
 #### Conclusion
 
-As you can see it is easy to support the Architecture Components combining Dagger with Kotlin features. I personally prefer the composite approach where we can fully hide the implementation details from the production code - Activities and Fragments aren't aware of the `javax.inject.Provider` interface - and the "glue" code is done inside Dagger modules with @ClassKey annotation style. Therefore, the additional might be an overkill for use cases where you want only one ViewModel or Fragment and these extension functions can be very handy if you don't care to use the Provider directly.
+As you can see it is easy to support the Architecture Components combining Dagger with Kotlin features. I personally prefer the composite approach where we can fully hide the implementation details from the production code - Activities and Fragments aren't aware of the `javax.inject.Provider` interface - and the "glue" code is done inside Dagger modules with @ClassKey annotation style. However, the additional setup might be overkill for use cases where you want only one ViewModel or Fragment and these extension functions can be very handy if you don't care to use the Provider directly.
 
-**Disclaimer:** Note that you must connected the `CompositeViewModelFactoryModule` and `CompositeFragmentFactoryModule` to your Component. I propositally ommited this part to keep this tutorial short - if you need more information, check the [Dagger documentation](https://dagger.dev/).
+**Disclaimer:** Note that you must connect the `CompositeViewModelFactoryModule` and `CompositeFragmentFactoryModule` to your Component. I purposely omitted this part to keep this tutorial short - if you need more information, check the [Dagger documentation](https://dagger.dev/).
 
 ---
 

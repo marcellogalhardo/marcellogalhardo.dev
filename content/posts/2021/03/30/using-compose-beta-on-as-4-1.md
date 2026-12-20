@@ -17,10 +17,10 @@ Jetpack Compose hit Beta! Many teams are excited to experiment with Compose, but
 
 > Compose Version `1.0.0-alpha04` is only compatible with Android Studio 4.2 Canary 13 and later.
  
-Been forced to use a Canary version of AS is a real bummer. There are cases in which you want to explore Compose in a real-world application (e.g., converting a Design System to Compose) while letting developers work in parallel using the stable version 4.1 to ship production code. Happily, Compose is a standard Kotlin Compiler Plugin, and it is pretty straightforward to apply it directly to your project:
-1. Select the module you want to use Compose.
+Being forced to use a Canary version of AS is a real bummer. There are cases in which you want to explore Compose in a real-world application (e.g., converting a Design System to Compose) while letting developers work in parallel using the stable version 4.1 to ship production code. Happily, Compose is a standard Kotlin Compiler Plugin, and it is pretty straightforward to apply it directly to your project:
+1. Select the module where you want to use Compose.
 2. Remove the [default configuration](https://developer.android.com/jetpack/compose/setup#add-compose) from Compose docs, as we will set it up manually.
-3. Apply the compiler plugin and include the runtime to your module.
+3. Apply the compiler plugin and include the runtime in your module.
 
 **Heads-up**: the following code snippets assume you are using Groovy, but you can also do it with KTS. For more details, see [Gradle KTS Differences](#gradle-kts-differences).
 
@@ -87,7 +87,7 @@ Once it is in place, you can build Compose Apps in your AS 4.1 stable. Note that
 
 ## Gradle KTS Differences {#gradle-kts-differences}
 
-As pointed out by [John O.Reilly](https://twitter.com/joreilly?s=20), if you use `gradle.kts` the `KotlinPluginKt` import will fail, and instead, you must import directly `PLUGIN_CLASSPATH_CONFIGURATION_NAME` as following:
+As pointed out by [John O'Reilly](https://twitter.com/joreilly?s=20), if you use `gradle.kts` the `KotlinPluginKt` import will fail, and instead, you must directly import `PLUGIN_CLASSPATH_CONFIGURATION_NAME` as follows:
 
 ```kotlin
 import org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME
@@ -107,7 +107,7 @@ All other aspects remain the same.
 
 # Update 2021.04.01
 
-Simplified the code snippet on how to add a Kotlin Compiler Plugins with tips provided by [Jake Wharton](https://twitter.com/JakeWharton). For a matter of history, here is the previous solution:
+Simplified the code snippet on how to add a Kotlin Compiler Plugin with tips provided by [Jake Wharton](https://twitter.com/JakeWharton). For a matter of history, here is the previous solution:
 
 ```groovy
 configurations {

@@ -20,7 +20,7 @@ A few weeks ago, I had to create an extension function - a usual task for any Ko
 
 So how can I have the advantages of using extension functions but avoid these issues?
 
-One way is to use objects as namespace for extension functions.
+One way is to use objects as a namespace for extension functions.
 
 Here is an example:
 
@@ -30,7 +30,7 @@ Here is an example:
 // Namespace object.
 internal object MyFeatureActivityManagers {
 
-  // Extension functions that are only interested to my feature.
+  // Extension functions that are only relevant to my feature.
   fun ActivityManager.doSomethingThatOnlyYouCare() = TODO("")
   fun ActivityManager.doSomethingThatOnlyYouCareToo() = TODO("")
 }
@@ -53,14 +53,14 @@ fun myFeature(activityManager: ActivityManager) {
 It didn't change much but the approach has a few advantages:
 * It ensures that code in the same package can only access the extension function with a direct import;
 * It helps humans, and tools, to identify what file the extension is coming from;
-* But most important, it has the right level of discoverability*.
+* But most importantly, it has the right level of discoverability.
 
-What I mean with discoverability is that IntelliJ IDEA seems to have a hierarchy for suggesting auto-complete in the following order:
+What I mean by discoverability is that IntelliJ IDEA seems to have a hierarchy for suggesting auto-complete in the following order:
 - Member functions
 - Global extensions
 - Object extensions
 
-Hence, IDEA will only suggest to other developers your shiny function if they are actively looking for it.
+Hence, IDEA will only suggest your shiny function to other developers if they are actively looking for it.
 
 ## What's up with the naming?
 
@@ -78,7 +78,7 @@ If you find yourself creating extensions that should be limited in access, consi
 
 # Credits
 
-Special thanks to [Maria Chietera](https://twitter.com/mchietera), and [Jacob Rein](https://twitter.com/deathssouls) proofread review! 🔍
+Special thanks to [Maria Chietera](https://twitter.com/mchietera), and [Jacob Rein](https://twitter.com/deathssouls) for their proofread review! 🔍
 
 ---
 
