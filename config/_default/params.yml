@@ -2,6 +2,12 @@ defaultTheme: dark
 disableThemeToggle: false
 image: /logo.png
 
+assets:
+  favicon: "/images/favicon/favicon.ico"
+  favicon16x16: "/images/favicon/favicon-16x16.png"
+  favicon32x32: "/images/favicon/favicon-32x32.png"
+  apple_touch_icon: "/images/favicon/apple-touch-icon.png"
+
 profileMode:
   enabled: true
   title: "Marcello Galhardo"

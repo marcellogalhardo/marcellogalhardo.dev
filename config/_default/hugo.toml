@@ -1,0 +1,38 @@
+baseURL = "https://marcellogalhardo.dev/"
+locale = "en-us"
+title = "Marcello Galhardo"
+theme = "paper-mod"
+enableRobotsTXT = true
+copyright = "[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)"
+
+[pagination]
+  pagerSize = 10
+
+[services]
+  [services.googleAnalytics]
+    id = "G-7LK7ENB813"
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 1
+
+  [[menu.main]]
+    identifier = "talks"
+    name = "Talks"
+    url = "/talks/"
+    weight = 2
+
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 3
+
+  [[menu.main]]
+    identifier = "uses"
+    name = "Uses"
+    url = "/uses/"
+    weight = 4
