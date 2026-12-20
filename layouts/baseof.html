@@ -100,7 +100,6 @@
                 {{- $active := or (eq $.RelPermalink $menuUrl) (and (ne $menuUrl "/") (strings.HasPrefix $.RelPermalink $menuUrl)) }}
                 <a href="{{ $menuUrl }}" class="{{ if $active }}active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
                 {{- end }}
-                <a href="{{ "/brand/" | relURL }}" class="{{ if strings.HasPrefix .RelPermalink ("/brand/" | relURL) }}active{{ end }}">Brand</a>
             </div>
         </nav>
     </header>
