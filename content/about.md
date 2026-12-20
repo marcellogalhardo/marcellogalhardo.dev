@@ -11,6 +11,8 @@ I am a moderator of the [Android Dev BR](https://androiddevbr.org) community, th
 
 **Disclaimer:** Opinions expressed are solely my own and do not express the views or opinions of my employer.
 
+See my [Uses](/uses/) page for the software, hardware, and setup I work with.
+
 ### Contact me
 
 - [Bluesky](https://bsky.app/profile/marcellogalhardo.dev)

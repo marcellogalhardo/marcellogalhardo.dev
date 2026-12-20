@@ -39,13 +39,7 @@ enableGitInfo = true
     weight = 3
 
   [[menu.main]]
-    identifier = "uses"
-    name = "Uses"
-    url = "/uses/"
-    weight = 4
-
-  [[menu.main]]
     identifier = "search"
     name = "Search"
     url = "/search/"
-    weight = 5
+    weight = 4
