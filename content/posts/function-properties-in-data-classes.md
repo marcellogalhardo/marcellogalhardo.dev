@@ -26,7 +26,7 @@ Kotlin generates key methods for data classes based on the properties in the pri
 - `equals()` and `hashCode()` for comparing instances.
 - `toString()` for readable output like `"Person(name=John Doe, age=30)"`.
 
-When you add functions as properties, you break the `data class` contract of holding only data, and these generated methods will misbehave.
+When you add function properties, the generated methods compare them by reference rather than behavior, which can lead to surprising results.
 
 ### Example: Data vs. Functions
 
@@ -115,17 +115,17 @@ Using a regular class makes intent clear and avoids surprises from compiler-gene
 
 #### 1. Functions are considered equal if they refer to the same instance. For example, you can assign them to a `val`.
 
-Exactly. Data is compared based on its content, not its instance reference. This supports my argument.
+Right, and that works as long as callers reuse the same function instance. The catch is that data classes are usually expected to compare by value, so passing a new lambda with identical behavior breaks equality.
 
 #### 2. You can override `equals()`, `hashCode()`, and `toString()` in a `data class`.
 
-Yes, but my point is about the semantic definition of a "data class" and how the compiler's assumptions about what is `data` can lead to issues with the generated methods.
+Yes. Once you override all three manually, though, you give up most of the benefit of a `data class` aside from `copy()` and destructuring.
 
 #### 3. The example you put forth looks a lot like what Circuit does, was that part of what prompted this article?
 
 No. I have not used Circuit; this post is strictly about Kotlin's `data class` semantics, independent of Compose or any library.
 
-That said, Zac Sweers (Slack/Circuit) has reached out to clarify that Circuit leverages the Compose compiler [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping#lambda-memoization) for lambda memoization. You can find his comment [here](https://bsky.app/profile/zacsweers.dev/post/3lc42yw76cc2f).
+That said, Zac Sweers (Slack/Circuit) reached out to clarify that Circuit leverages the Compose compiler [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping#lambda-memoization) for lambda memoization. You can find his comment [here](https://bsky.app/profile/zacsweers.dev/post/3lc42yw76cc2f).
 
 > ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
 
