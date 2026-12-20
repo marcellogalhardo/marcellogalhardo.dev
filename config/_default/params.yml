@@ -1,13 +1,13 @@
-defaultTheme: dark
+defaultTheme: auto
 disableThemeToggle: false
 ShowCodeCopyButtons: true
 ShowReadingTime: true
 ShowPostNavLinks: true
-ShowToc: true
+ShowToc: false
 ShowBreadCrumbs: true
 ShowRssButtonInSectionTermList: true
 author: "Marcello Galhardo"
-description: "Android Software Engineer on the AndroidX team at Google. Articles and talks on Kotlin, Kotlin Multiplatform, Jetpack Compose, and Android architecture."
+description: "Android Software Engineer. Articles and talks on Kotlin, Kotlin Multiplatform, Jetpack Compose, and Android architecture."
 keywords:
   - Android
   - Kotlin
@@ -17,23 +17,19 @@ keywords:
 images:
   - "/logo.png"
 
+schema:
+  publisherType: "Person"
+
 assets:
   favicon: "/images/favicon/favicon.ico"
   favicon16x16: "/images/favicon/favicon-16x16.png"
   favicon32x32: "/images/favicon/favicon-32x32.png"
   apple_touch_icon: "/images/favicon/apple-touch-icon.png"
 
-profileMode:
-  enabled: true
-  title: "Marcello Galhardo"
-  subtitle: "Android Software Engineer"
-  imageUrl: "https://avatars.githubusercontent.com/u/4348197?s=400&u=c27e3f938a61471e2eebc00d6c8ab8826b0af816&v=4"
-  imageTitle: "Profile Picture"
-  imageWidth: 120
-  imageHeight: 120
-  buttons:
-    - name: Posts
-      url: "/posts"
+homeInfoParams:
+  Title: "Marcello Galhardo"
+  Content: "Android Software Engineer. Opinions are my own."
+  ImageUrl: "https://avatars.githubusercontent.com/u/4348197?s=400&u=c27e3f938a61471e2eebc00d6c8ab8826b0af816&v=4"
 
 socialIcons:
   - name: "bluesky"

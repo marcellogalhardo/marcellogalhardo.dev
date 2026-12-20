@@ -9,7 +9,7 @@ enableGitInfo = true
   home = ["HTML", "RSS", "JSON"]
 
 [pagination]
-  pagerSize = 20
+  pagerSize = 3
 
 [markup]
   [markup.highlight]
@@ -19,11 +19,18 @@ enableGitInfo = true
   [services.googleAnalytics]
     id = "G-7LK7ENB813"
 
+[[cascade]]
+  [cascade.params]
+    ShowToc = true
+  [cascade.target]
+    path = "/posts/**"
+    kind = "page"
+
 [menu]
   [[menu.main]]
-    identifier = "posts"
-    name = "Posts"
-    url = "/posts/"
+    identifier = "archives"
+    name = "Archives"
+    url = "/archives/"
     weight = 1
 
   [[menu.main]]
