@@ -1,0 +1,31 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Marcello Galhardo is a Software Engineer focused on Android, Jetpack, and Kotlin. This site collects technical articles and conference talks on API design, testing, architecture, and systems.
+
+## Core Pages
+
+- [Home]({{ site.BaseURL }}): Recent writing and talks
+- [Archives]({{ "archives/" | absURL }}): Complete list of articles by year
+- [Talks]({{ "talks/" | absURL }}): Conference talks, deep dives, and slides
+- [About]({{ "about/" | absURL }}): Bio and contact links
+- [Search]({{ "search/" | absURL }}): Search across all articles and talks
+
+## Articles
+{{ range where site.RegularPages "Section" "posts" }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+
+## Talks
+{{ range hugo.Data.talks }}{{ range .items }}
+- [{{ .title }}]({{ .url }}) ({{ .venue }}, {{ .date }})
+{{- end }}{{ end }}
+
+## Links
+
+- GitHub: https://github.com/marcellogalhardo/
+- LinkedIn: https://www.linkedin.com/in/marcellogalhardo/
+- Bluesky: https://bsky.app/profile/marcellogalhardo.dev
+- Mastodon: https://androiddev.social/@mg
+- RSS Feed: {{ "index.xml" | absURL }}
