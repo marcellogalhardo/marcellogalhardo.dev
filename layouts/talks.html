@@ -1,0 +1,27 @@
+{{- define "main" }}
+<section class="page-article">
+    <div class="container">
+        <header class="article-header">
+            <h1>{{ .Title }}</h1>
+            <p class="page-lead">Conference talks, deep dives, and slides on Android, Kotlin, and Multiplatform.</p>
+        </header>
+
+        {{- range hugo.Data.talks }}
+        <div class="archive-year">
+            <h2 class="archive-year-title">{{ .year }} <span class="archive-count">{{ len .items }}</span></h2>
+            <div class="entry-list">
+                {{- range .items }}
+                <article class="entry-row">
+                    <a href="{{ .url }}" target="_blank" rel="noopener">
+                        <span class="entry-date">{{ .date }}</span>
+                        <span class="entry-title">{{ .title }}</span>
+                        <span class="talk-venue">{{ .venue }} &#8599;</span>
+                    </a>
+                </article>
+                {{- end }}
+            </div>
+        </div>
+        {{- end }}
+    </div>
+</section>
+{{- end }}
