@@ -24,7 +24,7 @@ tags:
 2. **False confidence.** High coverage with mocked dependencies can hide the fact that no real behavior is being verified.
 3. **Slower test suites[^1].** Reflection and proxy generation add overhead as mock usage grows.
 
-Mocks are useful at system boundaries and in legacy code you cannot easily refactor. When every unit test needs a mock library just to construct a class, that friction usually points to tight coupling[^2].
+When every unit test needs a mock library just to construct a class, that friction usually points to tight coupling[^2].
 
 > "There is a deep synergy between testability and good design. All of the pain that we feel when writing unit tests points at underlying design problems."
 > -- Michael Feathers
@@ -162,53 +162,51 @@ What changes:
 
 Mocks are not inherently bad, but leaning on them everywhere hides tight coupling. By passing only the functions a class actually needs, you apply "Ports & Adapters"[^7] at the function level: production wires the real repository, and tests pass a one-line fake.
 
-Further reading:
+### F.A.Q.
 
-- [Ports and Adapters Architecture](http://wiki.c2.com/?PortsAndAdaptersArchitecture)
-- [Ports and Adapters / Hexagonal Architecture](https://www.dossier-andreas.net/software_architecture/ports_and_adapters.html)
-- [Testing on the Toilet: Do Not Overuse Mocks](https://testing.googleblog.com/2013/05/testing-on-toilet-dont-overuse-mocks.html)
-- [Testing on the Toilet: Test Behaviour, Not Implementation](https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html)
-- [Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html)
-- [Jetpack: Do Not Mock](https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-core-core-role-release/docs/do_not_mock.md)
-- [Joe Blubaugh: Do Not Mock](https://joeblu.com/blog/2023_06_mocks/)
-- [Fakes Are Great, But Mocks I Hate](https://www.billjings.com/posts/title/fakes-are-great-but-mocks-i-hate/)
-- [Testing Without Mocks](https://www.jamesshore.com/v2/projects/nullables/testing-without-mocks)
-- [How to Write Good Tests](https://github.com/mockito/mockito/wiki/How-to-write-good-tests)
+#### 1. This is an article about tests. Why is there not a single test?
 
-### Frequently Asked Questions
+Good question. I planned to write a before-and-after with tests, but the draft got featured on [Android Weekly #577](https://androidweekly.net/issues/issue-577), and I *really* wanted to play Final Fantasy 16, so this became the final version.
 
-1. That is an article about tests. Why is there not a single test?
+#### 2. That is interesting, but how does it look in practice?
 
-Good question. I did plan to write a before and after with tests, but the draft of my article got featured on [Android Weekly #577](https://androidweekly.net/issues/issue-577) (?), and I _really-really want to play Final Fantasy 16_ so I guess this is now the final version.
-
-2. That is interesting but how does it look in practice?
-
-One of the article's reviewers has been kind and shared a real use case from their production project:
+One of the reviewers shared a real example from their production project:
 
 ![Sign-Up Form](/images/no-mocks-allowed-example.jpeg)
 
-3. Should I do that for everything?
+#### 3. Should I do this for everything?
 
-Software engineering is about trade-offs. I recommend following the [Principle of Least Power: Dependency Injection](https://www.lihaoyi.com/post/StrategicScalaStylePrincipleofLeastPower.html#dependency-injection) and build up as your requirements force you to introduce more complexity.
+No. Software engineering is about tradeoffs. Follow the [Principle of Least Power: Dependency Injection](https://www.lihaoyi.com/post/StrategicScalaStylePrincipleofLeastPower.html#dependency-injection) and add abstraction only when your requirements demand it.
 
-4. You could achieve Ports & Adapters by introducing an interface to the repository. What is the advantage?
+#### 4. You could achieve Ports & Adapters by introducing an interface for the repository. What is the advantage?
 
-True. A single repository interface is less complex. But they are often shared between multiple features creating a coupling between the components of our system. That is not necessarily a problem, it is a trade-off.
+True. A repository interface is simpler upfront, and often enough. The downside is that shared interfaces tend to couple unrelated features together. That is not always a problem; it is a tradeoff.
 
 ### Credits
 
-Special thanks to [Jacob Rein](https://twitter.com/deathssouls), [Stojan Anastasov](https://twitter.com/s_anastasov), [Fabricio Vergara](https://www.linkedin.com/in/fabriciovergal), [Thiago Souto](https://twitter.com/othiagosouto) and [Guilherme Baptista](https://github.com/guilhermesgb) for their proofread review! 🔍
+Special thanks to [Jacob Rein](https://twitter.com/deathssouls), [Stojan Anastasov](https://twitter.com/s_anastasov), [Fabricio Vergara](https://www.linkedin.com/in/fabriciovergal), [Thiago Souto](https://twitter.com/othiagosouto), and [Guilherme Baptista](https://github.com/guilhermesgb) for reviewing this post.
 
-And a special thank you to [Niek Haarman](https://twitter.com/n_haarman) for the [Twitter thread](https://twitter.com/n_haarman/status/1610908251553501184) that motivated me to write the blog post.
-
----
+Special thanks also to [Niek Haarman](https://twitter.com/n_haarman) for the [Twitter thread](https://twitter.com/n_haarman/status/1610908251553501184) that motivated it.
 
 > ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
 
-[^1]: That is a stretch, I know. Any testing framework or library can introduce overhead. It's not exclusive to mocks.
+### Further Reading
+
+- [Jetpack: Do Not Mock](https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-core-core-role-release/docs/do_not_mock.md)
+- [How to Write Good Tests (Mockito Wiki)](https://github.com/mockito/mockito/wiki/How-to-write-good-tests)
+- [Testing on the Toilet: Do Not Overuse Mocks](https://testing.googleblog.com/2013/05/testing-on-toilet-dont-overuse-mocks.html)
+- [Testing on the Toilet: Test Behaviour, Not Implementation](https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html)
+- [Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html)
+- [Testing Without Mocks (James Shore)](https://www.jamesshore.com/v2/projects/nullables/testing-without-mocks)
+- [Fakes Are Great, But Mocks I Hate](https://www.billjings.com/posts/title/fakes-are-great-but-mocks-i-hate/)
+- [Joe Blubaugh: Do Not Mock](https://joeblu.com/blog/2023_06_mocks/)
+- [Ports and Adapters Architecture](http://wiki.c2.com/?PortsAndAdaptersArchitecture)
+- [Ports and Adapters / Hexagonal Architecture](https://www.dossier-andreas.net/software_architecture/ports_and_adapters.html)
+
+[^1]: That is a stretch, I know. Any testing framework or library can introduce overhead; it is not exclusive to mocks.
 [^2]: See [How to Write Good Tests](https://github.com/mockito/mockito/wiki/How-to-write-good-tests) for more examples.
-[^3]: While it is important to minimize unnecessary dependencies, in practical scenarios, it is not always possible or even desirable to have zero dependencies.
+[^3]: Minimizing unnecessary dependencies helps, though zero dependencies is rarely practical or desirable.
 [^4]: Birthday example is inspired by [Birthday Greetings Kata](http://matteo.vaccari.name/blog/archives/154).
-[^5]: Alternatively, you can use a nested [Functional Interface](https://kotlinlang.org/docs/fun-interfaces.html) instead of a [higher-order functions](https://kotlinlang.org/docs/lambdas.html). That is useful when you need distinguished types, such as when using libraries such as [Dagger](https://dagger.dev/) or [Koin](https://insert-koin.io/).
-[^6]: I know the example is too simple, there isn't much to test. But I hope you get the point.
-[^7]: `BirthdayViewModel` is the system, `findEmployeeNamesBornToday` is a port, and `createFindEmployeeNamesBornToday` creates the adapter. Mastering Ports & Adapters is a powerful skill which can be applied to *any level of abstraction* (functions, classes, or entire modules!) as you see fit.
+[^5]: Alternatively, use a nested [Functional Interface](https://kotlinlang.org/docs/fun-interfaces.html) instead of [higher-order functions](https://kotlinlang.org/docs/lambdas.html). Useful when you need distinct types for DI libraries like [Dagger](https://dagger.dev/) or [Koin](https://insert-koin.io/).
+[^6]: The example is intentionally minimal to focus on the structure.
+[^7]: `BirthdayViewModel` is the system, `findEmployees` is the port, and `BirthdayViewModelFactory` wires the adapter. Ports & Adapters works at any level of abstraction (functions, classes, or modules).
