@@ -215,7 +215,7 @@ And a special thank you to [Niek Haarman](https://twitter.com/n_haarman) for the
 
 ---
 
-> ℹ️ To stay up to date with my writing, follow me on [Twitter](https://twitter.com/marcellogalhard) or [Mastodon](http://androiddev.social/@mg). If you have any questions or I missed something, feel free to reach out to me! ℹ️
+> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
 
 [^1]: That is a stretch, I know. Any testing framework or library can introduce overhead. It's not exclusive to mocks.
 [^2]: See [How to Write Good Tests](https://github.com/mockito/mockito/wiki/How-to-write-good-tests) for more examples.
