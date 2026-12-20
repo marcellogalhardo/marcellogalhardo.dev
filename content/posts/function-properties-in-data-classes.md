@@ -1,8 +1,10 @@
 ---
-title: "Function Properties in Data Classes are Code Smells"
+title: "Function Properties in Data Classes"
 date: 2024-11-29T16:09:00+01:00
 draft: false
 toc: false
+aliases:
+  - /posts/function-properties-in-data-classes-are-code-smells/
 images:
 - /logo.png
 categories:
@@ -13,9 +15,9 @@ tags:
   - kmp
 ---
 
-Using function properties in the primary constructor of a Kotlin `data class` is usually a **code smell**.
+Putting function properties in the primary constructor of a Kotlin `data class` comes with a subtle tradeoff.
 
-A `data class` exists to hold values with structural equality (`equals()`, `hashCode()`, and `toString()`). Two separate lambda instances with identical behavior are still compared by reference, not by behavior, which breaks the value-equality contract callers expect from a `data class`.
+A `data class` generates `equals()`, `hashCode()`, and `toString()` from its primary constructor properties. Because two separate lambda instances with identical behavior are compared by reference rather than behavior, adding lambdas to a `data class` breaks the value-equality semantics callers usually expect.
 
 ### Why It Matters
 
@@ -100,18 +102,14 @@ For example, using an assertion library? You might encounter:
 
 This happens because function properties can't be meaningfully compared or represented, causing `equals` and `toString` to behave inconsistently.
 
-### When It Is Fine
+### Alternatives
 
-Some UI frameworks (such as Compose with [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping#lambda-memoization), or libraries like Circuit) intentionally memoize lambdas so function references stay stable across recompositions. If your framework guarantees reference stability and you accept that tradeoff, a function property can work cleanly. The issue shows up in general Kotlin code where callers expect value-based equality.
-
-### The Solution
-
-**Use data classes only for data.** If you need to include functions or behaviors like callbacks:
+If you want predictable value-based `equals()`, `hashCode()`, and `toString()`, keep function properties out of `data class` constructors:
 
 - Use a regular `class`.
-- Override `equals()`, `hashCode()`, and `toString()` manually.
+- Implement `equals()`, `hashCode()`, and `toString()` explicitly when you need them.
 
-By using a regular class, you clarify intent, avoid unintended behavior from generated methods, and uphold the principle that **data classes should only hold data**.
+Using a regular class makes intent clear and avoids surprises from compiler-generated methods.
 
 ### F.A.Q.
 
@@ -125,7 +123,7 @@ Yes, but my point is about the semantic definition of a "data class" and how the
 
 #### 3. The example you put forth looks a lot like what Circuit does, was that part of what prompted this article?
 
-No. I'm not familiar with Circuit, so I don’t feel qualified to comment on it. My goal was to discuss `data class` as a Kotlin construct, separate from Compose or any library.
+No. I have not used Circuit; this post is strictly about Kotlin's `data class` semantics, independent of Compose or any library.
 
 That said, Zac Sweers (Slack/Circuit) has reached out to clarify that Circuit leverages the Compose compiler [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping#lambda-memoization) for lambda memoization. You can find his comment [here](https://bsky.app/profile/zacsweers.dev/post/3lc42yw76cc2f).
 

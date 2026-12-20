@@ -14,36 +14,32 @@ tags:
   - software-engineering
 ---
 
-**Disclaimer:** It has been brought to my attention the title can be seen as clickbait. That wasn't my intention and I'm sorry. I wanted to reference the Fallout game series and the [No Mutants Allowed](https://www.nma-fallout.com/) community.
+**Note:** The title is a nod to the Fallout community [No Mutants Allowed](https://www.nma-fallout.com/), not a hard rule against mocks.
 
 ![no-mutants-allowed](/images/no-mutants-allowed.png)
 
-[Testable code](http://xunitpatterns.com/design%20for%20testability.html) plays a crucial role in app development. When we neglect designing code for testability, we often resort to using a [mock](http://xunitpatterns.com/Mock%20Object.html) library (such as Mockito Kotlin, also known as “auto-mockers”) as a means to achieve test coverage. Mocks have become a dominant presence in the Android testing ecosystem today. However, there are drawbacks:
+[Testable code](http://xunitpatterns.com/design%20for%20testability.html) makes software easier to evolve. When a class is hard to construct in a test, it is tempting to reach for a [mock](http://xunitpatterns.com/Mock%20Object.html) library (such as Mockito Kotlin or MockK) to get coverage quickly. Mocks are useful at system boundaries and in legacy code, but leaning on them everywhere comes with real tradeoffs:
 
-1. Brittle & [Change-Detector Tests](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html). Tests built with mocks often emphasise implementation details, causing them to break even when the system's behaviour remains unchanged.
-2. False Sense of Security. High test coverage achieved through extensive mocking can create a false sense of security. When all dependencies are mocked, we may overlook the fact that no real behavior is being tested.
-3. Slow Test Execution[^1]. Reflection and proxies used by mock libraries can lead to sluggish test execution, slowing down the test suite when they increase in quantity.
+1. **Brittle, [change-detector tests](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html).** Mock-heavy tests often assert implementation details, breaking on refactors even when behavior stays identical.
+2. **False confidence.** High coverage with mocked dependencies can hide the fact that no real behavior is being verified.
+3. **Slower test suites[^1].** Reflection and proxy generation add overhead as mock usage grows.
 
-Mocks are useful at system boundaries and in legacy code you cannot easily refactor. However, when every unit test needs a mock library just to construct a class, that friction usually points to tight coupling[^2].
+Mocks are useful at system boundaries and in legacy code you cannot easily refactor. When every unit test needs a mock library just to construct a class, that friction usually points to tight coupling[^2].
 
 > "There is a deep synergy between testability and good design. All of the pain that we feel when writing unit tests points at underlying design problems."
 > -- Michael Feathers
 
-In this article we'll dive into how [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) using [higher-order functions](https://kotlinlang.org/docs/lambdas.html) or [Functional Interfaces](https://kotlinlang.org/docs/fun-interfaces.html) can help you achieve testable code without the need for mocks. The key is to minimize dependencies, ideally reducing them to zero[^3]. We should aim to eliminate dependencies on components like a class that is used _throughout the application_, or a _shared data model_ that the [System Under Test (SUT)](http://xunitpatterns.com/SUT.html) doesn't own.
+Below, we use [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) with [higher-order functions](https://kotlinlang.org/docs/lambdas.html) or [functional interfaces](https://kotlinlang.org/docs/fun-interfaces.html) to make code testable without mocks. The goal is to minimize dependencies[^3], especially on shared app-wide classes or data models the [System Under Test (SUT)](http://xunitpatterns.com/SUT.html) does not own.
 
-**Shared understanding:**  I'm using the word dependency to refer to a link between two functions, classes or modules. For simplicity, let's say it is a direct import.
-
-Now, let's look at an example[^4].
+**Shared understanding:** Here, *dependency* means a direct import between two functions, classes, or modules.
 
 ### The Birthday Feature
 
-Suppose we want to introduce a new feature in our app: a listing of employees' birthdays. The feature has two requirements:
-1. Retrieve a set of employee records from a database.
-2. Display a list of employee records whose birthday falls on the current day.
+Consider a feature that lists employees whose birthday is today[^4]:
+1. Load employee records from a database.
+2. Display the records matching today's date.
 
-To achieve this, we notice that we can reuse the existing `EmployeeRepository` shared across the application. We only need to add a new method that filters employees based on their birthdate.
-
-Here's an example of the modified `EmployeeRepository`:
+An existing `EmployeeRepository` is already shared across the app, so we add a filtering method:
 
 ```kotlin
 class EmployeeRepository {
@@ -61,7 +57,7 @@ class EmployeeRepository {
 }
 ```
 
-And here is an example of its model:
+And its shared model:
 
 ```kotlin
 data class Employee(
@@ -73,9 +69,9 @@ data class Employee(
 )
 ```
 
-The view is already implemented, our task is to develop the `ViewModel` that acts as the bridge between the `View` and the `Repository`.
+The UI already exists; we need the `ViewModel` connecting it to the repository.
 
-A **typical** implementation of `BirthdayViewModel` looks like this:
+A **typical** `BirthdayViewModel` looks like this:
 
 ```kotlin
 class BirthdayViewModel(
@@ -95,28 +91,26 @@ class BirthdayViewModel(
 }
 ```
 
-However, this approach has a few issues:
-- `BirthdayViewModel` depends on a `Repository` that is used everywhere. If the `Repository` changes, you need to modify the `ViewModel`. Except for `findEmployeesBornOn`, the `ViewModel` does not use any other method.
-- `BirthdayViewModel` depends on `Employee`, a data class it does not own. Except for `employeeBirthdays`, the `ViewModel` does not use any other property.
-- `BirthdayViewModel` is unstable. It depends on both `EmployeeRepository` and `Employee`, and any change will directly affect it.
-- The usage of `LocalDate.now()` as a static function makes it challenging to replace during testing.
-
-The following diagram provides a visual representation of the relationship between units:
+This creates a few issues:
+- `BirthdayViewModel` depends on a shared `Repository` even though it only calls `findEmployeesBornOn`.
+- It depends on `Employee`, a shared data model it does not own, even though it only needs `name` and `birthday`.
+- Any unrelated change to `EmployeeRepository` or `Employee` affects `BirthdayViewModel`.
+- `LocalDate.now()` is hardcoded as a static call, making date-dependent tests awkward.
 
 ![no-mocks-allowed-diagram-before](/images/no-mocks-allowed-diagram-before.png)
 
-Rather than coupling our feature with the `EmployeeRepository` and `Employee` data model, let's aim for loose coupling and [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control).
+Instead of coupling the feature to `EmployeeRepository` and `Employee`, we can invert control.
 
 ### Function as an Interface
 
-Revisiting our requirements, we realize that we only need two things:
+The `ViewModel` only needs two things:
 
-1. Retrieve the names of employees whose birthday is today.
-2. Obtain the current day.
+1. Load employee names and birthdays.
+2. Read the current date.
 
-Kotlin's support for [higher-order functions](https://kotlinlang.org/docs/lambdas.html) allows us to treat any [function as an interface](https://fsharpforfunandprofit.com/posts/convenience-functions-as-interfaces/). This concept enables us to achieve loose coupling[^5].
+In Kotlin, [higher-order functions](https://kotlinlang.org/docs/lambdas.html) let you treat a [function as an interface](https://fsharpforfunandprofit.com/posts/convenience-functions-as-interfaces/)[^5].
 
-Here's an improved version of `BirthdayViewModel` leveraging a function as an interface[^6]:
+Here is `BirthdayViewModel` using function parameters[^6]:
 
 ```kotlin
 class BirthdayViewModel(
@@ -156,14 +150,11 @@ val BirthdayViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
 }
 ```
 
-This approach offers a few advantages over the previous implementation:
+What changes:
 
-- During testing, it becomes straightforward to provide a trivial fake implementation of the `findEmployees` and `now` methods.
-- `BirthdayViewModel` has access only to the specific function or property it requires.
-- `BirthdayViewModel` achieves stability since changes to `EmployeeRepository` or `Employee` no longer directly impact it.
-- `BirthdayViewModel` can be tested in isolation without mocks or any complicated architecture, as easy as passing custom functions during your test set-up.
-
-The following diagram provides a visual representation of the relationship between units:
+- Tests pass one-line lambdas for `findEmployees` and `now` with no mocking library.
+- `BirthdayViewModel` sees only the exact function and fields it needs.
+- Unrelated changes in `EmployeeRepository` or the shared `Employee` model no longer touch `BirthdayViewModel`.
 
 ![no-mocks-allowed-diagram-after](/images/no-mocks-allowed-diagram-after.png)
 
@@ -171,7 +162,7 @@ The following diagram provides a visual representation of the relationship betwe
 
 Mocks are not inherently bad, but leaning on them everywhere hides tight coupling. By passing only the functions a class actually needs, you apply "Ports & Adapters"[^7] at the function level: production wires the real repository, and tests pass a one-line fake.
 
-If you want to learn more about testing without mocks, here are a few links that can help you in your journey:
+Further reading:
 
 - [Ports and Adapters Architecture](http://wiki.c2.com/?PortsAndAdaptersArchitecture)
 - [Ports and Adapters / Hexagonal Architecture](https://www.dossier-andreas.net/software_architecture/ports_and_adapters.html)
