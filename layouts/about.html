@@ -1,46 +1,43 @@
 {{- define "main" }}
 <article class="page-article">
-    <div class="container container-wide">
+    <div class="container">
         <header class="article-header">
             <h1>{{ .Title }}</h1>
             <p class="page-lead">Android Software Engineer in London · AndroidX · Kotlin Multiplatform</p>
         </header>
 
-        <div class="about-split">
-            <div class="prose md-content">
-                <p>
-                    I am an Android Software Engineer on the <a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">AndroidX</a> team at <a href="https://google.com" target="_blank" rel="noopener">Google</a> in London, working on core Jetpack libraries including Lifecycle, SavedState, ViewModel, and Navigation, and bringing Kotlin Multiplatform support to APIs used across the Android ecosystem.
-                </p>
-                <p>
-                    I have been building software professionally since 2012, starting with web and backend systems in Brazil before moving to Berlin and then London to focus on Android architecture and developer experience. Along the way, I worked with teams at <a href="https://www.phunware.com" target="_blank" rel="noopener">Phunware</a>, <a href="https://www.deliveryhero.com" target="_blank" rel="noopener">Delivery Hero</a>, <a href="https://n26.com" target="_blank" rel="noopener">N26</a>, <a href="https://www.quandoo.com" target="_blank" rel="noopener">Quandoo</a>, and <a href="https://www.accenture.com" target="_blank" rel="noopener">Accenture</a> (Concrete Solutions).
-                </p>
-                <p style="margin-bottom:0">
-                    I care about clear API design, practical testing, and keeping code simple enough to understand in five minutes. You can browse my <a href="{{ "/talks/" | relURL }}">talks</a> or check my <a href="{{ "/uses/" | relURL }}">uses</a> page for the software and hardware I work with.
-                </p>
-            </div>
-            {{- with .Params.cover.image }}
-            <figure class="about-photo">
-                <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" />
-                {{- with $.Params.cover.caption }}
-                <figcaption>{{ . }}</figcaption>
-                {{- end }}
-            </figure>
+        {{- with .Params.cover.image }}
+        <figure class="about-cover">
+            <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" />
+            {{- with $.Params.cover.caption }}
+            <figcaption>{{ . }}</figcaption>
             {{- end }}
+        </figure>
+        {{- end }}
+
+        <div class="prose md-content">
+            <p>
+                I am an Android Software Engineer on the <a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">AndroidX</a> team at <a href="https://google.com" target="_blank" rel="noopener">Google</a> in London, working on core Jetpack libraries including Lifecycle, SavedState, ViewModel, and Navigation, and bringing Kotlin Multiplatform support to APIs used across the Android ecosystem.
+            </p>
+            <p>
+                I have been building software professionally since 2012, starting with web and backend systems in Brazil before moving to Berlin and then London to focus on Android architecture and developer experience. Along the way, I worked with teams at <a href="https://www.phunware.com" target="_blank" rel="noopener">Phunware</a>, <a href="https://www.deliveryhero.com" target="_blank" rel="noopener">Delivery Hero</a>, <a href="https://n26.com" target="_blank" rel="noopener">N26</a>, <a href="https://www.quandoo.com" target="_blank" rel="noopener">Quandoo</a>, and <a href="https://www.accenture.com" target="_blank" rel="noopener">Accenture</a> (Concrete Solutions).
+            </p>
+            <p>
+                I care about clear API design, practical testing, and keeping code simple enough to understand in five minutes. You can browse my <a href="{{ "/talks/" | relURL }}">talks</a> or check my <a href="{{ "/uses/" | relURL }}">uses</a> page for the software and hardware I work with.
+            </p>
         </div>
 
         <section class="about-section">
             <h2 class="mono-heading">Community</h2>
-            <div class="about-split">
-                <div class="prose md-content">
-                    <p style="margin-bottom:0">
-                        Since 2016, I have been a moderator at <a href="https://androiddevbr.org" target="_blank" rel="noopener">Android Dev BR</a>, the largest Android developer community in Brazil, bringing together 3,000+ engineers across 15 time zones to share knowledge, organize events, and help each other grow.
-                    </p>
-                </div>
-                <figure class="about-photo">
-                    <img src="{{ "images/android-dev-br-droidcon-london.jpg" | relURL }}" alt="Android Dev BR community at Droidcon London" loading="lazy" />
-                    <figcaption>Android Dev BR crew at Droidcon London</figcaption>
-                </figure>
+            <div class="prose md-content">
+                <p>
+                    Since 2016, I have been a moderator at <a href="https://androiddevbr.org" target="_blank" rel="noopener">Android Dev BR</a>, the largest Android developer community in Brazil, bringing together 3,000+ engineers across 15 time zones to share knowledge, organize events, and help each other grow.
+                </p>
             </div>
+            <figure class="community-photo">
+                <img src="{{ "images/android-dev-br-droidcon-london.jpg" | relURL }}" alt="Android Dev BR community at Droidcon London" loading="lazy" />
+                <figcaption>Android Dev BR crew at Droidcon London</figcaption>
+            </figure>
         </section>
 
         <section class="about-section">

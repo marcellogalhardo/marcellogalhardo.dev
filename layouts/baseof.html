@@ -28,9 +28,18 @@
 
     <script>
     (function () {
-        var saved = localStorage.getItem("theme");
-        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var apply = function () {
+            var override = localStorage.getItem("theme-override");
+            var dark = override ? override === "dark" : mq.matches;
+            if (dark) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+        };
+        apply();
+        if (mq.addEventListener) mq.addEventListener("change", apply);
     })();
     </script>
 
@@ -108,16 +117,21 @@
 
     <script>
     (function () {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
         var toggle = document.getElementById("theme-toggle");
         if (toggle) {
             toggle.addEventListener("click", function () {
                 var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-                if (isDark) {
-                    document.documentElement.removeAttribute("data-theme");
-                    localStorage.setItem("theme", "light");
-                } else {
+                var nextDark = !isDark;
+                if (nextDark) {
                     document.documentElement.setAttribute("data-theme", "dark");
-                    localStorage.setItem("theme", "dark");
+                } else {
+                    document.documentElement.removeAttribute("data-theme");
+                }
+                if (nextDark === mq.matches) {
+                    localStorage.removeItem("theme-override");
+                } else {
+                    localStorage.setItem("theme-override", nextDark ? "dark" : "light");
                 }
             });
         }
@@ -149,19 +163,44 @@
         });
 
         document.querySelectorAll(".prose pre").forEach(function (pre) {
+            var host = pre.parentElement && pre.parentElement.classList.contains("highlight") ? pre.parentElement : pre;
+            var wrap = document.createElement("div");
+            wrap.className = "code-wrap";
+            host.parentNode.insertBefore(wrap, host);
+
+            var code = pre.querySelector("code");
+            var lang = "";
+            if (code) {
+                lang = code.getAttribute("data-lang") || "";
+                if (!lang) {
+                    var m = (code.className || "").match(/language-([a-z0-9_-]+)/i);
+                    if (m) lang = m[1];
+                }
+            }
+
+            var header = document.createElement("div");
+            header.className = "code-header";
+
+            var label = document.createElement("span");
+            label.className = "code-lang";
+            label.textContent = lang || "code";
+
             var btn = document.createElement("button");
             btn.className = "copy-code";
             btn.type = "button";
             btn.textContent = "Copy";
             btn.addEventListener("click", function () {
-                var code = pre.querySelector("code");
                 var text = code ? code.innerText : pre.innerText;
                 navigator.clipboard.writeText(text).then(function () {
                     btn.textContent = "Copied";
                     setTimeout(function () { btn.textContent = "Copy"; }, 1600);
                 });
             });
-            pre.appendChild(btn);
+
+            header.appendChild(label);
+            header.appendChild(btn);
+            wrap.appendChild(header);
+            wrap.appendChild(host);
         });
     })();
     </script>
