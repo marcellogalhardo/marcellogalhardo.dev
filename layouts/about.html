@@ -1,93 +1,46 @@
 {{- define "main" }}
 <article class="page-article">
-    <div class="container">
+    <div class="container container-wide">
         <header class="article-header">
             <h1>{{ .Title }}</h1>
             <p class="page-lead">Android Software Engineer in London · AndroidX · Kotlin Multiplatform</p>
         </header>
 
-        {{- with .Params.cover.image }}
-        <figure class="about-cover">
-            <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" />
-            {{- with $.Params.cover.caption }}
-            <figcaption>{{ . }}</figcaption>
+        <div class="about-split">
+            <div class="prose md-content">
+                <p>
+                    I am an Android Software Engineer on the <a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">AndroidX</a> team at <a href="https://google.com" target="_blank" rel="noopener">Google</a> in London, working on core Jetpack libraries including Lifecycle, SavedState, ViewModel, and Navigation, and bringing Kotlin Multiplatform support to APIs used across the Android ecosystem.
+                </p>
+                <p>
+                    I have been building software professionally since 2012, starting with web and backend systems in Brazil before moving to Berlin and then London to focus on Android architecture and developer experience. Along the way, I worked with teams at <a href="https://www.phunware.com" target="_blank" rel="noopener">Phunware</a>, <a href="https://www.deliveryhero.com" target="_blank" rel="noopener">Delivery Hero</a>, <a href="https://n26.com" target="_blank" rel="noopener">N26</a>, <a href="https://www.quandoo.com" target="_blank" rel="noopener">Quandoo</a>, and <a href="https://www.accenture.com" target="_blank" rel="noopener">Accenture</a> (Concrete Solutions).
+                </p>
+                <p style="margin-bottom:0">
+                    I care about clear API design, practical testing, and keeping code simple enough to understand in five minutes. You can browse my <a href="{{ "/talks/" | relURL }}">talks</a> or check my <a href="{{ "/uses/" | relURL }}">uses</a> page for the software and hardware I work with.
+                </p>
+            </div>
+            {{- with .Params.cover.image }}
+            <figure class="about-photo">
+                <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" />
+                {{- with $.Params.cover.caption }}
+                <figcaption>{{ . }}</figcaption>
+                {{- end }}
+            </figure>
             {{- end }}
-        </figure>
-        {{- end }}
-
-        <div class="prose md-content">
-            <p>
-                I am an Android Software Engineer on the <a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">AndroidX team</a> at <a href="https://www.linkedin.com/company/google" target="_blank" rel="noopener">Google</a> in London, bringing Kotlin Multiplatform support to some of the most widely used Android libraries.
-            </p>
-            <p>
-                I have been building software professionally since 2012, starting in web and backend, moving through desktop, and focusing on Android. Along the way, I have gone from small teams to large engineering organisations building apps used by millions across more than 20 countries.
-            </p>
-            <p>
-                I am also a moderator of <a href="https://androiddevbr.org" target="_blank" rel="noopener">Android Dev BR</a>, the largest network of Android developers in Brazil. You can browse my <a href="{{ "/talks/" | relURL }}">talks</a> or check my <a href="{{ "/uses/" | relURL }}">uses</a> page for the software and hardware I work with.
-            </p>
         </div>
 
         <section class="about-section">
-            <h2 class="mono-heading">Experience</h2>
-            <div class="entry-list">
-                <div class="exp-row">
-                    <span class="entry-date">2022 – Now</span>
-                    <span class="entry-title"><strong>Google</strong> · Android Software Engineer (AndroidX: Lifecycle, ViewModel, SavedState, Navigation; prev. Large Screens)</span>
-                    <span class="entry-time">London</span>
-                </div>
-                <div class="exp-row">
-                    <span class="entry-date">2021 – 2022</span>
-                    <span class="entry-title"><strong>Phunware</strong> · Software Engineering Consultant</span>
-                    <span class="entry-time">Remote</span>
-                </div>
-                <div class="exp-row">
-                    <span class="entry-date">2021</span>
-                    <span class="entry-title"><strong>Delivery Hero</strong> · Staff Software Engineer (Android Developer Experience)</span>
-                    <span class="entry-time">Berlin</span>
-                </div>
-                <div class="exp-row">
-                    <span class="entry-date">2019 – 2021</span>
-                    <span class="entry-title"><strong>N26</strong> · Android Tech Lead &amp; Senior Android Engineer (Core Platform)</span>
-                    <span class="entry-time">Berlin</span>
-                </div>
-                <div class="exp-row">
-                    <span class="entry-date">2017 – 2019</span>
-                    <span class="entry-title"><strong>Quandoo</strong> · Senior Android Engineer</span>
-                    <span class="entry-time">Berlin</span>
-                </div>
-                <div class="exp-row">
-                    <span class="entry-date">2012 – 2017</span>
-                    <span class="entry-title"><strong>Earlier in Brazil</strong> · Concrete Solutions (Accenture), Mobicare, Alterdata, DIGICRIATIVA</span>
-                    <span class="entry-time">Rio de Janeiro</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="about-section">
-            <h2 class="mono-heading">Education</h2>
-            <div class="entry-list">
-                <div class="exp-row">
-                    <span class="entry-date">2014 – 2016</span>
-                    <span class="entry-title"><strong>MBA, Software Engineering</strong> · Federal University of Rio de Janeiro (UFRJ)</span>
-                    <span class="entry-time">Brazil</span>
-                </div>
-                <div class="exp-row">
-                    <span class="entry-date">2010 – 2014</span>
-                    <span class="entry-title"><strong>B.Sc., Computer Science</strong> · UNIFESO</span>
-                    <span class="entry-time">Brazil</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="about-section">
             <h2 class="mono-heading">Community</h2>
-            <p class="brand-desc">
-                Moderator at <a class="inline-accent" href="https://androiddevbr.org" target="_blank" rel="noopener">Android Dev BR</a> since 2016, the largest network of Android developers in Brazil (3,000+ members across 15 time zones).
-            </p>
-            <figure class="about-cover" style="margin-bottom:0">
-                <img src="{{ "images/android-dev-br-droidcon-london.jpg" | relURL }}" alt="Android Dev BR community at Droidcon London" loading="lazy" />
-                <figcaption>Android Dev BR crew at Droidcon London</figcaption>
-            </figure>
+            <div class="about-split">
+                <div class="prose md-content">
+                    <p style="margin-bottom:0">
+                        Since 2016, I have been a moderator at <a href="https://androiddevbr.org" target="_blank" rel="noopener">Android Dev BR</a>, the largest Android developer community in Brazil, bringing together 3,000+ engineers across 15 time zones to share knowledge, organize events, and help each other grow.
+                    </p>
+                </div>
+                <figure class="about-photo">
+                    <img src="{{ "images/android-dev-br-droidcon-london.jpg" | relURL }}" alt="Android Dev BR community at Droidcon London" loading="lazy" />
+                    <figcaption>Android Dev BR crew at Droidcon London</figcaption>
+                </figure>
+            </div>
         </section>
 
         <section class="about-section">

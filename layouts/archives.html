@@ -1,14 +1,22 @@
 {{- define "main" }}
 <section class="page-article">
-    <div class="container">
+    <div class="container container-wide">
         <header class="article-header">
             <h1>{{ .Title }}</h1>
-            {{- $posts := where site.RegularPages "Section" "posts" -}}
-            <p class="page-lead">{{ len $posts }} articles on Android, Kotlin, and software engineering.</p>
+            <p class="page-lead">Articles on Android, Kotlin, API design, and testing.</p>
         </header>
 
-        {{- range ($posts.GroupByDate "2006") }}
-        <div class="archive-year">
+        {{- $posts := where site.RegularPages "Section" "posts" -}}
+        {{- $groups := $posts.GroupByDate "2006" -}}
+        <div class="year-filter" role="group" aria-label="Filter by year">
+            <button class="year-btn active" type="button" data-year="all">All</button>
+            {{- range $groups }}
+            <button class="year-btn" type="button" data-year="{{ .Key }}">{{ .Key }}</button>
+            {{- end }}
+        </div>
+
+        {{- range $groups }}
+        <div class="archive-year" data-year-group="{{ .Key }}">
             <h2 class="archive-year-title">{{ .Key }} <span class="archive-count">{{ len .Pages }}</span></h2>
             <div class="entry-list">
                 {{- range .Pages }}
@@ -25,4 +33,20 @@
         {{- end }}
     </div>
 </section>
+
+<script>
+(function () {
+    var btns = document.querySelectorAll(".year-btn");
+    var groups = document.querySelectorAll("[data-year-group]");
+    btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var y = btn.getAttribute("data-year");
+            btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+            groups.forEach(function (g) {
+                g.hidden = y !== "all" && g.getAttribute("data-year-group") !== y;
+            });
+        });
+    });
+})();
+</script>
 {{- end }}
