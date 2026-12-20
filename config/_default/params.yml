@@ -1,5 +1,9 @@
 defaultTheme: dark
 disableThemeToggle: false
+ShowCodeCopyButtons: true
+ShowReadingTime: true
+ShowPostNavLinks: true
+ShowToc: true
 image: /logo.png
 
 assets:
