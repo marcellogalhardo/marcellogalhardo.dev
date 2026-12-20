@@ -17,7 +17,7 @@ When discussing Factory Methods, extension functions are often preferred in Kotl
 
 ## Wrapping an Instance
 
-If you want to take an existing instance and adapt it to a different object to meet another contract—such as creating a `ViewModelProvider.Factory` that internally uses a `javax.inject.Provider`—you’ll need a wrapper. An example from Kotlin's Standard Library is [asExecutor](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/as-executor.html), which performs a similar role.
+If you want to take an existing instance and adapt it to a different contract (such as creating a `ViewModelProvider.Factory` backed by a `javax.inject.Provider`), you need a wrapper. An example from Kotlin's Standard Library is [asExecutor](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/as-executor.html).
 
 Here’s an example of how such a wrapper could look:
 
@@ -34,7 +34,7 @@ fun <VM : ViewModel> Provider<out VM>.asViewModelProviderFactory(): ViewModelPro
 
 ## Mapping Data
 
-When you need to transform an instance by copying its data into a different format—like converting a `UserResponse` (DTO) into a `User` (domain entity)—a mapper is the right tool. Kotlin's Standard Library provides a great example with [toList](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/to-list.html).
+When you need to transform an instance by copying its data into a different format (like converting a `UserResponse` DTO into a `User` domain entity), use a mapper. Kotlin's Standard Library provides a clear example with [toList](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/to-list.html).
 
 ```kotlin
 fun UserDto.toUser(): User {
@@ -66,7 +66,7 @@ Kotlin’s constructors combined with named parameters cover most use cases for 
 ```kotlin
 inline fun buildImageLoader(
     builderAction: ImageLoaderBuilder.() -> Unit
-): String
+): ImageLoader
 
 data class ImageLoaderBuilder(
     var uri: URI,
@@ -103,7 +103,7 @@ fun <T> MutableStateFlow(value: T): MutableStateFlow<T> {
 
 ## Conclusion
 
-As demonstrated, Kotlin’s Standard Library is an excellent resource for designing code that enhances discoverability for Kotlin developers. Kotlin’s consistency can be a powerful advantage — why not leverage it?
+Kotlin’s Standard Library already establishes clear naming conventions that every Kotlin developer recognizes. Matching them makes your APIs immediately discoverable.
 
 ---
 

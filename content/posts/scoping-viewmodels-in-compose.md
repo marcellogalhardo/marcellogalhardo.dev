@@ -28,7 +28,7 @@ These new APIs close that gap:
 ## Basic Usage
 
 ```kotlin
-// Parent-scoped ViewModel — behaves as before.
+// Parent-scoped ViewModel (behaves as before).
 val parentViewModel = viewModel<ParentViewModel>()
 
 // Create a child-scoped owner.
@@ -37,9 +37,9 @@ val childOwner = rememberViewModelStoreOwner()
 // ViewModel scoped to the child owner.
 val childViewModel = viewModel<ChildViewModel>(childOwner)
 
-// Optionally propagate the owner down the composition tree.
+// Optionally propagate owner down composition tree.
 CompositionLocalProvider(LocalViewModelStoreOwner provides childOwner) {
-    // Composables here resolve ViewModels from childOwner.
+    // Resolves ViewModels from childOwner.
 }
 ```
 

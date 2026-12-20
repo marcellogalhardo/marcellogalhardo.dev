@@ -18,7 +18,7 @@ Lifecycle [2.9.0-alpha01](https://developer.android.com/jetpack/androidx/release
 
 ## Why It Matters
 
-You can test a [`ViewModel`](https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=99) by simply creating an instance using its constructor in your test code. However, this approach has limitations — there is no straightforward way to:
+You can test a [`ViewModel`](https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=99) by creating an instance using its constructor in your test code. However, this approach has limitations: there is no straightforward way to:
 
 - Trigger [`ViewModelStore.clear()`](https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModelStore.kt;l=56)/[`ViewModel.onCleared()`](https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=167).
 - Simulate a [save and restore instance state](https://developer.android.com/topic/libraries/architecture/saving-states#onsaveinstancestate).
@@ -66,10 +66,10 @@ class MyViewModelTest {
       // Set a ViewModel state.  
       it.viewModel.handle["key"] = MyData("John", "Doe")
 
-      // Recreate ViewModel, simulating a state restoration (including parcelize).  
+      // Simulate process death and state restoration (including Parcelize).
       it.recreate()
 
-      // Verify state is restored correctly after parcelize.  
+      // Assert state survived restoration.
       assertThat(it.viewModel.handle["key"]).isEqualTo(MyData("John", "Doe"))
     }
   }

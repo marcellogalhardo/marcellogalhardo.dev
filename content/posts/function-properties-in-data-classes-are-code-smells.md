@@ -13,12 +13,9 @@ tags:
   - kmp
 ---
 
-To me, using functions as properties in the primary constructor of a data class is a **code smell**. Here's why:
+Using function properties in the primary constructor of a Kotlin `data class` is usually a **code smell**.
 
-- **Data classes represent data.** Data is a value. Data is never executed.
-- **Functions are not data.** They produce values when executed.
-
-**Note:** By the book, a **function** returns a value, while a **procedure** executes commands. In both cases, **neither is data**.
+A `data class` exists to hold values with structural equality (`equals()`, `hashCode()`, and `toString()`). Two separate lambda instances with identical behavior are still compared by reference, not by behavior, which breaks the value-equality contract callers expect from a `data class`.
 
 ### Why It Matters
 
@@ -93,15 +90,19 @@ You can find the example above at [this link](https://pl.kotl.in/49cN7r5Wu).
 
 ### Issues in Detail
 
-1. **Equality** (`equals`): Functions are never equal, even if they are duplicates of each other. 
-2. **Hash Codes** (`hashCode`): Different instances with the same data generate different hashes.
-3. **String Representation** (`toString`): Functions produce generic output, leading to misleading comparisons.
+1. **Equality** (`equals`): Two separate lambda instances are not equal, even when their body is identical.
+2. **Hash Codes** (`hashCode`): Two instances holding the same data produce different hash codes.
+3. **String Representation** (`toString`): Functions print generic type names, so unequal instances produce identical strings.
 
 For example, using an assertion library? You might encounter:
 
 > "(non-equal value with same string representation)"
 
 This happens because function properties can't be meaningfully compared or represented, causing `equals` and `toString` to behave inconsistently.
+
+### When It Is Fine
+
+Some UI frameworks (such as Compose with [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping#lambda-memoization), or libraries like Circuit) intentionally memoize lambdas so function references stay stable across recompositions. If your framework guarantees reference stability and you accept that tradeoff, a function property can work cleanly. The issue shows up in general Kotlin code where callers expect value-based equality.
 
 ### The Solution
 

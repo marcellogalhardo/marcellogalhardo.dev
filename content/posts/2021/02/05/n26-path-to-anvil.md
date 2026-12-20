@@ -17,7 +17,7 @@ This post represents my personal experience while working at N26. I do not speak
 
 N26 Android App's current codebase has a million lines of code, 280+ modules, and 30+ engineers working in 4 different countries and different timezones in a mono repository. Our modules are divided into features and libraries, and we have been using "[Sample Apps](https://cashapp.github.io/2020-08-25/attacking-build-times-with-sample-apps)" for years now as our full app build time might take up to 20 minutes.
 
-Today I will share a little about my story with Dagger inside the company, why we adopted Anvil, some of the challenges we faced, and what the results are so far.
+Here is why we adopted Anvil on top of Dagger, the challenges we hit, and the results we saw.
 
 # Dagger, (oh, my)
 
@@ -115,7 +115,7 @@ Also, the fact it does not rely on KAPT is a **tremendous advantage** for large 
 
 ![Kill KAPT](/images/2021/02/05/no-more-kapt.png)
 
-Finally, as you can see above, many of Hilt's features can be implemented in Anvil. However, it is vital to keep in mind Anvil is not a silver bullet. It is essential to have people in your team that understand Dagger and Dependency Injection to build the integrations you might need.
+Many of Hilt's features can be built on Anvil, though Anvil is not a silver bullet: you still need engineers who understand Dagger and Dependency Injection to maintain those integrations.
 
 # Update 2021.02.25
 

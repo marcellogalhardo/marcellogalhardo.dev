@@ -24,7 +24,7 @@ tags:
 2. False Sense of Security. High test coverage achieved through extensive mocking can create a false sense of security. When all dependencies are mocked, we may overlook the fact that no real behavior is being tested.
 3. Slow Test Execution[^1]. Reflection and proxies used by mock libraries can lead to sluggish test execution, slowing down the test suite when they increase in quantity.
 
-The primary purpose of a mock library is to aid developers in their work. If a codebase relies solely on the presence of mocks for testability, it indicates potential design flaws[^2].
+Mocks are useful at system boundaries and in legacy code you cannot easily refactor. However, when every unit test needs a mock library just to construct a class, that friction usually points to tight coupling[^2].
 
 > "There is a deep synergy between testability and good design. All of the pain that we feel when writing unit tests points at underlying design problems."
 > -- Michael Feathers
@@ -75,14 +75,14 @@ data class Employee(
 
 The view is already implemented, our task is to develop the `ViewModel` that acts as the bridge between the `View` and the `Repository`.
 
-A **naive** implementation of the `BirthdayViewModel` could be as follows:
+A **typical** implementation of `BirthdayViewModel` looks like this:
 
 ```kotlin
 class BirthdayViewModel(
 	repository: EmployeeRepository,
 ) : ViewModel() {
 
-	private val _employeeBirthdays = MutableStateFlow(emptyListOf<Employee>())
+	private val _employeeBirthdays = MutableStateFlow(emptyList<Employee>())
 	val employeeBirthdays = _employeeBirthdays.asStateFlow()
 
 	init {
@@ -124,36 +124,31 @@ class BirthdayViewModel(
     now: () -> LocalDate,
 ) : ViewModel() {
 
-	private val _employeeBirthdays = MutableStateFlow(emptyListOf<String>())
+	private val _employeeBirthdays = MutableStateFlow(emptyList<Employee>())
 	val employeeBirthdays = _employeeBirthdays.asStateFlow()
 
 	init {
 		viewModelScope.launch {
 			val today = now()
 			_employeeBirthdays.value = findEmployees()
-				.filter { it -> it.birthday.month == month && it.birthday.dayOfMonth == today.dayOfMonth }
+				.filter { it.birthday.month == today.month && it.birthday.dayOfMonth == today.dayOfMonth }
 		}
 	}
 
     data class Employee(val name: String, val birthday: LocalDate)
 }
 
-// For simplicity, will do all wiring in the factory.
-// Keep in mind they can be placed in different files and/or Gradle modules.
-// In a **real world project**, you will want to use Dagger Hilt or Koin Android for doing the wiring and bindings.
+// Wired inline for brevity; split across modules or use DI in production.
 val BirthdayViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
 	initializer {
 		val application = (this[APPLICATION_KEY] as MyApplication)
 		val repository = application.employeeRepository
-		// Pay attention to the `findEmployees` argument, that is the point of the article.
 		BirthdayViewModel(
 			findEmployees = suspend {
-				// Creates a map from `Repository.findEmployees` to `BirthdayViewModel.Employee`.
-				// Could be a class or higher-order function if you want to test it in isolation too.
-				// The implementation here is NOT the point of the article, but a way to show the point.
+				// Map shared repo model to feature-owned Employee.
 				repository
 					.findEmployees()
-					.map { it -> BirthdayViewModel.Employee(it.name, it.birthday) }
+					.map { BirthdayViewModel.Employee(it.name, it.birthday) }
 			},
 			now = LocalDate::now,
 		)
@@ -174,7 +169,7 @@ The following diagram provides a visual representation of the relationship betwe
 
 ### Wrapping Up
 
-In conclusion, relying excessively on mocks can lead to various pitfalls. By minimizing dependencies, we can achieve more robust and maintainable code. This architectural approach, known as "Ports & Adapters,"[^7] allows for interchangeable adapters, enabling different implementations for production and testing scenarios. Embracing testable design principles ensures that our tests accurately reflect the desired behaviour of the system, fostering a more reliable and efficient software development process.
+Mocks are not inherently bad, but leaning on them everywhere hides tight coupling. By passing only the functions a class actually needs, you apply "Ports & Adapters"[^7] at the function level: production wires the real repository, and tests pass a one-line fake.
 
 If you want to learn more about testing without mocks, here are a few links that can help you in your journey:
 

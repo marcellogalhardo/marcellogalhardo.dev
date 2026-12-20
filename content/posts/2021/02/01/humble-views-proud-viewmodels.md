@@ -12,13 +12,13 @@ tags:
 - kotlin
 ---
 
-The Android Community has long advocated that Activities and Fragments were views  -  but this perception has changed over time. For good. Let's dive deep into how to design views and view models, how they wire to a LifecycleOwner, and how this can positively impact your app's testability.
+The Android community long treated Activities and Fragments as views, but that perception has changed for the better. Here is how to design humble views and ViewModels, wire them to a `LifecycleOwner`, and keep your UI easy to test.
 
 ![Sign-Up Form](/images/2021/02/01/sign-up-form.png)
 
 To better describe how to build humble views we will be developing an elementary Sign-Up form with an email, a password text field and two buttons: a cancel that pops the user's back stack and a sign up that creates an account and moves the user to the home screen.
 
-> ["Fragment is not your View" - Juliano Moraes](https://medium.com/r?url=https%3A%2F%2Fnetflixtechblog.com%2Fmaking-our-android-studio-apps-reactive-with-ui-components-redux-5e37aac3b244)
+> ["Fragment is not your View" (Juliano Moraes)](https://medium.com/r?url=https%3A%2F%2Fnetflixtechblog.com%2Fmaking-our-android-studio-apps-reactive-with-ui-components-redux-5e37aac3b244)
 
 **Heads-up:** this article expects you to be familiar with Dependency Injection (but no particular framework), Coroutines, Fragment, and View Binding. I won't use Jetpack's ViewModel, but the code here is entirely compatible. I will not cover any other aspects outside humble Views and ViewModels.
 
@@ -103,9 +103,9 @@ class SignUpViewModel(
 
   fun onSignUpClicked() {
     runCatching {
-      // Try to parse e-mail and validate password. If yes, save.
-      val email: String = // parse e-mail.
-      val password: String = // verify if password is acceptable.
+      // Parse email and validate password before saving.
+      val email: String = // parse email
+      val password: String = // validate password
       repository.signUp(email, password)
     }.fold(
       onSuccess = { _navigation.sendIn(scope, Navigation.Push(SignUpRoutes.Home)) },
@@ -118,7 +118,7 @@ class SignUpViewModel(
   }
 
   private fun updateSignUpEnabled() {
-    // Naive logic to enable sign up.
+    // Simple sign-up validation.
     _isSignUpEnabled = email.isNotBlank() && password.isNotBlank()
   }
 }
@@ -130,7 +130,7 @@ Each field has a different requirement: two-way or one-way binding.
 
 TextFields require a two-way binding as we want to get updates when the user types new content while preserving the ability to update its content whenever necessary. Exposing it as a `MutableStateFlow` allows us to move all sanitization logic to the view model (see `onSignUpClicked`) and ensure the View is as humble as possible.
 
-The sign-up button state requires a one-way binding (see `isSignUpEnabled`)  -  only the `ViewModel` can change its state based on validation logic.
+The sign-up button state requires a one-way binding (see `isSignUpEnabled`): only the `ViewModel` can change its state based on validation logic.
 
 #### Why not model my UI State as a single flow in the ViewModel?
 
@@ -147,13 +147,13 @@ The UI Controller. Usually, a `Fragment` responsible for a section of the screen
 ```kotlin
 class SignUpFragment : Fragment() {
 
-    // Retain the instance across configuration changes.
+    // Survives configuration changes.
     private val viewModel by retain { entry ->
         val repository: SignUpRepository = // creates the repository
             SignUpViewModel(entry.savedStateHandle, entry.scope, repository)
     }
 
-    // Creates your View and connects to the ViewModel.
+    // Create View and bind to ViewModel.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -182,14 +182,14 @@ class SignUpFragment : Fragment() {
 
 # Testing
 
-We designed our View as a Humble Object to let us quickly test both `View` and `ViewModel`. As you might have perceived, the `ViewModel` is straightforward to write tests as we do not depend on any Android related class.
+We designed the `View` as a Humble Object so both `View` and `ViewModel` stay easy to test. Because `ViewModel` has no Android framework dependencies, writing unit tests for it is straightforward:
 
 ```kotlin
 class SignUpViewModelTest {
 
   private val scope = TestCoroutineScope()
 
-  // A fake version of the data source to not cross boundaries like network and database.
+  // In-memory fake avoids network and DB boundaries.
   private val dataSource = TestDataSource()
 
   private fun createSut(): SignUpViewModel {
@@ -236,11 +236,9 @@ class SignUpViewTest {
 
 # Conclusion
 
-It is relatively easy to see that `View`s, in Android, are strongly tied to the concept of their functionality. Humble Views is a way to create a clear separation between them and the Android Framework aiming for scalability, readability, and maybe the most essential point, testing.
+Keeping `View`s humble separates UI rendering from the Android framework, improving readability, composition, and testability. Treating the `LifecycleOwner` as a wiring layer rather than your `View` keeps the `ViewModel` fast to test in isolation.
 
-In this article, we applied Humble Object pattern and MVVM concepts to create the circumstances that would allow developers to test `View`s and `ViewModel`s with ease even when they are strongly tied conceptually. Additionally, understanding that the `LifecycleOwner` is not your `View` will help you to ensure your code is highly testable.
-
-Other than testing, projects that use this approach can easily compose more complex `View`s, and `ViewModel`s, from smaller objects. Lastly, this approach fits with Jetpack Compose: replace the `View` with a `@Composable` and reuse the `ViewModel`!
+It also translates directly to Jetpack Compose: replace the `View` with a `@Composable` and reuse the `ViewModel`.
 
 **Happy Coding!** 😎
 

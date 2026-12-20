@@ -14,9 +14,7 @@ tags:
 
 Modeling is a critical task in Software Development: good models reduce the risk of bugs, increase readability and improve maintainability. However, we can often see developers focusing on *"How can I code this?"*, and they are done with their task when they find a way to code it. This inherently reduces the domain modeling to the abuse of primitives and shallow design where any inconsistent state is allowed.
 
-To better explain, let's consider the hypothetical requirements:
-- Your team is developing a feature to order items in e-commerce.
-- Your job is to design the models of this feature.
+Consider a simple e-commerce order feature where you need to design the domain models:
 
 The simplest way to do that might look like the code below.
 
@@ -117,11 +115,11 @@ The new API makes it impossible to create an invalid instance of an `Order`. It 
 
 1. What about the number of classes?
 
-Good models often will involve more classes and specific validations - but keep in mind those are already in our code. Remember all those checks to verify if the parameter of `findOrderById` is valid? Or that `IllegalArgumentException` when you expected a quantity but received a negative number? Now they are explicitly defined in our domain and can be easily found.
+Good models involve more classes and validations, but keep in mind those checks already exist in your code. Remember all the guards checking if the parameter of `findOrderById` is valid, or the `IllegalArgumentException` when a quantity was negative? Now they live in one explicit place in the domain.
 
 2. What about the number of lines of code?
 
-It is true that now you need to cover more ground, but it is also true that you reduced the number of corner cases. Before, your tests had to cover if the `findOrderById` parameter is valid. Now, the compiler will ensure the parameter is always correct - if the code compiles, you know you are receiving a correct `UUID`. In the end, you are making safer code and reducing the number of tests you will need.
+You write more types up front, but you eliminate entire classes of edge cases. Before, tests had to verify whether `findOrderById` received a valid UUID. Now the compiler guarantees it: if the code compiles, the parameter is already a valid `UUID`. You end up with safer code and fewer defensive tests.
 
 3. Should I have a class for each property?
 

@@ -29,18 +29,18 @@ Here's how you can use it.
 ```kotlin
 class MyAppComponentFactory : AppComponentFactory() {
 
-    // Customize the instantiation of Application class here.
+    // Custom Application instantiation.
     override fun instantiateApplication(
         classLoader: ClassLoader,
         className: String,
     ): Application = when (className) {
         MyApplication::class.java.name -> MyApplication()
 
-        // Fallback to Android's default implementation.
+        // Fall back to Android default.
         else -> super.instantiateApplication(cl, className)
     }
 
-    // Customize the instantiation of Activity class here.
+    // Custom Activity instantiation.
     override fun instantiateActivity(
         classLoader: ClassLoader,
         className: String,
@@ -48,7 +48,7 @@ class MyAppComponentFactory : AppComponentFactory() {
     ): Activity = when (className) {
         MyActivity::class.java.name -> MyActivity()
 
-        // Fallback to Android's default implementation.
+        // Fall back to Android default.
         else -> super.instantiateActivity(cl, className, intent)
     }
 
@@ -75,7 +75,7 @@ Here's how you can use it.
 ```kotlin
 class MyLayoutInflaterFactory : LayoutInflater.Factory2 {
 
-    // Create and return a custom View based on the parent, name, context, and attributes.
+    // Create custom View from parent, name, context, and attrs.
     override fun onCreateView(
         parent: View?,
         name: String,
@@ -84,7 +84,7 @@ class MyLayoutInflaterFactory : LayoutInflater.Factory2 {
     ): View? = when (name) {
         MyCustomView::class.java.name -> MyCustomView(context, attrs, /* defStyleAttr = */ null)
 
-        // Return null to fallback to Android's default implementation.
+        // Return null to fall back to Android default.
         else -> null
     }
 
@@ -206,7 +206,7 @@ class MyFragmentFactory : FragmentFactory() {
     ): Fragment = when (className) {
         MyFragment::class.java.name -> MyFragment()
 
-        // Fallback to Android's default implementation.
+        // Fall back to Android default.
         else -> super.instantiate(classLoader, className)
     }
 }
@@ -268,7 +268,7 @@ Here's how you can use it.
 ```kotlin
 class MyWorkerFactory : WorkerFactory() {
 
-   // Customize the creation of your worker based on the workerClassName and workerParameters.
+   // Custom Worker creation using workerClassName and workerParameters.
    override fun createWorker(
       appContext: Context,
       workerClassName: String,
@@ -276,7 +276,7 @@ class MyWorkerFactory : WorkerFactory() {
    ): ListenableWorker? = when (workerClassName) {
       MyWorker::class.java.name -> MyWorker(appContext, workerParameters)
 
-      // Return null to fallback to Android's default implementation.
+      // Return null to fall back to Android default.
       else -> null
    }
 }

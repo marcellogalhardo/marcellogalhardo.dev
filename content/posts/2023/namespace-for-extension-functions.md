@@ -11,7 +11,7 @@ tags:
 - kotlin
 ---
 
-A few weeks ago, I had to create an extension function - a usual task for any Kotlin developer. But there were a few limitations:
+A few weeks ago, I needed to create an extension function, a routine task in Kotlin. There were a few constraints:
 * The receiver was a common type, polluted with too many methods.
 * The extension function was only relevant to my feature package.
 * Creating a ~~Gradle~~ module was out of scope.
@@ -30,7 +30,7 @@ Here is an example:
 // Namespace object.
 internal object MyFeatureActivityManagers {
 
-  // Extension functions that are only relevant to my feature.
+  // Feature-scoped extensions.
   fun ActivityManager.doSomethingThatOnlyYouCare() = TODO("")
   fun ActivityManager.doSomethingThatOnlyYouCareToo() = TODO("")
 }
@@ -60,7 +60,7 @@ What I mean by discoverability is that IntelliJ IDEA seems to have a hierarchy f
 - Global extensions
 - Object extensions
 
-Hence, IDEA will only suggest your shiny function to other developers if they are actively looking for it.
+IDEA will only suggest your extension to other developers if they are actively looking for it.
 
 ## What's up with the naming?
 
