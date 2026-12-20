@@ -1,6 +1,25 @@
+<p align="center">
+  <a href="https://marcellogalhardo.dev">
+    <img alt="Marcello Galhardo" src="static/brand/logo-tile-512.png" width="72" height="72">
+  </a>
+</p>
+
 # marcellogalhardo.dev
 
-Personal website and blog built with [Hugo](https://gohugo.io/) and [PaperMod](https://github.com/adityatelange/hugo-PaperMod), deployed to GitHub Pages.
+Personal blog and talks archive of Marcello Galhardo, built with [Hugo](https://gohugo.io/) and deployed to GitHub Pages.
+
+## Where to Edit Content
+
+| What you want to update | File or folder |
+| --- | --- |
+| Blog posts | [`content/posts/`](content/posts/) |
+| Talks & slides | [`data/talks.yaml`](data/talks.yaml) |
+| Home page | [`layouts/home.html`](layouts/home.html) |
+| About page | [`layouts/about.html`](layouts/about.html) |
+| Uses page | [`content/uses.md`](content/uses.md) |
+| Brand page & assets | [`layouts/brand.html`](layouts/brand.html) and [`static/brand/`](static/brand/) |
+| Site navigation & config | [`config/_default/hugo.toml`](config/_default/hugo.toml) |
+| Styles & syntax highlighting | [`assets/css/style.css`](assets/css/style.css) and [`assets/css/includes/chroma-styles.css`](assets/css/includes/chroma-styles.css) |
 
 ## Local Development
 
@@ -20,3 +39,9 @@ hugo --gc --minify
 ## Deployment
 
 Pushing to `main` builds and deploys automatically via [GitHub Actions](.github/workflows/github-pages.yml) to [marcellogalhardo.dev](https://marcellogalhardo.dev).
+
+## Copyright & License
+
+Copyright &copy; Marcello Galhardo. All rights reserved.
+
+All original articles, talks, photography, custom Hugo theme, layout, UI/UX design, code, and brand assets in this repository are the property of Marcello Galhardo and may not be reproduced or redistributed without permission. Conference organisers and media may use the official assets listed at [marcellogalhardo.dev/brand](https://marcellogalhardo.dev/brand/) solely to credit or promote Marcello Galhardo.
