@@ -53,6 +53,7 @@
     <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     {{- if and .IsPage (eq .Section "posts") }}
     <div id="reading-progress" aria-hidden="true"></div>
     {{- end }}
@@ -83,7 +84,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         {{- block "main" . }}{{- end }}
     </main>
 
