@@ -8,7 +8,7 @@
 
         {{- with .Params.cover.image }}
         <figure class="about-cover">
-            <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" />
+            <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" width="2000" height="666" />
             {{- with $.Params.cover.caption }}
             <figcaption>{{ . }}</figcaption>
             {{- end }}
@@ -36,7 +36,7 @@
                     </p>
                 </div>
                 <figure class="community-photo">
-                    <img src="{{ "images/android-dev-br-droidcon-london.jpg" | relURL }}" alt="Android Dev BR community at Droidcon London" loading="lazy" />
+                    <img src="{{ "images/android-dev-br-droidcon-london.jpg" | relURL }}" alt="Android Dev BR community at Droidcon London" width="1400" height="1055" loading="lazy" />
                     <figcaption>Android Dev BR crew at Droidcon London</figcaption>
                 </figure>
             </div>
