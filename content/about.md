@@ -9,7 +9,7 @@ cover:
 
 I am an Android Software Engineer on the [AndroidX team](https://developer.android.com/jetpack/androidx) at [Google](https://www.linkedin.com/company/google) in London, bringing Kotlin Multiplatform support to some of the most widely used Android libraries.
 
-I have been building software professionally since 2012, starting in web and backend, moving through desktop, and focusing on Android. Along the way, I have worked from small teams at [Quandoo](https://www.linkedin.com/company/quandoo) to large Android teams at [Delivery Hero](https://www.linkedin.com/company/delivery-hero-se) and [N26](https://www.linkedin.com/company/n26), where I worked on the consumer app and later led the Android Platform team on apps with millions of users across more than 20 countries.
+I have been building software professionally since 2012, starting in web and backend, moving through desktop, and focusing on Android. Along the way, I have gone from small teams at [Quandoo](https://www.linkedin.com/company/quandoo) to large Android organizations at [Delivery Hero](https://www.linkedin.com/company/delivery-hero-se) and [N26](https://www.linkedin.com/company/n26). At N26, I worked on the consumer app and later led the Android Platform team on apps used by millions across more than 20 countries.
 
 I am also a moderator of [Android Dev BR](https://androiddevbr.org), the largest network of Android developers in Brazil. You can browse my [talks](/talks/) or check my [uses](/uses/) page for the software and hardware I work with.
 
