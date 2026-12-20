@@ -9,7 +9,7 @@ enableGitInfo = true
   home = ["HTML", "RSS", "JSON"]
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 20
 
 [markup]
   [markup.highlight]

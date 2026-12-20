@@ -4,6 +4,8 @@ ShowCodeCopyButtons: true
 ShowReadingTime: true
 ShowPostNavLinks: true
 ShowToc: true
+ShowBreadCrumbs: true
+ShowRssButtonInSectionTermList: true
 author: "Marcello Galhardo"
 description: "Android Software Engineer on the AndroidX team at Google. Articles and talks on Kotlin, Kotlin Multiplatform, Jetpack Compose, and Android architecture."
 keywords:
