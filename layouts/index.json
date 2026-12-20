@@ -1,12 +1,29 @@
 {{- $items := slice -}}
 {{- range where site.RegularPages "Section" "posts" -}}
   {{- $items = $items | append (dict
+    "type" "post"
     "title" .Title
     "permalink" .RelPermalink
     "date" (.Date.Format "2006-01-02")
-    "readingTime" (printf "%d min" .ReadingTime)
+    "meta" (printf "%d min" .ReadingTime)
     "tags" (delimit (.Params.tags | default slice) " ")
     "content" (.Plain | truncate 1200)
+    "external" false
   ) -}}
+{{- end -}}
+{{- range hugo.Data.talks -}}
+  {{- $yr := .year -}}
+  {{- range .items -}}
+    {{- $items = $items | append (dict
+      "type" "talk"
+      "title" .title
+      "permalink" .url
+      "date" (printf "%s %s" $yr .date)
+      "meta" (printf "%s ↗" .venue)
+      "tags" (printf "talk %s %s %s" .venue .kind $yr)
+      "content" ""
+      "external" true
+    ) -}}
+  {{- end -}}
 {{- end -}}
 {{- $items | jsonify -}}
