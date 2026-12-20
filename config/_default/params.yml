@@ -4,7 +4,16 @@ ShowCodeCopyButtons: true
 ShowReadingTime: true
 ShowPostNavLinks: true
 ShowToc: true
-image: /logo.png
+author: "Marcello Galhardo"
+description: "Android Software Engineer on the AndroidX team at Google. Articles and talks on Kotlin, Kotlin Multiplatform, Jetpack Compose, and Android architecture."
+keywords:
+  - Android
+  - Kotlin
+  - Kotlin Multiplatform
+  - Jetpack Compose
+  - AndroidX
+images:
+  - "/logo.png"
 
 assets:
   favicon: "/images/favicon/favicon.ico"
@@ -23,9 +32,6 @@ profileMode:
   buttons:
     - name: Posts
       url: "/posts"
-
-cover:
-  image: "https://avatars.githubusercontent.com/u/4348197?s=400&u=c27e3f938a61471e2eebc00d6c8ab8826b0af816&v=4"
 
 socialIcons:
   - name: "bluesky"
