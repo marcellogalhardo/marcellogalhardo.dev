@@ -10,6 +10,8 @@ categories:
 tags:
 - kotlin
 - software-engineering
+aliases:
+  - /posts/2021/10/07/deep-models/
 ---
 
 Modeling is a critical task in Software Development: good models reduce the risk of bugs, increase readability and improve maintainability. However, we can often see developers focusing on *"How can I code this?"*, and they are done with their task when they find a way to code it. This inherently reduces the domain modeling to the abuse of primitives and shallow design where any inconsistent state is allowed.

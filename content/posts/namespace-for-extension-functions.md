@@ -9,6 +9,8 @@ categories:
 - software development
 tags:
 - kotlin
+aliases:
+  - /posts/2023/namespace-for-extension-functions/
 ---
 
 A few weeks ago, I needed to create an extension function, a routine task in Kotlin. There were a few constraints:

@@ -11,6 +11,8 @@ tags:
 - android
 - kotlin
 - software-engineering
+aliases:
+  - /posts/2020/02/01/naming-factory-methods/
 ---
 
 When discussing Factory Methods, extension functions are often preferred in Kotlin. However, naming these functions in a discoverable way without cluttering your project's namespace can be challenging. A great source of inspiration is Kotlin's Standard Library, which offers numerous examples to guide function design.

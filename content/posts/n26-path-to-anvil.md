@@ -11,6 +11,8 @@ tags:
 - android
 - dagger
 - anvil
+aliases:
+  - /posts/2021/02/05/n26-path-to-anvil/
 ---
 
 This post represents my personal experience while working at N26. I do not speak for the company nor for other employees.

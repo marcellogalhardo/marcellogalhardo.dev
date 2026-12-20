@@ -11,6 +11,8 @@ tags:
 - android
 - compose
 - gradle
+aliases:
+  - /posts/2021/03/30/using-compose-beta-on-as-4-1/
 ---
 
 Jetpack Compose hit Beta! Many teams are excited to experiment with Compose, but as you might know, since [1.0.0-alpha04](https://developer.android.com/jetpack/androidx/releases/compose-compiler#compiler-1.0.0-alpha04), the compiler has been refactored to a new group and became incompatible with the current Android Studio (AS) 4.1 stable:

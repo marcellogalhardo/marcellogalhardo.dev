@@ -10,6 +10,8 @@ categories:
 tags:
 - android
 - kotlin
+aliases:
+  - /posts/2021/02/01/humble-views-proud-viewmodels/
 ---
 
 The Android community long treated Activities and Fragments as views, but that perception has changed for the better. Here is how to design humble views and ViewModels, wire them to a `LifecycleOwner`, and keep your UI easy to test.
