@@ -11,6 +11,10 @@ copyright = "[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)"
 [pagination]
   pagerSize = 10
 
+[markup]
+  [markup.highlight]
+    noClasses = false
+
 [services]
   [services.googleAnalytics]
     id = "G-7LK7ENB813"
