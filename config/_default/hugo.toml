@@ -5,6 +5,9 @@ theme = "paper-mod"
 enableRobotsTXT = true
 copyright = "[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)"
 
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [pagination]
   pagerSize = 10
 
@@ -36,3 +39,9 @@ copyright = "[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)"
     name = "Uses"
     url = "/uses/"
     weight = 4
+
+  [[menu.main]]
+    identifier = "search"
+    name = "Search"
+    url = "/search/"
+    weight = 5
