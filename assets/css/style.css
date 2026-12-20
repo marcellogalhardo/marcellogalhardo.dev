@@ -17,8 +17,8 @@
     --ink: #f2f2f5;
     --ink-muted: #9b9ba6;
     --border: #32323a;
-    --accent: #8b7aff;
-    --accent-soft: rgba(139, 122, 255, 0.14);
+    --accent: #aba0ff;
+    --accent-soft: rgba(171, 160, 255, 0.16);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
