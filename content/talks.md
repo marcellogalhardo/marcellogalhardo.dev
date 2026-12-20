@@ -6,7 +6,7 @@ draft: false
 - May 21, 2026: [Peeling back the Layers: A Navigation3 Deep Dive (KotlinConf)](https://youtu.be/6g2mjgljn7M)
 - September 25, 2025: [Custom Codecs with KotlinX Serialization (Droidcon Berlin)](https://www.youtube.com/watch?v=qkbrtlIhrR8)
 - May 23, 2025: [Lessons learned decoupling Architecture Components from platform specific code (KotlinConf)](https://youtu.be/jDz_yNZkEzk)
-- September 6, 2024: [Lifecycle path to Multiplaform (Droidcon Lisbon)](https://youtu.be/Fd7jJaMN968)
+- September 6, 2024: [Lifecycle path to Multiplatform (Droidcon Lisbon)](https://youtu.be/Fd7jJaMN968)
 - August 9, 2024: [Lifecycle path to Multiplatform (Android Developers)](https://www.youtube.com/watch?v=k1PIzEIO6jo)
 - July 4, 2024: [Lifecycle path to Multiplatform (Droidcon Berlin)](https://www.youtube.com/watch?v=3NHAuuXPt1M)
 - April 29, 2021: [Anvil na Prática (PT-BR)](https://www.youtube.com/watch?v=AVZlStXTJJg)
