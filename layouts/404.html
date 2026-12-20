@@ -1,0 +1,10 @@
+{{- define "main" }}
+<section class="page-article">
+    <div class="container">
+        <p class="error-code">$ status 404</p>
+        <h1>Page not found.</h1>
+        <p class="page-lead">That path does not exist here. Try searching or head back home.</p>
+        <p><a class="more-link" href="{{ "/" | relURL }}">&larr; Return home</a></p>
+    </div>
+</section>
+{{- end }}

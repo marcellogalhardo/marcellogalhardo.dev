@@ -1,0 +1,53 @@
+{{- define "main" }}
+<article class="page-article">
+    <div class="container">
+        <header class="article-header">
+            {{- if eq .Section "posts" }}
+            <div class="article-meta">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                <span>&middot;</span>
+                <span>{{ .ReadingTime }} min read</span>
+            </div>
+            {{- end }}
+            <h1>{{ .Title }}</h1>
+            {{- if and (eq .Section "posts") .Params.tags }}
+            <div class="tag-row">
+                {{- range .Params.tags }}
+                <a class="tag-pill" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a>
+                {{- end }}
+            </div>
+            {{- end }}
+        </header>
+
+        {{- if and .Params.ShowToc (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
+        <details class="toc-box">
+            <summary>Table of contents</summary>
+            {{ .TableOfContents }}
+        </details>
+        {{- end }}
+
+        <div class="prose md-content">
+            {{ .Content }}
+        </div>
+
+        {{- if eq .Section "posts" }}
+        <nav class="post-nav" aria-label="Post navigation">
+            {{- with .PrevInSection }}
+            <a class="post-nav-link" href="{{ .RelPermalink }}">
+                <span class="post-nav-label">&larr; Previous</span>
+                <span class="post-nav-title">{{ .Title }}</span>
+            </a>
+            {{- else }}
+            <span></span>
+            {{- end }}
+            {{- with .NextInSection }}
+            <a class="post-nav-link post-nav-next" href="{{ .RelPermalink }}">
+                <span class="post-nav-label">Next &rarr;</span>
+                <span class="post-nav-title">{{ .Title }}</span>
+            </a>
+            {{- end }}
+        </nav>
+        {{- end }}
+    </div>
+</article>
+{{- end }}

@@ -1,0 +1,76 @@
+{{- define "main" }}
+<section class="dev-hero">
+    <div class="container">
+        <div class="hero-card">
+            <img class="hero-avatar" src="{{ site.Params.homeInfoParams.ImageUrl }}" alt="{{ site.Title }}" width="96" height="96" />
+            <div class="hero-body">
+                <h1>{{ site.Title }}</h1>
+                <p class="hero-role">{{ site.Params.homeInfoParams.Content }}</p>
+                <div class="stack-pills">
+                    <span>AndroidX</span>
+                    <span>Kotlin</span>
+                    <span>KMP</span>
+                    <span>Jetpack Compose</span>
+                </div>
+                <div class="hero-socials">
+                    <a href="mailto:marcello@duck.com">Email</a>
+                    <a href="https://bsky.app/profile/marcellogalhardo.dev" target="_blank" rel="noopener">Bluesky</a>
+                    <a href="https://github.com/marcellogalhardo/" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/marcellogalhardo/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="{{ "index.xml" | relURL }}">RSS</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- if gt (len $posts) 0 }}
+<section class="home-section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Latest writing</h2>
+            <a class="more-link" href="{{ "/archives/" | relURL }}">All {{ len $posts }} posts &rarr;</a>
+        </div>
+        <div class="entry-list">
+            {{- range first 5 $posts }}
+            <article class="entry-row">
+                <a href="{{ .RelPermalink }}">
+                    <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                    <span class="entry-title">{{ .Title }}</span>
+                    <span class="entry-time">{{ .ReadingTime }} min</span>
+                </a>
+            </article>
+            {{- end }}
+        </div>
+    </div>
+</section>
+{{- end }}
+
+<section class="home-section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Recent talks</h2>
+            <a class="more-link" href="{{ "/talks/" | relURL }}">All talks &rarr;</a>
+        </div>
+        <div class="entry-list">
+            {{- $shown := 0 -}}
+            {{- range hugo.Data.talks }}
+            {{- $yr := .year }}
+            {{- range .items }}
+            {{- if lt $shown 3 }}
+            {{- $shown = add $shown 1 }}
+            <article class="entry-row">
+                <a href="{{ .url }}" target="_blank" rel="noopener">
+                    <span class="entry-date">{{ $yr }}</span>
+                    <span class="entry-title">{{ .title }}</span>
+                    <span class="talk-venue">{{ .venue }} &#8599;</span>
+                </a>
+            </article>
+            {{- end }}
+            {{- end }}
+            {{- end }}
+        </div>
+    </div>
+</section>
+{{- end }}

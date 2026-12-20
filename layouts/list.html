@@ -1,0 +1,21 @@
+{{- define "main" }}
+<section class="page-article">
+    <div class="container">
+        <header class="article-header">
+            <h1>{{ if eq .Kind "term" }}#{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+            <p class="page-lead">{{ len .Pages }} {{ if eq (len .Pages) 1 }}article{{ else }}articles{{ end }}</p>
+        </header>
+        <div class="entry-list">
+            {{- range .Pages }}
+            <article class="entry-row">
+                <a href="{{ .RelPermalink }}">
+                    <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                    <span class="entry-title">{{ .Title }}</span>
+                    <span class="entry-time">{{ .ReadingTime }} min</span>
+                </a>
+            </article>
+            {{- end }}
+        </div>
+    </div>
+</section>
+{{- end }}

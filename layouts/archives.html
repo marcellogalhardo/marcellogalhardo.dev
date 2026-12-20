@@ -1,0 +1,28 @@
+{{- define "main" }}
+<section class="page-article">
+    <div class="container">
+        <header class="article-header">
+            <h1>{{ .Title }}</h1>
+            {{- $posts := where site.RegularPages "Section" "posts" -}}
+            <p class="page-lead">{{ len $posts }} articles on Android, Kotlin, and software engineering.</p>
+        </header>
+
+        {{- range ($posts.GroupByDate "2006") }}
+        <div class="archive-year">
+            <h2 class="archive-year-title">{{ .Key }} <span class="archive-count">{{ len .Pages }}</span></h2>
+            <div class="entry-list">
+                {{- range .Pages }}
+                <article class="entry-row">
+                    <a href="{{ .RelPermalink }}">
+                        <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
+                        <span class="entry-title">{{ .Title }}</span>
+                        <span class="entry-time">{{ .ReadingTime }} min</span>
+                    </a>
+                </article>
+                {{- end }}
+            </div>
+        </div>
+        {{- end }}
+    </div>
+</section>
+{{- end }}
