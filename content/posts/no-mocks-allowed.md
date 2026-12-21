@@ -188,8 +188,6 @@ Special thanks to [Jacob Rein](https://twitter.com/deathssouls), [Stojan Anastas
 
 Special thanks also to [Niek Haarman](https://twitter.com/n_haarman) for the [Twitter thread](https://twitter.com/n_haarman/status/1610908251553501184) that motivated it.
 
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
-
 ### Further Reading
 
 - [Jetpack: Do Not Mock](https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-core-core-role-release/docs/do_not_mock.md)

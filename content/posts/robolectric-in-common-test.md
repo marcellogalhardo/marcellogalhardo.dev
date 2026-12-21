@@ -65,12 +65,9 @@ class SavedStateTest : RobolectricTest()
 
 Robolectric will simulate the Android environment and allow a `commonTest` to run platform-specific code.
 
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
-
 ### References
 
 - [commonTest/androidx/savedstate/SavedStateTest.kt](https://cs.android.com/androidx/platform/frameworks/support/+/7dc24cd1eb1889c2b9234a32bb5852dc0d263995:savedstate/savedstate/src/commonTest/kotlin/androidx/savedstate/SavedStateTest.kt;l=23)
 - [commonTest/androidx/savedstate/RobolectricTest.kt](https://cs.android.com/androidx/platform/frameworks/support/+/7dc24cd1eb1889c2b9234a32bb5852dc0d263995:savedstate/savedstate/src/commonTest/kotlin/androidx/savedstate/RobolectricTest.kt;l=19)
 - [androidUnitTest/androidx/savedstate/RobolectricTest.android.kt](https://cs.android.com/androidx/platform/frameworks/support/+/7dc24cd1eb1889c2b9234a32bb5852dc0d263995:savedstate/savedstate/src/androidUnitTest/kotlin/androidx/savedstate/RobolectricTest.android.kt;l=25)
 - [nonAndroidTest/androidx/savedstate/RobolectricTest.nonAndroid.kt](https://cs.android.com/androidx/platform/frameworks/support/+/7dc24cd1eb1889c2b9234a32bb5852dc0d263995:savedstate/savedstate/src/nonAndroidTest/kotlin/androidx/savedstate/RobolectricTest.nonAndroid.kt)
-

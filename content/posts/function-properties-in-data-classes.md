@@ -127,8 +127,6 @@ No. I have not used Circuit; this post is strictly about Kotlin's `data class` s
 
 That said, Zac Sweers (Slack/Circuit) reached out to clarify that Circuit leverages the Compose compiler [Strong Skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping#lambda-memoization) for lambda memoization. You can find his comment [here](https://bsky.app/profile/zacsweers.dev/post/3lc42yw76cc2f).
 
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
-
 ### References
 
 - [Kotlin Data Classes Documentation](https://kotlinlang.org/docs/data-classes.html)

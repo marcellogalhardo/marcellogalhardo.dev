@@ -405,8 +405,6 @@ class SessionService {
 
 Prefer constructor injection.
 
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
-
 ### References
 
 - [Strategic Scala Style: Principle of Least Power (Li Haoyi)](https://www.lihaoyi.com/post/StrategicScalaStylePrincipleofLeastPower.html)
