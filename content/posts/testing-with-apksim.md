@@ -6,13 +6,13 @@ description: "Running Android UI-to-data integration tests headlessly with ApkSi
 tags: ["android", "kotlin", "testing", "compose"]
 ---
 
-Someone shared [a Twitter post](https://x.com/evowizz/status/2131792944692625779) about **ApkSim** (available behind `ANDROID_CLI_APKSIM=1` in the `android` CLI), so I tried it on a side project. It runs debug and `androidTest` APKs in a single process on desktop ART, headless by default, with no emulator.
+Someone shared [a Twitter post](https://x.com/evowizz/status/2131792944692625779) about ApkSim (available behind `ANDROID_CLI_APKSIM=1` in the `android` CLI), so I tried it on a side project. It runs debug and `androidTest` APKs in a single process on desktop ART, headless by default, with no emulator.
 
 On Android, testing usually forces a choice between fast JVM tests (including [Robolectric](https://robolectric.org/), which simulates Android on the JVM) and slow `androidTest` suites on an emulator or real device. Because emulators are heavy to boot and manage, instrumented UI tests often get skipped locally or limited to a few end-to-end checks.
 
 ## Testing the Full Slice (UI to Fake Data)
 
-The tests that help me most are not small widget tests that check a single button. They are **integration tests**: launching the real app UI with real state logic and user flows, connected to an in-memory fake data layer at the boundary (fake storage, fake clock, no-op side effects, no mocks).
+The tests that help me most are not small widget tests that check a single button. They are integration tests: launching the real app UI with real state logic and user flows, connected to an in-memory fake data layer at the boundary (fake storage, fake clock, no-op side effects, no mocks).
 
 Here is a simplified test from my side project using [`createComposeRule`](https://developer.android.com/develop/ui/compose/testing):
 
@@ -89,13 +89,13 @@ ANDROID_CLI_APKSIM=1 android apksim -- app/build/outputs/apk/debug/app-debug.apk
 
 On my laptop (macOS Apple Silicon, with both APKs already built and no emulator or background daemon running beforehand):
 
-- **Install both APKs**: ~1.5s (`0.88s` debug + `0.57s` test)
-- **Single test (process start to exit)**: `1.8s`
-- **Full suite (31 tests)**: `16.9s`
+- Install both APKs: ~1.5s (`0.88s` debug + `0.57s` test)
+- Single test (process start to exit): `1.8s`
+- Full suite (31 tests): `16.9s`
 
 ## First Impressions
 
-Where I see the biggest win for most teams is **faster UI tests on CI and locally**. Running Android emulators on CI needs nested virtualization, slow boot times, and often flakes. A single-process headless runner with normal exit codes and `--timeout` could make UI checks on every PR much faster and cheaper. Locally, with no emulator to boot, running `androidTest` felt close enough to unit tests that I actually ran full-slice UI-to-fake-data tests while coding.
+Where I see the biggest win for most teams is faster UI tests on CI and locally. Running Android emulators on CI needs nested virtualization, slow boot times, and often flakes. A single-process headless runner with normal exit codes and `--timeout` could make UI checks on every PR much faster and cheaper. Locally, with no emulator to boot, running `androidTest` felt close enough to unit tests that I actually ran full-slice UI-to-fake-data tests while coding.
 
 Because ApkSim runs real Compose measurement and rendering, it also helped me catch layout bugs that are easy to miss in previews, like text wrapping or clipping on narrow screens with large `fontScale`.
 
