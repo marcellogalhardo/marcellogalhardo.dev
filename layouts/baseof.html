@@ -201,7 +201,6 @@
     {{- with site.Config.Services.GoogleAnalytics.ID }}
     <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie preferences" aria-hidden="true">
         <p class="cookie-banner-text">This site uses Google Analytics cookies to understand how visitors read and find articles.</p>
-        <p class="cookie-banner-status" id="cookie-status" hidden></p>
         <div class="cookie-banner-actions">
             <button type="button" class="cookie-btn cookie-btn-secondary" id="cookie-decline">Decline</button>
             <button type="button" class="cookie-btn cookie-btn-primary" id="cookie-accept">Accept</button>
@@ -213,7 +212,6 @@
         var isProd = {{ hugo.IsProduction }};
         var key = "cookie_consent";
         var banner = document.getElementById("cookie-banner");
-        var statusEl = document.getElementById("cookie-status");
         var acceptBtn = document.getElementById("cookie-accept");
         var declineBtn = document.getElementById("cookie-decline");
         var settingsBtn = document.getElementById("cookie-settings-btn");
@@ -229,14 +227,9 @@
             try { return localStorage.getItem(key); } catch (e) { return null; }
         }
 
-        function updateStatus(choice) {
-            if (!statusEl) return;
-            if (choice === "granted" || choice === "denied") {
-                statusEl.textContent = "Current choice: " + (choice === "granted" ? "Analytics enabled" : "Analytics declined");
-                statusEl.hidden = false;
-            } else {
-                statusEl.hidden = true;
-            }
+        function syncButtons(choice) {
+            if (acceptBtn) acceptBtn.textContent = choice === "granted" ? "\u2713 Accepted" : "Accept";
+            if (declineBtn) declineBtn.textContent = choice === "denied" ? "\u2713 Declined" : "Decline";
         }
 
         function loadGA() {
@@ -276,7 +269,7 @@
         }
         if (settingsBtn && banner) {
             settingsBtn.addEventListener("click", function () {
-                updateStatus(getChoice());
+                syncButtons(getChoice());
                 setVisible(true);
             });
         }

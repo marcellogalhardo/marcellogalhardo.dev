@@ -1279,17 +1279,6 @@ input:focus-visible {
     color: var(--ink-muted);
 }
 
-.cookie-banner-status {
-    margin: -4px 0 0;
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--accent);
-}
-
-.cookie-banner-status[hidden] {
-    display: none;
-}
-
 .cookie-banner-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
