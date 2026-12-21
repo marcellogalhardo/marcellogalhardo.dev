@@ -815,11 +815,9 @@ input:focus-visible {
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
-    margin-top: 44px;
-    padding: 20px 22px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
 }
 
 .post-follow-copy {
@@ -862,7 +860,7 @@ input:focus-visible {
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--ink);
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 999px;
     text-decoration: none;
@@ -885,7 +883,7 @@ input:focus-visible {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
-    margin-top: 48px;
+    margin-top: 28px;
     padding-top: 28px;
     border-top: 1px solid var(--border);
 }
