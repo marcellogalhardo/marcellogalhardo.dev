@@ -1,10 +1,17 @@
 {{- define "main" }}
-<section class="page-article">
-    <div class="container">
-        <p class="error-code">$ status 404</p>
-        <h1>Page not found.</h1>
-        <p class="page-lead">That path does not exist here. Try searching or head back home.</p>
-        <p><a class="more-link" href="{{ "/" | relURL }}">&larr; Return home</a></p>
+<section class="page-article not-found-section">
+    <div class="container container-wide">
+        <div class="not-found-card">
+            <span class="not-found-badge">404 · Not Found</span>
+            <h1>Page not found.</h1>
+            <p class="not-found-copy">That path does not exist here or has moved. Try searching or jump to one of the sections below.</p>
+            <div class="not-found-actions">
+                <a class="btn-pill" href="{{ "/" | relURL }}">&larr; Home</a>
+                <a class="not-found-link" href="{{ "/archives/" | relURL }}">Archives</a>
+                <a class="not-found-link" href="{{ "/talks/" | relURL }}">Talks</a>
+                <a class="not-found-link" href="{{ "/search/" | relURL }}">Search</a>
+            </div>
+        </div>
     </div>
 </section>
 {{- end }}
