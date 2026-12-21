@@ -1,9 +1,24 @@
 name: Build & Deploy
 
 on:
+  # Auto-publish on every push to main.
+  # Comment/uncomment the block below to disable/enable.
   push:
     branches:
       - main
+
+  # Auto-publish on a recurring schedule (disabled by default). Times are in UTC.
+  # Off-peak minute (:17) avoids GitHub Actions top-of-hour queue spikes.
+  # Presets:
+  #   Daily   (09:17 UTC):        '17 9 * * *'
+  #   Weekly  (Mon 09:17 UTC):    '17 9 * * 1'
+  #   Monthly (1st 09:17 UTC):    '17 9 1 * *'
+  # Note: GitHub pauses scheduled workflows after 60 days with no commits.
+  # Comment/uncomment the block below to disable/enable.
+  # schedule:
+  #   - cron: '17 9 * * *'
+
+  # Manual deploy anytime via Actions -> Build & Deploy -> Run workflow.
   workflow_dispatch:
 
 permissions:
