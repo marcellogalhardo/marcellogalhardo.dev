@@ -87,10 +87,10 @@ You can also launch the debug APK directly to check layouts across device profil
 ANDROID_CLI_APKSIM=1 android apksim -- app/build/outputs/apk/debug/app-debug.apk --profile phone-small
 ```
 
-On my laptop (macOS Apple Silicon, with both APKs already built):
+On my laptop (macOS Apple Silicon, with both APKs already built and no emulator or background daemon running beforehand):
 
 - **Install both APKs**: ~1.5s (`0.88s` debug + `0.57s` test)
-- **Single test**: `1.8s`
+- **Single test (process start to exit)**: `1.8s`
 - **Full suite (31 tests)**: `16.9s`
 
 ## First Impressions
