@@ -1325,3 +1325,31 @@ input:focus-visible {
         max-width: none;
     }
 }
+
+/* Heading anchor permalinks */
+.prose h2,
+.prose h3,
+.prose h4 {
+    position: relative;
+}
+
+.heading-anchor {
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-weight: 400;
+    color: var(--ink-muted);
+    opacity: 0;
+    border-bottom: none !important;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus-visible {
+    opacity: 1;
+}
+
+.heading-anchor:hover {
+    color: var(--accent);
+}
