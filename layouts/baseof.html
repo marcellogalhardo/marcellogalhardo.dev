@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ if .IsHome }}{{ site.Title }} · Software Engineer{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <title>{{ if .IsHome }}{{ site.Title }} | Software Engineer{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
     {{- $desc := .Description | default .Summary | default site.Params.description | plainify | truncate 160 -}}
     <meta name="description" content="{{ $desc }}" />
     <meta name="author" content="{{ site.Params.author }}" />
@@ -17,14 +17,14 @@
 
     {{- $ogImage := (.Params.image | default "brand/logo-square-512.png") | absURL -}}
     <meta property="og:site_name" content="{{ site.Title }}" />
-    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}" />
+    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}" />
     <meta property="og:description" content="{{ $desc }}" />
     <meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}" />
     <meta property="og:url" content="{{ .Permalink }}" />
     <meta property="og:image" content="{{ $ogImage }}" />
     <meta property="og:image:alt" content="{{ site.Title }}" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}" />
+    <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}" />
     <meta name="twitter:description" content="{{ $desc }}" />
     <meta name="twitter:image" content="{{ $ogImage }}" />
 
