@@ -24,10 +24,10 @@ class SettingsFlowTest {
 
     @Test
     fun audioCuesSettingPersistsAcrossSession() {
-        with(composeRule) {
-            // Fake storage replaces real database so test stays fast and isolated
-            val storage = InMemoryAppStorage()
+        // Fake storage replaces real database so test stays fast and isolated
+        val storage = InMemoryAppStorage()
 
+        with(composeRule) {
             // Launch the full app UI, not a single isolated screen
             setContent { App(storage) }
 
