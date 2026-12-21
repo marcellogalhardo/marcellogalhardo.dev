@@ -62,5 +62,3 @@ Avoid using Trampoline Activities in every situation (or even better, use a [Sin
 * When you need to perform conditional routing logic between multiple activities.
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

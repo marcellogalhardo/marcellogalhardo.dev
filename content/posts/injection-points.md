@@ -311,5 +311,3 @@ The article covered several key APIs used by the two most popular DI frameworks 
 Special thanks to [Maria Chietera](https://twitter.com/mchietera), and [Fred Porciúncula](https://twitter.com/tfcporciuncula) for their proofread review! 🔍
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

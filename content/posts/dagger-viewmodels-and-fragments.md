@@ -210,5 +210,3 @@ As you can see it is easy to support the Architecture Components combining Dagge
 **Disclaimer:** Note that you must connect the `CompositeViewModelFactoryModule` and `CompositeFragmentFactoryModule` to your Component. I purposely omitted this part to keep this tutorial short - if you need more information, check the [Dagger documentation](https://dagger.dev/).
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

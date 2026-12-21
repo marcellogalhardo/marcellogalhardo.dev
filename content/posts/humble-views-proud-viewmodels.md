@@ -251,5 +251,3 @@ I used [Retained](http://github.com/marcellogalhardo/retained) library to keep t
 Special thanks to [Maria Chietera](https://twitter.com/mchietera), [Tiago Dávila](https://twitter.com/TiagoDvl), [Rafael Araujo](https://twitter.com/orafaaraujo), [Tiago Cunha](https://twitter.com/laggedHero), [Felipe Pedroso](https://twitter.com/felipeapedroso), and [Stojan Anastasov](https://twitter.com/s_anastasov) for their proofread review! 🔍
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

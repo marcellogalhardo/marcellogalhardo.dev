@@ -110,5 +110,3 @@ savedStateRegistry.asContainer().remove<SavedStateContainer>("my_lib")
 ## Feedback Welcome
 
 SavedState 1.6.0 is currently in release candidate. If you run into issues or have use cases that are not covered, the [issue tracker](https://issuetracker.google.com/issues/new?component=687593) is the best place to share feedback.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

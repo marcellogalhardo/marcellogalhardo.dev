@@ -108,5 +108,3 @@ fun <T> MutableStateFlow(value: T): MutableStateFlow<T> {
 Kotlin’s Standard Library already establishes clear naming conventions that every Kotlin developer recognizes. Matching them makes your APIs immediately discoverable.
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

@@ -34,5 +34,3 @@ Breaking an established convention should require a strong reason. "I liked this
 Good API design still has hard decisions: ownership, lifecycle, mutability, nullability, and how the API will evolve without breaking callers. Those are the choices worth debating.
 
 Delegating the small, arbitrary ones to the standard library and platform frees up attention for the ones that actually matter.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

@@ -59,5 +59,3 @@ fun Sample() {
 NavigationEvent isn't just a new dispatcher. It's a step toward making back and forward navigation consistent across Android, iOS, Web and Desktop.
 
 The Info API gives you a window into that system: what's happening, who's in control, and where your app is heading next.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

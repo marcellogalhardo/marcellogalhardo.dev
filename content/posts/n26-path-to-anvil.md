@@ -134,5 +134,3 @@ Thanks to [Maria Chietera](https://twitter.com/mchietera), [Rafael Araujo](https
 And a special thank you to [Ralf Wondratschek](https://twitter.com/vRallev) for early feedback and creating Anvil! :knife:
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

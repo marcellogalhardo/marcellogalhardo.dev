@@ -141,5 +141,3 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 Special thanks to [Jake Wharton](https://twitter.com/JakeWharton) for answering my question about the subject with the idea that originated this post, and [Colton Idle](https://twitter.com/ColtonIdle) for informing me about the simpler way to include a Kotlin Compiler Plugin.
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

@@ -42,5 +42,3 @@ Instead of asking *"Is this function too long?"*, it can be more useful to ask:
 When the answer is yes, even a 3-line helper is worth extracting. When the answer is no, a longer function that reads cleanly top-to-bottom can be the simpler option until a cleaner boundary shows up.
 
 Good contracts tend to produce small functions anyway, just for the right reasons.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

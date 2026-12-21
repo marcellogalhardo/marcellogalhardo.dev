@@ -77,5 +77,3 @@ Instead of guarding each method with `check(state == Draft)` at runtime, the com
 - **Type erasure:** `T` does not exist at runtime. You cannot branch on `is Id<User>`, and comparing `Id<User>("1") == Id<Post>("1")` as `Any` evaluates to `true`.
 - **When to use dedicated types instead:** If two concepts need different validation or behavior (such as `Email` and `PhoneNumber`), separate `value class` types are clearer than a shared phantom type.
 - **Java interop and serialization:** Generic `value class` types can be less ergonomic from Java and with some serialization libraries than concrete wrappers.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

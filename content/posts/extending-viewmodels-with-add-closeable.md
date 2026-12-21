@@ -80,5 +80,3 @@ fun ViewModel.registerListener(bus: EventBus, listener: EventListener) {
 - **Already cleared:** Calling `addCloseable` after `onCleared()` has already run closes the resource immediately instead of leaking it.
 - **Thread safety:** If your extension property can be accessed from multiple threads, guard the check-then-add with a lock (just like `viewModelScope` does).
 - **Key naming:** Use a package-qualified key to avoid collisions across libraries.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

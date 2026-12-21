@@ -83,5 +83,3 @@ nnoremap <esc> :noh<return><esc>
 ```
 
 That’s it. Nothing fancy, but enough to keep me productive across tools.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

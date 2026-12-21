@@ -83,5 +83,3 @@ If you find yourself creating extensions that should be limited in access, consi
 Special thanks to [Maria Chietera](https://twitter.com/mchietera), and [Jacob Rein](https://twitter.com/deathssouls) for their proofread review! 🔍
 
 ---
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

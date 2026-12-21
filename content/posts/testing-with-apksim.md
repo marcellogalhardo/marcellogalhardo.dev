@@ -111,5 +111,3 @@ ApkSim is still experimental (`ANDROID_CLI_APKSIM=1`), currently limited to macO
 It sits between JVM unit tests (still best for pure logic) and the Android Emulator or a real device (still needed for Play Services, sensors, and release builds). I would not expect ApkSim to support all of that either: the emulator already exists for full-OS testing, and keeping ApkSim small and focused on fast APK checks seems to be the whole point.
 
 It is still early, and I am curious to see where this goes. Running real UI integration tests locally and on CI without an emulator would make Android testing much nicer.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️

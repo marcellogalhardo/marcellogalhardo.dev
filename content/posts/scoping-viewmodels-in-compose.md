@@ -100,5 +100,3 @@ Each page receives its own `SavedStateRegistry` nested within the parent, fully 
 ## Feedback Welcome
 
 The API is still in alpha. If you have use cases that are not covered or encounter issues, the [issue tracker](https://issuetracker.google.com/issues/new?component=413132&template=1096619) is the best place to share feedback.
-
-> ℹ️ If you enjoyed the article you might enjoy following me on [Bluesky](https://bsky.app/profile/marcellogalhardo.dev). ℹ️
