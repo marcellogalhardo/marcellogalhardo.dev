@@ -24,25 +24,26 @@ class SettingsFlowTest {
 
     @Test
     fun audioCuesSettingPersistsAcrossSession() {
-        // Fake storage replaces real database so test stays fast and isolated
-        val storage = InMemoryAppStorage()
+        with(composeRule) {
+            // Fake storage replaces real database so test stays fast and isolated
+            val storage = InMemoryAppStorage()
 
-        composeRule.setContent {
-            App(storage = storage)
+            // Launch the full app UI, not a single isolated screen
+            setContent { App(storage) }
+
+            // Open Settings tab and disable audio cues
+            onNodeWithText("Settings").performClick()
+            onNodeWithText("Audio cues").performClick()
+
+            // Switch to Home tab, start session, verify it starts muted
+            onNodeWithText("Home").performClick()
+            onNodeWithText("Start").performClick()
+            onNodeWithContentDescription("Unmute").assertIsDisplayed()
+
+            // Unmute inside session and verify state updates
+            onNodeWithContentDescription("Unmute").performClick()
+            onNodeWithContentDescription("Mute").assertIsDisplayed()
         }
-
-        // Open Settings tab and disable audio cues
-        composeRule.onNodeWithText("Settings").performClick()
-        composeRule.onNodeWithText("Audio cues").performClick()
-
-        // Switch to Home tab, start session, verify it starts muted
-        composeRule.onNodeWithText("Home").performClick()
-        composeRule.onNodeWithText("Start").performClick()
-        composeRule.onNodeWithContentDescription("Unmute").assertIsDisplayed()
-
-        // Unmute inside session and verify state updates
-        composeRule.onNodeWithContentDescription("Unmute").performClick()
-        composeRule.onNodeWithContentDescription("Mute").assertIsDisplayed()
     }
 }
 ```
