@@ -6,7 +6,7 @@ description: "Running Android UI-to-data integration tests headlessly with ApkSi
 tags: ["android", "kotlin", "testing", "compose"]
 ---
 
-Someone shared [a Twitter post](https://x.com/evowizz/status/2131792944692625779) about ApkSim (available behind `ANDROID_CLI_APKSIM=1` in the [Android CLI](https://developer.android.com/tools/agents/android-cli)), so I tried it on a side project. It runs debug and `androidTest` APKs in a single process on desktop ART, headless by default, with no emulator.
+Someone shared [a Twitter post](https://x.com/evowizz/status/2131792944692625779) about ApkSim (available behind `ANDROID_CLI_APKSIM=1` in the [Android CLI](https://developer.android.com/cli)), so I tried it on a side project. It runs debug and `androidTest` APKs in a single process on desktop ART, headless by default, with no emulator.
 
 On Android, testing usually forces a choice between fast JVM tests (including [Robolectric](https://robolectric.org/), which simulates Android on the JVM) and slow `androidTest` suites on an emulator or real device. Because emulators are heavy to boot and manage, instrumented UI tests often get skipped locally or limited to a few end-to-end checks.
 
