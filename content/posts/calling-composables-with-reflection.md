@@ -25,9 +25,6 @@ Given a top-level composable in `Greeting.kt`:
 ```kotlin
 package com.example
 
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-
 @Composable
 fun Greeting(name: String = "World") {
     Text("Hello, $name!")
@@ -37,11 +34,6 @@ fun Greeting(name: String = "World") {
 You can look it up by class and method name and invoke it with [`currentComposer`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/commonMain/kotlin/androidx/compose/runtime/Composables.kt;l=189;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6):
 
 ```kotlin
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.currentComposer
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.reflect.getDeclaredComposableMethod
-
 @Composable
 fun DynamicGreeting(name: String? = null) {
     // Cache reflective lookup across recompositions
