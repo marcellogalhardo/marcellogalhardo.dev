@@ -274,7 +274,9 @@ Avoid `var lastError: String?` or `var isValid: Boolean` alongside partial state
 If the work does not need to suspend or block on I/O, keep it synchronous:
 
 ```kotlin
-fun formatPrice(cents: Long): String = "${cents / 100}.${cents % 100}"
+// Zero-pad cents so 105 formats as "1.05".
+fun formatPrice(cents: Long): String =
+    "${cents / 100}.${(cents % 100).toString().padStart(2, '0')}"
 ```
 
 ### 2. `suspend fun (): T`

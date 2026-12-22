@@ -37,7 +37,7 @@ actual inline fun Bundle.putBoolean(key: String, value: Boolean) {
 }
 
 // Non-Android
-actual class Bundle(map: Map<String, Any?>)
+actual class Bundle(val map: MutableMap<String, Any?>)
 actual fun Bundle.putBoolean(key: String, value: Boolean) {
     map[key] = value
 }

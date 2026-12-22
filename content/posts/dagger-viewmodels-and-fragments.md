@@ -42,7 +42,7 @@ However, sometimes a single ViewModelProvider.Factory is not enough and a compos
 
 ```kotlin
 // ViewModelFactory.kt
-internal typealias ViewModelProviderMap = Map<Class<out ViewModel>, @JvmSuppressWildcards Provider<ViewModel>>
+typealias ViewModelProviderMap = Map<Class<out ViewModel>, @JvmSuppressWildcards Provider<ViewModel>>
 
 /**
  * A [ViewModelProvider.Factory] that can hold onto multiple other ViewModel [Provider]s.
@@ -84,11 +84,11 @@ interface ViewModelFactoryModule {
     @Binds
     fun provideViewModelFactory(impl: CompositeViewModelFactory): ViewModelProvider.Factory
 
-    @[Binds @IntoMap @ViewModelKey(MyViewModel1::class)]
-    fun provideViewModel(impl: MyViewModel1): MyViewModel1
+    @Binds @IntoMap @ViewModelKey(MyViewModel1::class)
+    fun provideViewModel(impl: MyViewModel1): ViewModel
 
-    @[Binds @IntoMap @ViewModelKey(MyViewModel2::class)]
-    fun provideViewModel(impl: MyViewModel2): MyViewModel2
+    @Binds @IntoMap @ViewModelKey(MyViewModel2::class)
+    fun provideViewModel(impl: MyViewModel2): ViewModel
 }
 
 // MyActivity.kt
@@ -115,7 +115,8 @@ inline fun <reified F : Fragment> Provider<out F>.asFragmentFactory(): FragmentF
     return object : FragmentFactory() {
         override fun instantiate(classLoader: ClassLoader, className: String): Fragment {
             val fragmentClass = loadFragmentClass(classLoader, className)
-            return if (F::class == fragmentClass) {
+            // Match Java Class returned by loadFragmentClass.
+            return if (F::class.java == fragmentClass) {
                 get()
             } else {
                 super.instantiate(classLoader, className)
@@ -183,11 +184,11 @@ interface FragmentFactoryModule {
     @Binds
     fun provideFragmentFactory(impl: CompositeFragmentFactory): FragmentFactory
 
-    @[Binds @IntoMap @FragmentKey(MyFragment1::class)]
-    fun provideFragment(impl: MyFragment1): MyFragment1
+    @Binds @IntoMap @FragmentKey(MyFragment1::class)
+    fun provideFragment(impl: MyFragment1): Fragment
 
-    @[Binds @IntoMap @FragmentKey(MyFragment2::class)]
-    fun provideFragment(impl: MyFragment2): MyFragment2
+    @Binds @IntoMap @FragmentKey(MyFragment2::class)
+    fun provideFragment(impl: MyFragment2): Fragment
 }
 
 // MyActivity.kt

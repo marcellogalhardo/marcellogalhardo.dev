@@ -50,9 +50,10 @@ The child ViewModelStore is cleared when its owner exits the composition (unless
 For cases where you need per-page or per-item `ViewModel` scoping, use `rememberViewModelStoreProvider` to hoist the owner management:
 
 ```kotlin
+val pagerState = rememberPagerState { pages.size }
 val storeProvider = rememberViewModelStoreProvider()
 
-HorizontalPager(pageCount = pages.size) { page ->
+HorizontalPager(state = pagerState) { page ->
     val pageOwner = rememberViewModelStoreOwner(storeProvider, page)
 
     CompositionLocalProvider(LocalViewModelStoreOwner provides pageOwner) {
@@ -81,9 +82,10 @@ For advanced use cases requiring nested `SavedStateRegistry` scopes, `rememberVi
 
 ```kotlin
 val saveableStateHolder = rememberSaveableStateHolder()
+val pagerState = rememberPagerState { pages.size }
 val storeProvider = rememberViewModelStoreProvider()
 
-HorizontalPager(pageCount = pages.size) { page ->
+HorizontalPager(state = pagerState) { page ->
     saveableStateHolder.SaveableStateProvider(page) {
         val pageOwner = rememberViewModelStoreOwner(storeProvider, page)
         CompositionLocalProvider(LocalViewModelStoreOwner provides pageOwner) {

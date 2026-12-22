@@ -45,9 +45,9 @@ An existing `EmployeeRepository` is already shared across the app, so we add a f
 class EmployeeRepository {
 
 	// New method!
-	suspend fun findEmployeesBornOn(month: Int, day: Int): List<Employee> =
+	suspend fun findEmployeesBornOn(month: Month, dayOfMonth: Int): List<Employee> =
 		findEmployees()
-			.filter { it.month == month && it.day == day }
+			.filter { it.birthday.month == month && it.birthday.dayOfMonth == dayOfMonth }
 
 	// Old method, reused.
 	suspend fun findEmployees(): List<Employee> =

@@ -48,7 +48,7 @@ class YourCustomInfo : NavigationEventInfo()
 @Composable
 fun Sample() {
   NavigationBackHandler(
-    state = rememberNavigationEventState(info = YourCustomInfo()),
+    state = rememberNavigationEventState(currentInfo = YourCustomInfo()),
     // ...
   )
 }

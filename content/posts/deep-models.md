@@ -99,14 +99,14 @@ value class OrderItemName(val value: String) {
 value class OrderItemQuantity(val value: Int) {
     init {
         require(value >= 0) { "OrderItemQuantity should not be negative but found: $value." }
-        require(value < 99) { "OrderItemQuantity should not be higher than 99 but found: $value." }
+        require(value <= 99) { "OrderItemQuantity should not be higher than 99 but found: $value." }
     }
 }
 
 @JvmInline
 value class OrderItemPrice(val value: BigDecimal) {
     init {
-        require(value > BigDecimal.ZERO) { "OrderItemPrice should not be negative but found: $value." }
+        require(value >= BigDecimal.ZERO) { "OrderItemPrice should not be negative but found: $value." }
     }
 }
 ```

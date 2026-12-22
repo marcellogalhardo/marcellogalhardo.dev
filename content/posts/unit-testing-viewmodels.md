@@ -59,10 +59,11 @@ class MyViewModelTest {
   fun testStateRestoration() = runTest { // this: TestScope
     viewModelScenario { // this: CreationExtras
         MyViewModel(
-          scope = this@runTest,
+          // Fresh scope; recreate() and close() cancel it.
+          scope = CoroutineScope(testScheduler),
           handle = createSavedStateHandle(),
         )
-    }.use { it: ViewModelScenario ->
+    }.use { it: ViewModelScenario<MyViewModel> ->
       // Set a ViewModel state.  
       it.viewModel.handle["key"] = MyData("John", "Doe")
 
@@ -70,7 +71,7 @@ class MyViewModelTest {
       it.recreate()
 
       // Assert state survived restoration.
-      assertThat(it.viewModel.handle["key"]).isEqualTo(MyData("John", "Doe"))
+      assertThat(it.viewModel.handle.get<MyData>("key")).isEqualTo(MyData("John", "Doe"))
     }
   }
 }

@@ -37,19 +37,19 @@ class MyAppComponentFactory : AppComponentFactory() {
         MyApplication::class.java.name -> MyApplication()
 
         // Fall back to Android default.
-        else -> super.instantiateApplication(cl, className)
+        else -> super.instantiateApplication(classLoader, className)
     }
 
     // Custom Activity instantiation.
     override fun instantiateActivity(
         classLoader: ClassLoader,
         className: String,
-        intent: Intent,
+        intent: Intent?,
     ): Activity = when (className) {
         MyActivity::class.java.name -> MyActivity()
 
         // Fall back to Android default.
-        else -> super.instantiateActivity(cl, className, intent)
+        else -> super.instantiateActivity(classLoader, className, intent)
     }
 
     // Override other `instantiate*` methods here.
@@ -82,17 +82,17 @@ class MyLayoutInflaterFactory : LayoutInflater.Factory2 {
         context: Context,
         attrs: AttributeSet,
     ): View? = when (name) {
-        MyCustomView::class.java.name -> MyCustomView(context, attrs, /* defStyleAttr = */ null)
+        MyCustomView::class.java.name -> MyCustomView(context, attrs, /* defStyleAttr = */ 0)
 
         // Return null to fall back to Android default.
         else -> null
     }
 
-   override fun onCreateView(
-      name: String,
-      context: Context,
-      attrs: AttributeSet?,
-   ): View? = onCreateView(/* parent = */ null, name, context, attrs)
+    override fun onCreateView(
+        name: String,
+        context: Context,
+        attrs: AttributeSet,
+    ): View? = onCreateView(/* parent = */ null, name, context, attrs)
 }
 ```
 
@@ -136,16 +136,16 @@ class LayoutInflaterFactory2Wrapper(
 
     override fun onCreateView(
         parent: View?,
-        name: String?,
-        context: Context?,
-        attrs: AttributeSet?,
+        name: String,
+        context: Context,
+        attrs: AttributeSet,
     ): View? = base?.onCreateView(parent, name, context, attrs)
         ?: fallback?.onCreateView(parent, name, context, attrs)
 
     override fun onCreateView(
         name: String,
         context: Context,
-        attrs: AttributeSet?,
+        attrs: AttributeSet,
     ): View? = onCreateView(/* parent = */ null, name, context, attrs)
 }
 ```
@@ -163,7 +163,8 @@ class MyContextWrapper(
             .from(baseContext)
             .cloneInContext(/* newContext = */ this)
             .apply {
-               factory = LayoutInflaterFactory2Wrapper(baseFactory, factory2)
+               // Assign factory2 so parent-aware Factory2 delegation runs.
+               factory2 = LayoutInflaterFactory2Wrapper(baseFactory, factory2)
             }
     }
 
@@ -253,7 +254,7 @@ class MyViewModelFactory : ViewModelProvider.Factory {
 2. When you need to create an instance of `MyViewModel`, use the `MyViewModelFactory`.
 
 ```kotlin
-val viewModel by viewModels { MyViewModelFactory() }
+val viewModel: MyViewModel by viewModels { MyViewModelFactory() }
 ```
 
 ## WorkManager and WorkerFactory
