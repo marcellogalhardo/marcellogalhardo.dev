@@ -1,0 +1,28 @@
+{{- define "main" }}
+<section class="page-article">
+    <div class="container">
+        <header class="article-header">
+            <h1>{{ .Title }}</h1>
+            {{- with .Description }}
+            <p class="page-lead">{{ . }}</p>
+            {{- end }}
+        </header>
+
+        <div class="brand-grid">
+            <article class="brand-card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <strong style="font-size: 1.08rem;">Girya</strong>
+                    <code style="font-size: 0.78rem; color: var(--ink-muted);">dev.marcellogalhardo.girya</code>
+                </div>
+                <p class="brand-desc" style="margin: 0;">
+                    Offline-first kettlebell workout timer and training log. Zero data collection, zero internet permissions.
+                </p>
+                <div class="brand-dl" style="margin-top: 6px;">
+                    <a href="{{ "/privacy/girya/" | relURL }}">Read policy &rarr;</a>
+                    <a href="https://play.google.com/store/apps/details?id=dev.marcellogalhardo.girya" target="_blank" rel="noopener">Google Play &#8599;</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+{{- end }}
