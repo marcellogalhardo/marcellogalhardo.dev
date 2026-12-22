@@ -1,6 +1,6 @@
 ---
 title: "Calling Composables with Reflection"
-date: 2026-12-22T01:41:00Z
+date: 2026-12-19T12:00:00Z
 draft: false
 description: "How to look up and invoke Jetpack Compose @Composable functions dynamically by name using ComposableMethod."
 tags: ["android", "kotlin", "compose"]
