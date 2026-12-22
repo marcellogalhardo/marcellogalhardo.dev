@@ -1,7 +1,7 @@
 ---
 title: "Running a Composable by Name with Reflection"
-date: 2026-12-22T09:00:00Z
-draft: true
+date: 2026-12-22T01:41:00Z
+draft: false
 description: "How to look up and invoke Jetpack Compose @Composable functions dynamically by name using ComposableMethod."
 tags: ["android", "kotlin", "compose"]
 ---
