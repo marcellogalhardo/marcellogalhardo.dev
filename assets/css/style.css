@@ -336,9 +336,8 @@ input:focus-visible {
     border-radius: 50%;
     object-fit: cover;
     flex-shrink: 0;
-    border: 2px solid var(--accent);
-    padding: 3px;
-    background: var(--bg);
+    border: 1px solid var(--border);
+    background: var(--surface);
 }
 
 :root[data-theme="dark"] .hero-avatar {
@@ -356,25 +355,20 @@ input:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
     font-family: var(--mono);
     font-size: 0.8rem;
     font-weight: 500;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-pill:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-    color: #ffffff;
-}
-
-:root[data-theme="dark"] .btn-pill,
-:root[data-theme="dark"] .btn-pill:hover {
-    color: #19191c;
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .hero-socials {
@@ -1056,22 +1050,29 @@ input:focus-visible {
 
 .connect-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 36px;
 }
 
 .connect-card {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 14px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
 }
 
 .connect-card:hover {
-    border-color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.connect-card:hover strong,
+.connect-card:hover span {
+    color: var(--accent);
 }
 
 .connect-card strong {
