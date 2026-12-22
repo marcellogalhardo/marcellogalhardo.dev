@@ -6,7 +6,7 @@ description: "How to attach lifecycle-bound AutoCloseable resources to a ViewMod
 tags: ["android", "kotlin", "kmp", "lifecycle"]
 ---
 
-If you want to attach lifecycle-bound behavior or resources to a `ViewModel`, you don't need a `BaseViewModel`. `ViewModel` already exposes [`addCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=165;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) and [`getCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=185;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) for exactly this.
+If you want to attach cleaning-bound behavior or resources to a `ViewModel`, you don't need a `BaseViewModel`. `ViewModel` already exposes [`addCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=165;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) and [`getCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=185;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) for exactly this.
 
 ## Why It Matters
 
