@@ -59,11 +59,10 @@ fun `load fetches user on viewModelScope`() = runTest {
 }
 ```
 
-Because `Dispatchers.Main` is never touched globally, tests stay isolated and safe to run in parallel.
+Because `Dispatchers.Main` is never touched globally, tests stay isolated and safe to run in parallel. If you also want to test `onCleared()` or saved state restoration, pair this with [`ViewModelScenario`](/posts/unit-testing-viewmodels/).
 
 ## Details Worth Knowing
 
 - **Automatic cancellation:** The injected `CoroutineScope` is canceled automatically when the `ViewModel` is cleared, right **before** [`onCleared()`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=135;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) runs.
-- **No `Main` dispatcher needed on JVM/KMP:** Passing a custom scope works identically on Android, JVM, iOS, Desktop, and Web targets without platform-specific main dispatcher setup.
-- **Combining with `AutoCloseable`:** If your `ViewModel` also owns other closeable resources, use the [`ViewModel(viewModelScope, vararg closeables)`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=120;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) overload so everything is closed together on clear.
+- **Combining with `AutoCloseable`:** If your `ViewModel` also owns other closeable resources, use the [`ViewModel(viewModelScope, vararg closeables)`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=120;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) overload so everything is closed together on clear (see [Extending ViewModels](/posts/extending-viewmodels/)).
 - **Still works with `viewModelScope`:** Extension functions and libraries that read `this.viewModelScope` automatically pick up your overridden scope.
