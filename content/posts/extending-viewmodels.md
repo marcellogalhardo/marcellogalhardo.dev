@@ -1,5 +1,5 @@
 ---
-title: "Extending ViewModels with addCloseable"
+title: "Extending ViewModels"
 date: 2026-12-20T00:00:00+00:00
 draft: true
 tags: ["android", "kotlin", "kmp", "lifecycle"]
