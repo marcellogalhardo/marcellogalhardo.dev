@@ -1,7 +1,8 @@
 ---
 title: "Extending ViewModels"
-date: 2026-12-20T00:00:00+00:00
-draft: true
+date: 2026-12-22T16:54:00Z
+draft: false
+description: "How to attach lifecycle-bound AutoCloseable resources to a ViewModel using addCloseable and getCloseable without a BaseViewModel."
 tags: ["android", "kotlin", "kmp", "lifecycle"]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Overriding viewModelScope"
-date: 2026-12-22T10:50:00Z
-draft: true
+date: 2026-12-22T16:55:00Z
+draft: false
 description: "How to inject a custom CoroutineScope into a ViewModel using the ViewModel(viewModelScope) constructor."
 tags: ["android", "kotlin", "kmp", "lifecycle", "testing"]
 ---
