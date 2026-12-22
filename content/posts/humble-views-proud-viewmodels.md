@@ -41,12 +41,21 @@ class SignUpView @JvmOverloads constructor(
     private val binding = SignUpViewBinding.inflate(LayoutInflater.from(context), this)
 
     var email: String
-        get() = binding.email.text
-        set(value) { binding.email.setText(value) }
+        get() = binding.email.text.toString()
+        set(value) {
+            // Avoid cursor reset and text-change loop.
+            if (binding.email.text.toString() != value) {
+                binding.email.setText(value)
+            }
+        }
 
     var password: String
-        get() = binding.email.text
-        set(value) { binding.email.setText(value) }
+        get() = binding.password.text.toString()
+        set(value) {
+            if (binding.password.text.toString() != value) {
+                binding.password.setText(value)
+            }
+        }
 
     var isSignUpEnabled: Boolean
         get() = binding.signUpButton.isEnabled
@@ -59,12 +68,12 @@ class SignUpView @JvmOverloads constructor(
 
     init {
         binding.signUpButton.setOnClickListener { onSignUpClicked() }
-        binding.onCancelClicked.setOnClickListener { onCancelClicked() }
+        binding.cancelButton.setOnClickListener { onCancelClicked() }
         binding.email.doOnTextChanged { text, _, _, _ ->
-            onEmailChanged(text)
+            onEmailChanged(text?.toString().orEmpty())
         }
         binding.password.doOnTextChanged { text, _, _, _ ->
-            onPasswordChanged(text)
+            onPasswordChanged(text?.toString().orEmpty())
         }
     }
 }
@@ -93,7 +102,8 @@ class SignUpViewModel(
 
   val email = savedStateHandle.getStateFlow<String>(scope, "email", "")
 
-  val password = savedStateHandle.getStateFlow<String>(scope, "password", "")
+  // Avoid saving plaintext password in SavedStateHandle.
+  val password = MutableStateFlow("")
 
   private val _isSignUpEnabled = savedStateHandle.getStateFlow<Boolean>(scope, "isSignUpEnabled", false)
   val isSignUpEnabled = _isSignUpEnabled.asStateFlow()
@@ -105,9 +115,9 @@ class SignUpViewModel(
 
   fun onSignUpClicked() {
     runCatching {
-      // Parse email and validate password before saving.
-      val email: String = // parse email
-      val password: String = // validate password
+      // Sanitize input before saving.
+      val email: String = email.value.trim()
+      val password: String = password.value
       repository.signUp(email, password)
     }.fold(
       onSuccess = { _navigation.sendIn(scope, Navigation.Push(SignUpRoutes.Home)) },
@@ -121,7 +131,7 @@ class SignUpViewModel(
 
   private fun updateSignUpEnabled() {
     // Simple sign-up validation.
-    _isSignUpEnabled = email.isNotBlank() && password.isNotBlank()
+    _isSignUpEnabled.value = email.value.isNotBlank() && password.value.isNotBlank()
   }
 }
 ```
@@ -151,24 +161,28 @@ class SignUpFragment : Fragment() {
 
     // Survives configuration changes.
     private val viewModel by retain { entry ->
-        val repository: SignUpRepository = // creates the repository
-            SignUpViewModel(entry.savedStateHandle, entry.scope, repository)
+        val repository: SignUpRepository = createRepository()
+        SignUpViewModel(entry.savedStateHandle, entry.scope, repository)
     }
 
-    // Create View and bind to ViewModel.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        val view = SignUpView(requireContext())
+    ): View = SignUpView(requireContext())
 
-        // Bind the View and ViewModel
-        view.onSignUpClicked = viewModel::onSignUpClicked
-        view.onCancelClicked = viewModel::onCancelClicked
-        viewModel.email.observeIn(viewLifecycleOwner, view::email::set)
-        viewModel.password.observeIn(viewLifecycleOwner, view::password::set)
-        viewModel.isSignUpEnabled.observeIn(viewLifecycleOwner, view::isSignUpEnabled::set)
+    // Bind here; viewLifecycleOwner is unavailable in onCreateView.
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val signUpView = view as SignUpView
+
+        signUpView.onSignUpClicked = viewModel::onSignUpClicked
+        signUpView.onCancelClicked = viewModel::onCancelClicked
+        signUpView.onEmailChanged = { viewModel.email.value = it }
+        signUpView.onPasswordChanged = { viewModel.password.value = it }
+        viewModel.email.observeIn(viewLifecycleOwner, signUpView::email.setter)
+        viewModel.password.observeIn(viewLifecycleOwner, signUpView::password.setter)
+        viewModel.isSignUpEnabled.observeIn(viewLifecycleOwner, signUpView::isSignUpEnabled.setter)
         // Other binds you might need with the view...
         viewModel.navigation.observeIn(viewLifecycleOwner) { navigation ->
             // Handle navigation.
@@ -176,8 +190,6 @@ class SignUpFragment : Fragment() {
         viewModel.toastMessage.observeIn(viewLifecycleOwner) { message ->
             // Handle toast message.
         }
-
-        return view
     }
 }
 ```
@@ -201,11 +213,11 @@ class SignUpViewModelTest {
   // Set up, tear down, other tests, etc...
 
   @Test
-  fun `given email and password field is not blank when signing up then navigate to the home` {
+  fun `given email and password field is not blank when signing up then navigate to the home`() {
     // Arrange Phase
     val sut = createSut().apply {
-      email = "my.fake.person@gmail.com"
-      password = "8S#@2LAaB_.NJh(Y"
+      email.value = "my.fake.person@gmail.com"
+      password.value = "8S#@2LAaB_.NJh(Y"
     }
     var actualNavigation: Navigation? = null
     scope.launch { sut.navigation.collect { actualNavigation = it } }
