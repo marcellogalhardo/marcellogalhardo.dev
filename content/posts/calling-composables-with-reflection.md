@@ -1,5 +1,5 @@
 ---
-title: "Running a Composable by Name with Reflection"
+title: "Calling Composables with Reflection"
 date: 2026-12-22T01:41:00Z
 draft: false
 description: "How to look up and invoke Jetpack Compose @Composable functions dynamically by name using ComposableMethod."
