@@ -43,23 +43,25 @@ Or if you only want to override the scope in tests without touching production d
 
 ## Testing Without `Dispatchers.setMain`
 
-In unit tests, pass [`backgroundScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-scope/background-scope.html) (or `this`) from [`runTest`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html):
+In unit tests, pass [`backgroundScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-scope/background-scope.html) (or `this`) from [`runTest`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html) into [`viewModelScenario`](/posts/unit-testing-viewmodels/):
 
 ```kotlin
 @Test
 fun `load fetches user on viewModelScope`() = runTest {
     val repository = FakeUserRepository(User(id = "1", name = "Ada"))
     // Inject TestScope directly; no Dispatchers.setMain needed
-    val viewModel = UserViewModel(repository, scope = backgroundScope)
+    viewModelScenario {
+        UserViewModel(repository, scope = backgroundScope)
+    }.use { scenario ->
+        scenario.viewModel.load("1")
+        advanceUntilIdle()
 
-    viewModel.load("1")
-    advanceUntilIdle()
-
-    assertEquals("Ada", viewModel.user.value?.name)
+        assertEquals("Ada", scenario.viewModel.user.value?.name)
+    }
 }
 ```
 
-Because `Dispatchers.Main` is never touched globally, tests stay isolated and safe to run in parallel. If you also want to test `onCleared()` or saved state restoration, pair this with [`ViewModelScenario`](/posts/unit-testing-viewmodels/).
+Because `Dispatchers.Main` is never touched globally, tests stay isolated and safe to run in parallel, and `.use` ensures the `ViewModel` and its overridden scope are cleared when the test ends.
 
 ## Details Worth Knowing
 
