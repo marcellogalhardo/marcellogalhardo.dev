@@ -65,13 +65,7 @@ Not every resource needs a key:
 class MyViewModel(private val client: HttpClient) : ViewModel(client)
 ```
 
-- If a resource is attached dynamically after construction (for example, from a helper or extension function) and you don't need to look it up later, use the keyless [`addCloseable(AutoCloseable)`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=177;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) overload:
-
-```kotlin
-fun ViewModel.doOnCleared(action: () -> Unit) {
-    addCloseable(AutoCloseable { action() })
-}
-```
+- If a resource is attached dynamically after construction (for example, from a helper or extension function) and you don't need to look it up later, use the keyless [`addCloseable(AutoCloseable)`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=177;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) overload.
 
 ## Details Worth Knowing
 
