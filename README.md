@@ -19,11 +19,20 @@ Personal blog and talks archive of Marcello Galhardo, built with [Hugo](https://
 | Archives & search | [`layouts/archives.html`](layouts/archives.html), [`layouts/search.html`](layouts/search.html), and [`layouts/index.json`](layouts/index.json) |
 | Uses page | [`content/uses.md`](content/uses.md) |
 | Brand page & assets | [`layouts/brand.html`](layouts/brand.html) and [`static/brand/`](static/brand/) |
+| App privacy policies ([/privacy/](https://marcellogalhardo.dev/privacy/)) | [`content/privacy/`](content/privacy/) and [`layouts/privacy.html`](layouts/privacy.html) |
 | Base layout, header, footer & SEO | [`layouts/baseof.html`](layouts/baseof.html) |
 | Site navigation & config | [`config/_default/hugo.toml`](config/_default/hugo.toml) and [`config/_default/params.yml`](config/_default/params.yml) |
 | Styles & syntax highlighting | [`assets/css/style.css`](assets/css/style.css) and [`assets/css/includes/chroma-styles.css`](assets/css/includes/chroma-styles.css) |
 | Photos & self-hosted fonts | [`static/images/`](static/images/) and [`static/fonts/`](static/fonts/) |
 | Social media kit (repo-only, not published to site) | [`socials/`](socials/) |
+
+## App Privacy Policies
+
+App privacy policies are hosted at [marcellogalhardo.dev/privacy/](https://marcellogalhardo.dev/privacy/):
+
+1. Create [`content/privacy/<app-slug>.md`](content/privacy/) with `title` and `description` front matter.
+2. Add a card for the app in [`layouts/privacy.html`](layouts/privacy.html).
+3. Push to `main` to publish at `https://marcellogalhardo.dev/privacy/<app-slug>/`.
 
 ## Social Media Kit
 
