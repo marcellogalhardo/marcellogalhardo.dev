@@ -748,10 +748,19 @@ input:focus-visible {
     font-family: var(--mono);
     font-size: 0.85em;
     color: var(--accent);
-    background: var(--accent-soft);
+    background: var(--surface);
     padding: 0.15em 0.4em;
     border-radius: 5px;
     overflow-wrap: anywhere;
+}
+
+.prose a > code {
+    background: var(--accent-soft);
+    transition: background-color 0.15s ease;
+}
+
+.prose a:hover > code {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .code-wrap {
