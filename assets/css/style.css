@@ -749,15 +749,13 @@ input:focus-visible {
     font-size: 0.85em;
     color: var(--ink);
     background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 0.12em 0.38em;
+    padding: 0.15em 0.4em;
     border-radius: 5px;
     overflow-wrap: anywhere;
 }
 
 .prose a > code {
     color: inherit;
-    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .code-wrap {
