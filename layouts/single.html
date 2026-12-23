@@ -10,6 +10,9 @@
             </div>
             {{- end }}
             <h1>{{ .Title }}</h1>
+            {{- with .Description }}
+            <p class="page-lead">{{ . }}</p>
+            {{- end }}
             {{- if and (eq .Section "posts") .Params.tags }}
             <div class="tag-row">
                 {{- range .Params.tags }}

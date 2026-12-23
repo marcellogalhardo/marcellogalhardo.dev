@@ -1,0 +1,13 @@
+{{- $lang := .Type | default "" -}}
+{{- $label := $lang | default "code" -}}
+<div class="code-wrap">
+    <div class="code-header">
+        <span class="code-lang">{{ $label }}</span>
+        <button class="copy-code" type="button">Copy</button>
+    </div>
+    {{- if $lang -}}
+        {{ highlight .Inner $lang .Options }}
+    {{- else -}}
+        <div class="highlight"><pre tabindex="0" class="chroma"><code>{{ .Inner }}</code></pre></div>
+    {{- end -}}
+</div>

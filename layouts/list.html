@@ -1,6 +1,6 @@
 {{- define "main" }}
 <section class="page-article">
-    <div class="container">
+    <div class="container container-wide">
         <header class="article-header">
             <h1>{{ if eq .Kind "term" }}#{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
             <p class="page-lead">{{ len .Pages }} {{ if eq (len .Pages) 1 }}article{{ else }}articles{{ end }}</p>

@@ -23,11 +23,15 @@
     var statusEl = document.getElementById("search-status");
     var index = [];
 
+    var params = new URLSearchParams(window.location.search);
+    var initialQuery = params.get("q") || "";
+    if (initialQuery) input.value = initialQuery;
+
     fetch("{{ "index.json" | relURL }}")
         .then(function (r) { return r.json(); })
         .then(function (data) {
             index = data || [];
-            render("");
+            render(input.value);
         });
 
     function esc(s) {
@@ -36,13 +40,23 @@
         });
     }
 
+    function syncUrl(query) {
+        var trimmed = query.trim();
+        var url = trimmed
+            ? window.location.pathname + "?q=" + encodeURIComponent(trimmed)
+            : window.location.pathname;
+        window.history.replaceState(null, "", url);
+    }
+
     function render(query) {
-        var q = query.trim().toLowerCase();
-        var matches = !q ? index : index.filter(function (item) {
-            return (item.title + " " + item.tags + " " + item.content).toLowerCase().indexOf(q) !== -1;
+        var trimmed = query.trim();
+        var terms = trimmed ? trimmed.toLowerCase().split(/\s+/) : [];
+        var matches = !terms.length ? index : index.filter(function (item) {
+            var haystack = (item.title + " " + item.tags + " " + item.content).toLowerCase();
+            return terms.every(function (t) { return haystack.indexOf(t) !== -1; });
         });
-        if (q) {
-            statusEl.textContent = matches.length + (matches.length === 1 ? " result" : " results") + " for \"" + query.trim() + "\"";
+        if (trimmed) {
+            statusEl.textContent = matches.length + (matches.length === 1 ? " result" : " results") + " for \"" + trimmed + "\"";
         } else {
             var posts = index.filter(function (i) { return i.type === "post"; }).length;
             var talks = index.filter(function (i) { return i.type === "talk"; }).length;
@@ -58,7 +72,10 @@
         }).join("");
     }
 
-    input.addEventListener("input", function () { render(input.value); });
+    input.addEventListener("input", function () {
+        syncUrl(input.value);
+        render(input.value);
+    });
 })();
 </script>
 {{- end }}

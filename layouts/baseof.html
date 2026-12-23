@@ -134,7 +134,7 @@
                     {{- $active := or (eq $.RelPermalink $menuUrl) (and (ne $menuUrl "/") (strings.HasPrefix $.RelPermalink $menuUrl)) }}
                     <a href="{{ $menuUrl }}" class="{{ if $active }}active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>
                         {{- .Name -}}
-                        {{- if eq .Identifier "search" }}<kbd class="nav-kbd">⌘K</kbd>{{ end -}}
+                        {{- if eq .Identifier "search" }}<kbd class="nav-kbd">/</kbd>{{ end -}}
                     </a>
                     {{- end }}
                 </nav>
@@ -361,7 +361,25 @@
             }
         });
 
+        function bindCopyButton(btn, pre) {
+            var code = pre.querySelector("code");
+            btn.addEventListener("click", function () {
+                var text = code ? code.innerText : pre.innerText;
+                navigator.clipboard.writeText(text).then(function () {
+                    btn.textContent = "Copied";
+                    setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+                });
+            });
+        }
+
+        document.querySelectorAll(".code-wrap").forEach(function (wrap) {
+            var btn = wrap.querySelector(".copy-code");
+            var pre = wrap.querySelector("pre");
+            if (btn && pre) bindCopyButton(btn, pre);
+        });
+
         document.querySelectorAll(".prose pre").forEach(function (pre) {
+            if (pre.closest(".code-wrap")) return;
             var host = pre.parentElement && pre.parentElement.classList.contains("highlight") ? pre.parentElement : pre;
             var wrap = document.createElement("div");
             wrap.className = "code-wrap";
@@ -388,13 +406,7 @@
             btn.className = "copy-code";
             btn.type = "button";
             btn.textContent = "Copy";
-            btn.addEventListener("click", function () {
-                var text = code ? code.innerText : pre.innerText;
-                navigator.clipboard.writeText(text).then(function () {
-                    btn.textContent = "Copied";
-                    setTimeout(function () { btn.textContent = "Copy"; }, 1600);
-                });
-            });
+            bindCopyButton(btn, pre);
 
             header.appendChild(label);
             header.appendChild(btn);
