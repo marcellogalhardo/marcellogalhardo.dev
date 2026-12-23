@@ -1020,8 +1020,10 @@ input:focus-visible {
 
 .about-cover img {
     width: 100%;
-    height: auto;
-    border-radius: 12px;
+    aspect-ratio: 2.6 / 1;
+    object-fit: cover;
+    object-position: 50% 58%;
+    border-radius: var(--radius);
     border: 1px solid var(--border);
 }
 
@@ -1325,6 +1327,7 @@ input:focus-visible {
     .swatch-grid { grid-template-columns: repeat(2, 1fr); }
     .post-nav { grid-template-columns: 1fr; }
     .post-nav-next { text-align: left; }
+    .about-cover img { aspect-ratio: 16 / 9; }
 }
 
 /* Cookie consent banner */

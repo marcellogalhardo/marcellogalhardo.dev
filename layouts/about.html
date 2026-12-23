@@ -8,7 +8,7 @@
 
         {{- with .Params.cover.image }}
         <figure class="about-cover">
-            <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" width="2000" height="666" />
+            <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" width="2000" height="1330" />
             {{- with $.Params.cover.caption }}
             <figcaption>{{ . }}</figcaption>
             {{- end }}
