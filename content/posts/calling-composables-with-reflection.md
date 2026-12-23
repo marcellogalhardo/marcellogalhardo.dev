@@ -6,7 +6,7 @@ description: "How to look up and invoke Jetpack Compose @Composable functions dy
 tags: ["android", "kotlin", "compose"]
 ---
 
-Sometimes you need to invoke a `@Composable` function dynamically by name, such as in a demo catalog, a screenshot test harness, or preview tooling. Compose Runtime ships [`ComposableMethod`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/jvmAndAndroidMain/kotlin/androidx/compose/runtime/reflect/ComposableMethod.jvmAndAndroid.kt;l=92;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) to handle this cleanly on JVM and Android.
+Sometimes you need to invoke a `@Composable` function dynamically by name, such as in a demo catalog, a screenshot test harness, or preview tooling. Compose Runtime provides [`ComposableMethod`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/jvmAndAndroidMain/kotlin/androidx/compose/runtime/reflect/ComposableMethod.jvmAndAndroid.kt;l=92;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) for this on JVM and Android.
 
 ## Why Normal Reflection Fails
 
@@ -50,7 +50,7 @@ fun DynamicGreeting(name: String? = null) {
 }
 ```
 
-[`ComposableMethod.invoke`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/jvmAndAndroidMain/kotlin/androidx/compose/runtime/reflect/ComposableMethod.jvmAndAndroid.kt;l=114;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) wires up the Compose-specific parameters automatically and preserves Kotlin default arguments when values are omitted or `null`.
+[`ComposableMethod.invoke`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/jvmAndAndroidMain/kotlin/androidx/compose/runtime/reflect/ComposableMethod.jvmAndAndroid.kt;l=114;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) fills in the Compose parameters automatically and keeps Kotlin default arguments when values are omitted or `null`.
 
 ## Inspecting Real Parameters
 
@@ -62,10 +62,10 @@ fun DynamicGreeting(name: String? = null) {
 
 All three return only the parameters declared in Kotlin.
 
-## Details Worth Knowing
+## Notes
 
-- **JVM and Android only:** `ComposableMethod` lives in `jvmAndAndroidMain` because it wraps [`java.lang.reflect.Method`](https://developer.android.com/reference/java/lang/reflect/Method).
-- **Top-level vs member functions:** Top-level Kotlin functions compile to static methods on `<FileName>Kt` (unless [`@file:JvmName`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/) is set) and take `instance = null`. For member functions, pass the class instance.
-- **Visibility:** For `private` composables, call [`method.asMethod()`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/jvmAndAndroidMain/kotlin/androidx/compose/runtime/reflect/ComposableMethod.jvmAndAndroid.kt;l=95;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6)`.isAccessible = true` ([`AccessibleObject.setAccessible`](https://developer.android.com/reference/java/lang/reflect/AccessibleObject#setAccessible(boolean))) before invoking. For `internal` composables, Kotlin mangles the JVM method name (e.g. `Greeting$module_name`), so find it via [`declaredMethods`](https://developer.android.com/reference/java/lang/Class#getDeclaredMethods()) by prefix and convert with `asComposableMethod()`.
-- **R8 / ProGuard:** Reflection by name breaks under code shrinking unless you add [keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules) for the target classes and methods, so this is best reserved for tooling, tests, or debug catalogs.
-- **Replaces `ComposableInvoker`:** If you have seen [`ComposableInvoker`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/ui/ui-tooling/src/jvmAndAndroidMain/kotlin/androidx/compose/ui/tooling/ComposableInvoker.jvmAndAndroid.kt;l=27;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) in `ui-tooling`, it is deprecated in favor of `ComposableMethod`.
+- `ComposableMethod` is JVM and Android only (`jvmAndAndroidMain`) because it wraps [`java.lang.reflect.Method`](https://developer.android.com/reference/java/lang/reflect/Method).
+- Top-level Kotlin functions compile to static methods on `<FileName>Kt` (unless [`@file:JvmName`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/) is set) and take `instance = null`. For member functions, pass the class instance.
+- For `private` composables, call [`method.asMethod()`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/jvmAndAndroidMain/kotlin/androidx/compose/runtime/reflect/ComposableMethod.jvmAndAndroid.kt;l=95;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6)`.isAccessible = true` ([`AccessibleObject.setAccessible`](https://developer.android.com/reference/java/lang/reflect/AccessibleObject#setAccessible(boolean))) before invoking. For `internal` composables, Kotlin mangles the JVM method name (e.g. `Greeting$module_name`), so find it via [`declaredMethods`](https://developer.android.com/reference/java/lang/Class#getDeclaredMethods()) by prefix and convert with `asComposableMethod()`.
+- Reflection by name breaks under R8 / ProGuard unless you add [keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules) for the target classes and methods, so use this mainly for tooling, tests, or debug catalogs.
+- If you have seen [`ComposableInvoker`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/ui/ui-tooling/src/jvmAndAndroidMain/kotlin/androidx/compose/ui/tooling/ComposableInvoker.jvmAndAndroid.kt;l=27;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) in `ui-tooling`, it is deprecated in favor of `ComposableMethod`.

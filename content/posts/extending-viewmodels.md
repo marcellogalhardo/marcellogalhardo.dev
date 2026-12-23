@@ -6,11 +6,11 @@ description: "How to attach lifecycle-bound AutoCloseable resources to a ViewMod
 tags: ["android", "kotlin", "kmp", "lifecycle"]
 ---
 
-If you want to attach cleaning-bound behavior or resources to a `ViewModel`, you don't need a `BaseViewModel`. `ViewModel` already exposes [`addCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=165;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) and [`getCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=185;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) for exactly this.
+If you want to attach resources that close with a `ViewModel`, you don't need a `BaseViewModel`. `ViewModel` already exposes [`addCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=165;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) and [`getCloseable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=185;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) for exactly this.
 
 ## Why It Matters
 
-The usual instinct when sharing cleanup logic across ViewModels is to create a `BaseViewModel` and override `onCleared()`. That breaks down quickly:
+The common way to share cleanup logic across ViewModels is to create a `BaseViewModel` and override `onCleared()`. That has a few problems:
 
 - Kotlin only supports single inheritance, so base classes don't compose.
 - Every subclass pays for resources it may not even use.
@@ -20,7 +20,7 @@ With `addCloseable` and `getCloseable`, you can attach any `AutoCloseable` resou
 
 ## How `viewModelScope` Does It
 
-This is the exact pattern [`viewModelScope`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=205;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) uses under the hood:
+This is the exact pattern [`viewModelScope`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=205;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) uses internally:
 
 ```kotlin
 public val ViewModel.viewModelScope: CoroutineScope
@@ -67,10 +67,10 @@ class MyViewModel(private val client: HttpClient) : ViewModel(client)
 
 - If a resource is attached dynamically after construction (for example, from a helper or extension function) and you don't need to look it up later, use the keyless [`addCloseable(AutoCloseable)`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=177;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) overload.
 
-## Details Worth Knowing
+## Notes
 
-- **Timing:** Registered closeables are closed right **before** `onCleared()` runs.
-- **Duplicate keys:** Calling `addCloseable(key, closeable)` with a key that is already registered replaces and immediately closes the previous resource.
-- **Already cleared:** Calling `addCloseable` after `onCleared()` has already run closes the resource immediately instead of leaking it.
-- **Thread safety:** If your extension property can be accessed from multiple threads, guard the check-then-add with a lock (just like `viewModelScope` does).
-- **Key naming:** Use a package-qualified key to avoid collisions across libraries.
+- Registered closeables are closed right **before** `onCleared()` runs.
+- Calling `addCloseable(key, closeable)` with a key that is already registered replaces and immediately closes the previous resource.
+- Calling `addCloseable` after `onCleared()` has already run closes the resource immediately instead of leaking it.
+- If your extension property can be accessed from multiple threads, protect the lookup and add with a lock (just like `viewModelScope` does).
+- Use a package-qualified key to avoid collisions across libraries.

@@ -75,13 +75,13 @@ val childContainer = savedStateRegistry.getOrCreateContainer("compose")
 val saveableRegistry = SaveableStateRegistry(childContainer) { canBeSaved(it) }
 ```
 
-This is the same pattern Compose UI now uses internally in [`DisposableSaveableStateRegistry`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/ui/ui/src/androidMain/kotlin/androidx/compose/ui/platform/DisposableSaveableStateRegistry.android.kt;l=65;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6), replacing its previous `SavedStateProvider` and `Bundle` conversion boilerplate.
+This is the same pattern Compose UI now uses internally in [`DisposableSaveableStateRegistry`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/ui/ui/src/androidMain/kotlin/androidx/compose/ui/platform/DisposableSaveableStateRegistry.android.kt;l=65;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6), replacing its previous `SavedStateProvider` and `Bundle` conversion code.
 
 ## Building Libraries on Top of SavedStateContainer
 
-Most app code will continue using `SavedStateHandle`, `rememberSaveable`, or `SavedStateRegistry` directly. Where `SavedStateContainer` shines is when you are building a library with its own saved state component that needs to integrate with AndroidX's saved state ecosystem.
+Most app code will continue using `SavedStateHandle`, `rememberSaveable`, or `SavedStateRegistry` directly. `SavedStateContainer` is most useful when you build a library with its own saved state that needs to work with AndroidX.
 
-Instead of maintaining separate integrations for `SavedStateRegistry`, `SavedStateHandle`, and `SaveableStateRegistry`, your library can build against `SavedStateContainer` once and interoperate with all three:
+Instead of maintaining separate integrations for `SavedStateRegistry`, `SavedStateHandle`, and `SaveableStateRegistry`, your library can build against `SavedStateContainer` once and work with all three:
 
 ```kotlin
 class StateKeeper(private val container: SavedStateContainer) {

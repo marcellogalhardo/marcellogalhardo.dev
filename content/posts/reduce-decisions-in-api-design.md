@@ -15,11 +15,11 @@ The fastest way to avoid that is to look at what the language, standard library,
 
 In Kotlin, the standard library already settled a lot of API design questions:
 
-- **Verbs:** A key-value container uses `get`, `set`, `put`, `getOrPut`, `remove`, and `contains`. Not `retrieve`, `register`, `fetchOrCreate`, or `delete`.
-- **Conversions:** `as...` signals a cheap view or wrapper (`asSequence`, `asMap`), while `to...` signals a conversion or copy (`toList`, `toMap`).
-- **Lookups:** Pairing a throwing call with a nullable one (`getValue` / `get`, `first` / `firstOrNull`) sets clear expectations without inventing custom result wrappers.
-- **Parameter order:** `key` comes before `defaultValue` (`getOrDefault(key, defaultValue)`). `old` comes before `new` (`replace(oldValue, newValue)`). Required parameters come first, optional parameters with defaults next, and the trailing lambda last.
-- **Member order:** When implementing an interface or extending a base class, mirroring the base declaration's method order removes another arbitrary choice and keeps diffs predictable.
+- A key-value container uses `get`, `set`, `put`, `getOrPut`, `remove`, and `contains` instead of `retrieve`, `register`, `fetchOrCreate`, or `delete`.
+- `as...` signals a cheap view or wrapper (`asSequence`, `asMap`), while `to...` signals a conversion or copy (`toList`, `toMap`).
+- Pairing a throwing call with a nullable one (`getValue` / `get`, `first` / `firstOrNull`) sets clear expectations without inventing custom result wrappers.
+- `key` comes before `defaultValue` (`getOrDefault(key, defaultValue)`), `old` comes before `new` (`replace(oldValue, newValue)`), required parameters come first, optional parameters with defaults next, and the trailing lambda last.
+- When implementing an interface or extending a base class, mirroring the base declaration's method order removes another arbitrary choice and keeps diffs predictable.
 
 None of these are rules because they are mathematically superior. They are valuable because they are already in every caller's head.
 

@@ -11,7 +11,7 @@ A phantom type is a type parameter that appears in a class declaration but is ne
 
 It is easy to accidentally swap values that share the same underlying type, like passing a `postId: String` where a `userId: String` is expected, or calling a method on an object that is in the wrong state.
 
-You can solve this by creating a separate wrapper class for every case, or you can use a single generic `value class` with a phantom type parameter to get compile-time safety with minimal boilerplate and no extra runtime allocation.
+You can solve this by creating a separate wrapper class for every case, or you can use a single generic `value class` with a phantom type parameter to get compile-time safety with less code and no extra runtime allocation.
 
 ## Type-Safe IDs
 
@@ -72,8 +72,8 @@ published.edit("x")  // Compile error
 
 Instead of guarding each method with `check(state == Draft)` at runtime, the compiler enforces the transition rules.
 
-## Tradeoffs Worth Knowing
+## Notes
 
-- **Type erasure:** `T` does not exist at runtime. You cannot branch on `is Id<User>`, and comparing `Id<User>("1") == Id<Post>("1")` as `Any` evaluates to `true`.
-- **When to use dedicated types instead:** If two concepts need different validation or behavior (such as `Email` and `PhoneNumber`), separate `value class` types are clearer than a shared phantom type.
-- **Java interop and serialization:** Generic `value class` types can be less ergonomic from Java and with some serialization libraries than concrete wrappers.
+- `T` is erased at runtime, so you cannot check `is Id<User>`, and comparing `Id<User>("1") == Id<Post>("1")` as `Any` evaluates to `true`.
+- If two concepts need different validation or behavior (such as `Email` and `PhoneNumber`), separate `value class` types are clearer than a shared phantom type.
+- Generic `value class` types can be harder to use from Java and with some serialization libraries than concrete wrappers.
