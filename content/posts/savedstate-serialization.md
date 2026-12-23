@@ -42,6 +42,8 @@ val state = encodeToSavedState(filter, config)
 val restored = decodeFromSavedState<Filter>(state, config)
 ```
 
+`SavedStateConfiguration` also supports [`encodeDefaults`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:savedstate/savedstate/src/commonMain/kotlin/androidx/savedstate/serialization/SavedStateConfiguration.kt;l=85;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) (default `false`) and [`classDiscriminatorMode`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:savedstate/savedstate/src/commonMain/kotlin/androidx/savedstate/serialization/SavedStateConfiguration.kt;l=96;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) (default [`ClassDiscriminatorMode.POLYMORPHIC`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:savedstate/savedstate/src/commonMain/kotlin/androidx/savedstate/serialization/ClassDiscriminatorMode.kt;l=38;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6)).
+
 ## Property Delegates: `saved`
 
 You rarely need to call encode/decode manually. Both [`SavedStateRegistryOwner.saved`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:savedstate/savedstate/src/commonMain/kotlin/androidx/savedstate/serialization/SavedStateRegistryOwnerDelegate.kt;l=49;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) and [`SavedStateHandle.saved`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel-savedstate/src/commonMain/kotlin/androidx/lifecycle/serialization/SavedStateHandleDelegate.kt;l=51;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) provide property delegates that wire up saving and restoring automatically:
