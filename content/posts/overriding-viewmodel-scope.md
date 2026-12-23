@@ -65,6 +65,6 @@ Because `Dispatchers.Main` is never touched globally, tests stay isolated and sa
 
 ## Details Worth Knowing
 
-- **Automatic cancellation:** The injected `CoroutineScope` is canceled automatically when the `ViewModel` is cleared, right **before** [`onCleared()`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=135;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) runs.
+- **Automatic cancellation:** The injected `CoroutineScope` is canceled automatically when the `ViewModel` is cleared, right **before** [`onCleared()`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=135;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) runs (see [Unit Testing ViewModels](https://marcellogalhardo.dev/posts/unit-testing-viewmodels/).
 - **Combining with `AutoCloseable`:** If your `ViewModel` also owns other closeable resources, use the [`ViewModel(viewModelScope, vararg closeables)`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=120;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) overload so everything is closed together on clear (see [Extending ViewModels](/posts/extending-viewmodels/)).
 - **Still works with `viewModelScope`:** Extension functions and libraries that read `this.viewModelScope` automatically pick up your overridden scope.
