@@ -1,14 +1,14 @@
 # Social Media Kit: Marcello Galhardo
 
-Platform-sized covers, banners, and avatars matching the [marcellogalhardo.dev](https://marcellogalhardo.dev) brand (`#19191C` Obsidian, `#F2F2F5` Ink, `#ABA0FF` Violet, `Inter` + `JetBrains Mono`).
+Platform-sized covers, banners, and avatars matching the [marcellogalhardo.dev](https://marcellogalhardo.dev) brand (`#19191C` Obsidian, `#F2F2F5` Ink, `#6639BA` / `#D2A8FF` Violet, `Inter` + `JetBrains Mono`).
 
 This folder stays in the repository and is not published to the live website.
 
 | Platform | Preview | Asset & Size | Notes |
 | --- | --- | --- | --- |
-| LinkedIn cover (dark) | <img src="linkedin-cover-dark.png" width="240" alt="LinkedIn cover dark"> | [`linkedin-cover-dark.png`](linkedin-cover-dark.png)<br>`1584 × 396` | Obsidian `#19191C` + AAA violet `#ABA0FF`, left safe zone clear |
-| LinkedIn cover (light) | <img src="linkedin-cover-light.png" width="240" alt="LinkedIn cover light"> | [`linkedin-cover-light.png`](linkedin-cover-light.png)<br>`1584 × 396` | Paper `#FFFFFF` / Surface `#F5F5F7` + violet `#5B46F5`, left safe zone clear |
-| Bluesky / Mastodon / X | <img src="social-banner-1500x500.png" width="240" alt="Social banner"> | [`social-banner-1500x500.png`](social-banner-1500x500.png)<br>`1500 × 500` | 3:1 header banner, left safe zone clear |
+| LinkedIn cover (dark) | <img src="linkedin-cover-dark.png" width="240" alt="LinkedIn cover dark"> | [`linkedin-cover-dark.png`](linkedin-cover-dark.png)<br>`1584 × 396` | Obsidian `#19191C` + AAA violet `#D2A8FF`, left safe zone clear |
+| LinkedIn cover (light) | <img src="linkedin-cover-light.png" width="240" alt="LinkedIn cover light"> | [`linkedin-cover-light.png`](linkedin-cover-light.png)<br>`1584 × 396` | Paper `#FFFFFF` / Surface `#F5F5F7` + violet `#6639BA`, left safe zone clear |
+| Bluesky / Mastodon / Twitter | <img src="social-banner-1500x500.png" width="240" alt="Social banner"> | [`social-banner-1500x500.png`](social-banner-1500x500.png)<br>`1500 × 500` | 3:1 header banner, left safe zone clear |
 | Kit profile hero background | <img src="kit-profile-background-1600x900.png" width="180" alt="Kit profile background"> | [`kit-profile-background-1600x900.png`](kit-profile-background-1600x900.png)<br>`1600 × 900` | Text-free obsidian backdrop for Kit / Substack live overlays |
 | Kit / Substack / Ghost header | <img src="newsletter-header-1200x400.png" width="240" alt="Newsletter header"> | [`newsletter-header-1200x400.png`](newsletter-header-1200x400.png)<br>`1200 × 400` | Email & publication header banner |
 | Dev.to cover | <img src="devto-cover-1000x420.png" width="200" alt="Dev.to cover"> | [`devto-cover-1000x420.png`](devto-cover-1000x420.png)<br>`1000 × 420` | Dev.to article & profile cover |
