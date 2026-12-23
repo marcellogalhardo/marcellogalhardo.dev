@@ -3,6 +3,8 @@ title: "SavedState Container"
 date: 2026-12-20T15:39:00Z
 draft: false
 tags: ["android", "kotlin", "kmp", "savedstate"]
+aliases:
+  - /posts/saved-state-container/
 ---
 
 SavedState [1.6.0-rc01](https://developer.android.com/jetpack/androidx/releases/savedstate#1.6.0-rc01) introduces [`SavedStateContainer`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:savedstate/savedstate/src/commonMain/kotlin/androidx/savedstate/SavedStateContainer.kt;l=31;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6), a Kotlin Multiplatform API that unifies the underlying storage behind AndroidX's saved state libraries.
