@@ -43,7 +43,7 @@ Or if you only want to override the scope in tests without touching production d
 
 ## Testing Without `Dispatchers.setMain`
 
-In unit tests, pass [`backgroundScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-scope/background-scope.html) (or `this`) from [`runTest`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html) into [`viewModelScenario`](/posts/unit-testing-viewmodels/):
+In unit tests, pass [`backgroundScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-scope/background-scope.html) from [`runTest`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html) into [`viewModelScenario`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:lifecycle/lifecycle-viewmodel-testing/src/commonMain/kotlin/androidx/lifecycle/viewmodel/testing/ViewModelScenario.kt;l=124;drc=e6d33dd5d0a60001a5784d84123b05308d35f410):
 
 ```kotlin
 @Test
