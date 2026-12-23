@@ -65,7 +65,7 @@ class SearchActivity : ComponentActivity() {
 
 ## Compose: `rememberSerializable`
 
-In Jetpack Compose (`androidx.compose.runtime.saveable`), [`rememberSerializable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime-saveable/src/commonMain/kotlin/androidx/compose/runtime/saveable/RememberSerializable.kt;l=53;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) uses the same `SavedState` serialization so `@Serializable` state survives recomposition, configuration changes, and process death without a custom `Saver`:
+In Jetpack Compose, [`rememberSerializable`](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime-saveable/src/commonMain/kotlin/androidx/compose/runtime/saveable/RememberSerializable.kt;l=53;drc=6ba18a74893624a665e2691280a5ed9547a5e8b6) uses the same `SavedState` serialization so `@Serializable` state survives recomposition, configuration changes, and process death without a custom `Saver`:
 
 ```kotlin
 @Composable
