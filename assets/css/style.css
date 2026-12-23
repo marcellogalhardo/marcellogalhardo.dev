@@ -747,15 +747,11 @@ input:focus-visible {
 .prose :not(pre) > code {
     font-family: var(--mono);
     font-size: 0.85em;
-    color: var(--ink);
-    background: var(--surface);
+    color: var(--accent);
+    background: var(--accent-soft);
     padding: 0.15em 0.4em;
     border-radius: 5px;
     overflow-wrap: anywhere;
-}
-
-.prose a > code {
-    color: inherit;
 }
 
 .code-wrap {
