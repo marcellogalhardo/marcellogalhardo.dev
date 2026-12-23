@@ -233,8 +233,9 @@
         }
 
         function loadGA() {
-            if (loaded || !isProd || !gaId) return;
+            if (!isProd || !gaId) return;
             window["ga-disable-" + gaId] = false;
+            if (loaded) return;
             loaded = true;
             window.dataLayer = window.dataLayer || [];
             window.gtag = function () { window.dataLayer.push(arguments); };
@@ -244,6 +245,20 @@
             s.async = true;
             s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
             document.head.appendChild(s);
+        }
+
+        function clearGACookies() {
+            var host = location.hostname;
+            var domains = ["", "." + host];
+            var parts = host.split(".");
+            if (parts.length > 2) domains.push("." + parts.slice(-2).join("."));
+            document.cookie.split(";").forEach(function (c) {
+                var name = c.split("=")[0].trim();
+                if (!/^_ga($|_)|^_gid$|^_gat/.test(name)) return;
+                domains.forEach(function (d) {
+                    document.cookie = name + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
+                });
+            });
         }
 
         var choice = getChoice();
@@ -264,6 +279,7 @@
             declineBtn.addEventListener("click", function () {
                 try { localStorage.setItem(key, "denied"); } catch (e) {}
                 if (gaId) window["ga-disable-" + gaId] = true;
+                clearGACookies();
                 setVisible(false);
             });
         }
