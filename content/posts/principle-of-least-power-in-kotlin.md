@@ -2,6 +2,7 @@
 title: "Principle of Least Power in Kotlin"
 date: 2026-12-20T19:12:00Z
 draft: true
+description: "Applying the Principle of Least Power in Kotlin: pick the simplest language feature that solves the problem."
 tags: ["kotlin", "kmp", "software-engineering"]
 ---
 

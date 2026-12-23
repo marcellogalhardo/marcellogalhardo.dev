@@ -2,6 +2,7 @@
 title: "SavedState Container"
 date: 2026-12-20T15:39:00Z
 draft: false
+description: "Introducing SavedStateContainer, the shared KMP storage layer behind SavedStateRegistry, SavedStateHandle, and Compose."
 tags: ["android", "kotlin", "kmp", "savedstate"]
 aliases:
   - /posts/saved-state-container/

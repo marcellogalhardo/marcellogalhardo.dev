@@ -2,6 +2,7 @@
 title: "Using Compose Beta on AS 4.1"
 date: 2021-03-30T17:37:41+02:00
 draft: false
+description: "Configuring Gradle to run Jetpack Compose Beta on Android Studio 4.1 stable by applying the compiler plugin manually."
 toc: false
 images:
 - /logo.png

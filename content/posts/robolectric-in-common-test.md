@@ -2,6 +2,7 @@
 title: "Robolectric in commonTest"
 date: 2024-11-28T16:15:00+01:00
 draft: false
+description: "Configuring Robolectric in Kotlin Multiplatform commonTest to test Android APIs like Bundle without duplicating tests."
 toc: false
 images:
 - /logo.png

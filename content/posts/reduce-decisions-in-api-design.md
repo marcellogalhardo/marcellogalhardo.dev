@@ -2,6 +2,7 @@
 title: "Reduce Decisions in API Design"
 date: 2026-12-20T00:00:00+00:00
 draft: true
+description: "Reducing API design friction by matching existing Kotlin standard library and platform conventions."
 tags: ["api-design", "kotlin", "software-engineering"]
 ---
 

@@ -2,6 +2,7 @@
 title: "Dagger, ViewModels and Fragments"
 date: 2020-01-01T09:02:50+01:00
 draft: true
+description: "Reducing Dagger boilerplate for Android ViewModels and Fragments with Kotlin factories."
 ---
 
 Dagger is a powerful DI framework but when combined with Architecture Components from Android it might cause some boilerplate: mainly when using ViewModels and Fragments with constructor injection.

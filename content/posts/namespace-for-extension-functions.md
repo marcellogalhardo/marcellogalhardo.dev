@@ -2,6 +2,7 @@
 title: "Namespace for Extension Functions"
 date: 2023-03-25T09:02:50+01:00
 draft: false
+description: "Using Kotlin objects as namespaces to scope extension functions without polluting common receiver types."
 toc: false
 images:
 - /logo.png

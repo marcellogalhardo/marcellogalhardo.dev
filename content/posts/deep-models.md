@@ -2,6 +2,7 @@
 title: "Deep Models"
 date: 2021-10-07T09:02:50+01:00
 draft: false
+description: "Modeling domain types in Kotlin to prevent invalid states instead of relying on raw primitives."
 toc: false
 images:
 - /logo.png

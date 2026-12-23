@@ -2,6 +2,7 @@
 title: "Injection Points"
 date: 2023-06-02T09:12:00+01:00
 draft: false
+description: "Android APIs like AppComponentFactory and FragmentFactory that enable constructor injection for app components."
 toc: false
 images:
 - /logo.png

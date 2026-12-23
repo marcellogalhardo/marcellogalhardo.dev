@@ -2,6 +2,7 @@
 title: "N26 Path to Anvil"
 date: 2021-02-05T09:02:50+01:00
 draft: false
+description: "How N26 adopted Anvil on top of Dagger across 280+ Android modules, the challenges, and the results."
 toc: false
 images:
 - /logo.png

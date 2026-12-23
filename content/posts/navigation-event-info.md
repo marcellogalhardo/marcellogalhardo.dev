@@ -2,6 +2,7 @@
 title: "NavigationEvent Info"
 date: 2025-11-01T22:22:22+22:22
 draft: false
+description: "Using NavigationEventInfo in AndroidX NavigationEvent to inspect and debug back and forward navigation state."
 toc: false
 images:
 - /logo.png

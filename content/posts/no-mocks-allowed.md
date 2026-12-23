@@ -2,6 +2,7 @@
 title: "No Mocks Allowed"
 date: 2023-06-28T18:34:00+01:00
 draft: false
+description: "Why relying on mocking libraries everywhere creates brittle tests, and how to design testable code with fakes."
 toc: false
 images:
 - /logo.png
