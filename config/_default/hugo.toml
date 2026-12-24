@@ -14,9 +14,6 @@ enableGitInfo = true
 [outputs]
   home = ["HTML", "RSS", "JSON", "LLMS"]
 
-[pagination]
-  pagerSize = 3
-
 [markup]
   [markup.highlight]
     noClasses = false
