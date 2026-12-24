@@ -1,18 +1,9 @@
 ---
 title: "Unit Testing ViewModels"
-date: 2025-02-22T22:22:22+22:22
+date: 2025-02-22T22:22:22Z
 draft: false
 description: "Using ViewModelScenario from lifecycle-viewmodel-testing to test onCleared() and SavedStateHandle restoration."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-  - android
-  - kotlin
-  - lifecycle
-  - testing
+tags: ["android", "kotlin", "lifecycle", "testing"]
 ---
 
 Lifecycle [2.9.0-alpha01](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.0-alpha01) introduced [ViewModelScenario](https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel-testing/src/commonMain/kotlin/androidx/lifecycle/viewmodel/testing/ViewModelScenario.kt;l=128-131 "https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel-testing/src/commonMain/kotlin/androidx/lifecycle/viewmodel/testing/ViewModelScenario.kt;l=128-131"), a helper that simplifies unit testing for [ViewModels](https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=99 "https://cs.android.com/androidx/platform/frameworks/support/+/a775989d0657e5fcbd86bf7949d95a190deb2334:lifecycle/lifecycle-viewmodel/src/commonMain/kotlin/androidx/lifecycle/ViewModel.kt;l=99").

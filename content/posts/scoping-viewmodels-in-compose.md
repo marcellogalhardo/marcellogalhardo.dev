@@ -3,17 +3,7 @@ title: "Scoping ViewModels in Compose"
 date: 2026-03-11T18:51:00+01:00
 draft: false
 description: "Scoping ViewModelStore to any part of a Compose UI tree using rememberViewModelStoreOwner and rememberViewModelStoreProvider."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-  - android
-  - kotlin
-  - kmp
-  - compose
-  - lifecycle
+tags: ["android", "kotlin", "kmp", "compose", "lifecycle"]
 ---
 
 Lifecycle ViewModel [2.11.0-alpha02](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0-alpha02) introduces `rememberViewModelStoreOwner`, an API to scope `ViewModelStore` directly within the Compose hierarchy.

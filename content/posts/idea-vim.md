@@ -3,17 +3,7 @@ title: "IDEA Vim"
 date: 2025-09-16T11:27:02+01:00
 draft: false
 description: "My .ideavimrc setup for using Vim keybindings in Android Studio."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-  - android
-  - kotlin
-  - vim
-  - idea
-  - productivity
+tags: ["android", "kotlin", "vim", "idea", "productivity"]
 ---
 
 I've been using the [IDEA Vim plugin](https://www.jetbrains.com/help/idea/using-product-as-the-vim-editor.html) in [Android Studio](https://developer.android.com/studio) for a while. I only ever learned the basics with [Practical Vim](https://www.goodreads.com/book/show/13607232-practical-vim), but that's been enough.

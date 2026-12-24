@@ -3,14 +3,7 @@ title: "Injection Points"
 date: 2023-06-02T09:12:00+01:00
 draft: false
 description: "Android APIs like AppComponentFactory and FragmentFactory that enable constructor injection for app components."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-- android
-- kotlin
+tags: ["android", "kotlin"]
 ---
 
 Android has made significant progress in becoming a [DI-Friendly Framework](https://blog.ploeh.dk/2014/05/19/di-friendly-framework/). Throughout the years, new APIs like `AppComponentFactory` and `FragmentFactory` have been introduced, allowing apps to incorporate their own custom constructors and facilitating the development of testable code.

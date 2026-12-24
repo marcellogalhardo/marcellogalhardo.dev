@@ -3,15 +3,7 @@ title: "Extension Shadowing for Actual Declarations in KMP"
 date: 2024-11-07T15:49:00+01:00
 draft: false
 description: "How Kotlin 2.1 removes the EXTENSION_SHADOWED_BY_MEMBER warning for expect/actual declarations in KMP."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-  - android
-  - kotlin
-  - kmp
+tags: ["android", "kotlin", "kmp"]
 ---
 
 **Heads-up:** this article assumes familiarity with Kotlin's [extension functions](https://kotlinlang.org/docs/extensions.html) and [expect and actual declarations](https://kotlinlang.org/docs/multiplatform-expect-actual.html) in [Kotlin Multiplatform (KMP)](https://kotlinlang.org/docs/multiplatform.html).

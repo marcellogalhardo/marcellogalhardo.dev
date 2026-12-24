@@ -3,15 +3,7 @@ title: "Naming Factory Methods"
 date: 2020-02-01T09:02:50+01:00
 draft: false
 description: "Naming Kotlin factory and conversion extension functions using conventions from the standard library."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-- android
-- kotlin
-- software-engineering
+tags: ["android", "kotlin", "software-engineering"]
 aliases:
   - /posts/2020/02/01/naming-factory-methods/
 ---

@@ -1,17 +1,9 @@
 ---
 title: "NavigationEvent Info"
-date: 2025-11-01T22:22:22+22:22
+date: 2025-11-01T22:22:22Z
 draft: false
 description: "Using NavigationEventInfo in AndroidX NavigationEvent to inspect and debug back and forward navigation state."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-  - android
-  - kotlin
-  - kmp
+tags: ["android", "kotlin", "kmp"]
 ---
 
 [NavigationEvent](https://developer.android.com/jetpack/androidx/releases/navigationevent) is a Kotlin Multiplatform library for handling system gestures - back and forward - on all platforms. It works on Android, iOS and Desktop with Web support coming next.

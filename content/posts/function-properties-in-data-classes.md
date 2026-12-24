@@ -3,17 +3,9 @@ title: "Function Properties in Data Classes"
 date: 2024-11-29T16:09:00+01:00
 draft: false
 description: "Why putting lambda properties in a Kotlin data class primary constructor breaks equals and hashCode."
-toc: false
 aliases:
   - /posts/function-properties-in-data-classes-are-code-smells/
-images:
-- /logo.png
-categories:
-- software development
-tags:
-  - android
-  - kotlin
-  - kmp
+tags: ["android", "kotlin", "kmp"]
 ---
 
 Putting function properties in the primary constructor of a Kotlin `data class` comes with a subtle tradeoff.

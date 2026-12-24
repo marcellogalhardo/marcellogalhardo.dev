@@ -3,14 +3,7 @@ title: "Humble Views, Proud ViewModels"
 date: 2021-02-01T09:02:50+01:00
 draft: false
 description: "Designing humble Android views and ViewModels tied to LifecycleOwner to keep UI code easy to test."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-- android
-- kotlin
+tags: ["android", "kotlin"]
 aliases:
   - /posts/2021/02/01/humble-views-proud-viewmodels/
 ---

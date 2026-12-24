@@ -3,16 +3,7 @@ title: "No Mocks Allowed"
 date: 2023-06-28T18:34:00+01:00
 draft: false
 description: "Why relying on mocking libraries everywhere creates brittle tests, and how to design testable code with fakes."
-toc: false
-images:
-- /logo.png
-categories:
-- software development
-tags:
-  - android
-  - kotlin
-  - testing
-  - software-engineering
+tags: ["android", "kotlin", "testing", "software-engineering"]
 ---
 
 **Note:** The title is a nod to the Fallout community [No Mutants Allowed](https://www.nma-fallout.com/), not a hard rule against mocks.
