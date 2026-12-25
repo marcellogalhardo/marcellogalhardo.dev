@@ -1,6 +1,6 @@
 ---
 title: "Trampoline Activities"
-date: 2023-03-06T09:02:50+01:00
+date: 2023-03-06T18:05:22Z
 draft: false
 description: "How to build an Android Trampoline Activity using Theme.NoDisplay to route to another activity and finish."
 tags: ["android"]

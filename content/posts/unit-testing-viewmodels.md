@@ -1,6 +1,6 @@
 ---
 title: "Unit Testing ViewModels"
-date: 2025-02-22T22:22:22Z
+date: 2025-02-22T19:14:00Z
 draft: false
 description: "Using ViewModelScenario from lifecycle-viewmodel-testing to test onCleared() and SavedStateHandle restoration."
 tags: ["android", "kotlin", "lifecycle", "testing"]

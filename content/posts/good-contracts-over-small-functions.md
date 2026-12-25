@@ -1,6 +1,6 @@
 ---
 title: "Good Contracts Over Small Functions"
-date: 2026-12-20T00:00:00+00:00
+date: 2026-12-20T10:23:00Z
 draft: true
 description: "Why clear function contracts matter more than splitting code purely to make functions smaller."
 tags: ["software-engineering"]

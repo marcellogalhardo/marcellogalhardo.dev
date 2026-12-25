@@ -1,6 +1,6 @@
 ---
 title: "NavigationEvent Info"
-date: 2025-11-01T22:22:22Z
+date: 2025-11-01T17:38:00Z
 draft: false
 description: "Using NavigationEventInfo in AndroidX NavigationEvent to inspect and debug back and forward navigation state."
 tags: ["android", "kotlin", "kmp"]

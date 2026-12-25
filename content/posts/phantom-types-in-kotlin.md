@@ -1,6 +1,6 @@
 ---
 title: "Phantom Types in Kotlin"
-date: 2026-12-20T00:00:00+00:00
+date: 2026-12-20T13:07:00Z
 draft: true
 description: "Using phantom type parameters with Kotlin value classes for type-safe IDs and compile-time state transitions."
 tags: ["kotlin", "software-engineering"]
