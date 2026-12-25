@@ -119,6 +119,16 @@
             render("");
         }
     });
+
+    document.addEventListener("keydown", function (e) {
+        if (document.activeElement === input) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || (e.target && e.target.isContentEditable)) return;
+        if (e.key.length === 1 && e.key !== " ") {
+            input.focus();
+        }
+    });
 })();
 </script>
 {{- end }}
