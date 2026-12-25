@@ -22,6 +22,7 @@
     var resultsEl = document.getElementById("search-results");
     var statusEl = document.getElementById("search-status");
     var index = [];
+    var selectedIndex = -1;
 
     var params = new URLSearchParams(window.location.search);
     var initialQuery = params.get("q") || "";
@@ -48,7 +49,23 @@
         window.history.replaceState(null, "", url);
     }
 
+    function updateSelection(next) {
+        var links = resultsEl.querySelectorAll(".entry-row a");
+        if (!links.length) {
+            selectedIndex = -1;
+            return;
+        }
+        if (next < 0) next = links.length - 1;
+        if (next >= links.length) next = 0;
+        selectedIndex = next;
+        links.forEach(function (a, i) {
+            a.classList.toggle("is-selected", i === selectedIndex);
+        });
+        links[selectedIndex].scrollIntoView({ block: "nearest" });
+    }
+
     function render(query) {
+        selectedIndex = -1;
         var trimmed = query.trim();
         var terms = trimmed ? trimmed.toLowerCase().split(/\s+/) : [];
         var matches = !terms.length ? index : index.filter(function (item) {
@@ -75,6 +92,32 @@
     input.addEventListener("input", function () {
         syncUrl(input.value);
         render(input.value);
+    });
+
+    input.addEventListener("keydown", function (e) {
+        var links = resultsEl.querySelectorAll(".entry-row a");
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            updateSelection(selectedIndex + 1);
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            updateSelection(selectedIndex <= 0 ? links.length - 1 : selectedIndex - 1);
+        } else if (e.key === "Enter" && links.length) {
+            var target = selectedIndex >= 0 ? links[selectedIndex] : (input.value.trim() ? links[0] : null);
+            if (target) {
+                e.preventDefault();
+                if (target.target === "_blank") {
+                    window.open(target.href, "_blank", "noopener");
+                } else {
+                    window.location.href = target.href;
+                }
+            }
+        } else if (e.key === "Escape" && input.value) {
+            e.preventDefault();
+            input.value = "";
+            syncUrl("");
+            render("");
+        }
     });
 })();
 </script>
