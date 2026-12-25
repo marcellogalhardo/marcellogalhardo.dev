@@ -908,13 +908,13 @@ input:focus-visible {
 }
 
 .archive-count {
-    font-size: 0.76rem;
+    font-size: 0.8rem;
+    font-weight: 400;
     color: var(--ink-muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 1px 7px;
-    border-radius: 6px;
 }
+
+.archive-count::before { content: "("; }
+.archive-count::after { content: ")"; }
 
 /* Search */
 .search-box {
