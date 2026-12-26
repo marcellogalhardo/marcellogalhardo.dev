@@ -418,5 +418,147 @@
         });
     })();
     </script>
+    {{- if .Store.Get "hasMermaid" }}
+    <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    var wraps = Array.prototype.slice.call(document.querySelectorAll("[data-mermaid-wrap]"));
+    var renderSeq = 0;
+
+    function getMermaidConfig() {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        return {
+            startOnLoad: false,
+            securityLevel: "strict",
+            theme: "base",
+            themeVariables: dark ? {
+                darkMode: true,
+                background: "#19191c",
+                primaryColor: "#2a2438",
+                primaryBorderColor: "#d2a8ff",
+                primaryTextColor: "#f2f2f5",
+                secondaryColor: "#232328",
+                tertiaryColor: "#19191c",
+                lineColor: "#9b9ba6",
+                textColor: "#f2f2f5",
+                fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+                fontSize: "14px"
+            } : {
+                darkMode: false,
+                background: "#ffffff",
+                primaryColor: "#f3eefc",
+                primaryBorderColor: "#6639ba",
+                primaryTextColor: "#19191c",
+                secondaryColor: "#f5f5f7",
+                tertiaryColor: "#ffffff",
+                lineColor: "#5c5c66",
+                textColor: "#19191c",
+                fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+                fontSize: "14px"
+            }
+        };
+    }
+
+    async function renderAll() {
+        mermaid.initialize(getMermaidConfig());
+        for (var i = 0; i < wraps.length; i++) {
+            var wrap = wraps[i];
+            var srcEl = wrap.querySelector(".mermaid-source");
+            var stage = wrap.querySelector("[data-mermaid-stage]");
+            if (!srcEl || !stage) continue;
+            try {
+                var id = "mmd-" + (++renderSeq);
+                var out = await mermaid.render(id, srcEl.value.trim());
+                stage.innerHTML = out.svg;
+            } catch (err) {
+                stage.textContent = "Mermaid render error: " + (err && err.message ? err.message : err);
+            }
+        }
+    }
+
+    wraps.forEach(function (wrap) {
+        var viewport = wrap.querySelector("[data-mermaid-viewport]");
+        var stage = wrap.querySelector("[data-mermaid-stage]");
+        var srcEl = wrap.querySelector(".mermaid-source");
+        var state = { x: 0, y: 0, scale: 1 };
+
+        function applyTransform() {
+            stage.style.transform = "translate(" + state.x + "px, " + state.y + "px) scale(" + state.scale + ")";
+        }
+
+        wrap.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-action]");
+            if (!btn) return;
+            var act = btn.getAttribute("data-action");
+            if (act === "zoom-in") {
+                state.scale = Math.min(4, state.scale * 1.2);
+                applyTransform();
+            } else if (act === "zoom-out") {
+                state.scale = Math.max(0.4, state.scale / 1.2);
+                applyTransform();
+            } else if (act === "pan-up") {
+                state.y += 48;
+                applyTransform();
+            } else if (act === "pan-down") {
+                state.y -= 48;
+                applyTransform();
+            } else if (act === "pan-left") {
+                state.x += 48;
+                applyTransform();
+            } else if (act === "pan-right") {
+                state.x -= 48;
+                applyTransform();
+            } else if (act === "reset") {
+                state.x = 0; state.y = 0; state.scale = 1;
+                applyTransform();
+            } else if (act === "expand") {
+                var expanded = wrap.classList.toggle("is-expanded");
+                btn.setAttribute("aria-label", expanded ? "Collapse diagram" : "Expand diagram");
+                btn.title = expanded ? "Collapse" : "Expand";
+            } else if (act === "copy" && srcEl) {
+                navigator.clipboard.writeText(srcEl.value.trim()).then(function () {
+                    btn.classList.add("is-copied");
+                    setTimeout(function () { btn.classList.remove("is-copied"); }, 1400);
+                });
+            }
+        });
+
+        var dragging = false;
+        var startX = 0, startY = 0, origX = 0, origY = 0;
+        viewport.addEventListener("pointerdown", function (e) {
+            if (e.button !== 0) return;
+            dragging = true;
+            startX = e.clientX; startY = e.clientY;
+            origX = state.x; origY = state.y;
+            viewport.classList.add("is-dragging");
+            viewport.setPointerCapture(e.pointerId);
+        });
+        viewport.addEventListener("pointermove", function (e) {
+            if (!dragging) return;
+            state.x = origX + (e.clientX - startX);
+            state.y = origY + (e.clientY - startY);
+            applyTransform();
+        });
+        function stopDrag() {
+            dragging = false;
+            viewport.classList.remove("is-dragging");
+        }
+        viewport.addEventListener("pointerup", stopDrag);
+        viewport.addEventListener("pointercancel", stopDrag);
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        wraps.forEach(function (w) { w.classList.remove("is-expanded"); });
+    });
+
+    new MutationObserver(function () { renderAll(); }).observe(
+        document.documentElement,
+        { attributes: true, attributeFilter: ["data-theme"] }
+    );
+
+    renderAll();
+    </script>
+    {{- end }}
 </body>
 </html>

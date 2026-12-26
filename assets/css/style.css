@@ -1456,6 +1456,107 @@ input:focus-visible {
     }
 }
 
+/* Mermaid diagrams */
+.mermaid-wrap {
+    position: relative;
+    margin: 1.5em 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.mermaid-wrap.is-expanded {
+    position: fixed;
+    inset: 20px;
+    z-index: 60;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.mermaid-viewport {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    padding: 44px 20px 56px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-wrap.is-expanded .mermaid-viewport {
+    flex: 1;
+    height: 100%;
+}
+
+.mermaid-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.mermaid-stage {
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.mermaid-stage svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.mermaid-toolbar-top {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+}
+
+.mermaid-toolbar-bottom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+}
+
+.mermaid-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 28px);
+    grid-template-rows: repeat(3, 28px);
+    gap: 4px;
+}
+
+.mermaid-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.mermaid-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.mermaid-btn.is-copied {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
 @media print {
     .site-header,
     .site-footer,
@@ -1465,7 +1566,9 @@ input:focus-visible {
     .post-follow,
     .post-nav,
     .toc-box,
-    .heading-anchor {
+    .heading-anchor,
+    .mermaid-toolbar-top,
+    .mermaid-toolbar-bottom {
         display: none !important;
     }
 
