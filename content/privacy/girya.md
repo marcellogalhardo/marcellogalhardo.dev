@@ -1,6 +1,10 @@
 ---
 title: "Girya Privacy Policy"
 description: "Privacy policy for Girya (dev.marcellogalhardo.girya), an offline-first kettlebell workout timer and training log."
+app: "Girya"
+package: "dev.marcellogalhardo.girya"
+blurb: "Offline-first kettlebell workout timer and training log. Zero data collection, zero internet permissions."
+storeUrl: "https://play.google.com/store/apps/details?id=dev.marcellogalhardo.girya"
 ---
 
 **Effective:** 2026  

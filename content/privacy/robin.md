@@ -1,6 +1,10 @@
 ---
 title: "Robin Privacy Policy"
 description: "Privacy policy for Robin for Mastodon (dev.marcellogalhardo.robin), a native Material 3 Mastodon client for Android."
+app: "Robin"
+package: "dev.marcellogalhardo.robin"
+blurb: "Native Material 3 Mastodon client for Android. Connects directly to your Mastodon servers with zero tracking."
+storeUrl: "https://play.google.com/store/apps/details?id=dev.marcellogalhardo.robin"
 ---
 
 **Effective:** 2026  

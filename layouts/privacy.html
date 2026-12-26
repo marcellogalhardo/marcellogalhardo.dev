@@ -9,19 +9,25 @@
         </header>
 
         <div class="brand-grid">
+            {{- range .Pages.ByTitle }}
             <article class="brand-card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-                    <strong style="font-size: 1.08rem;">Girya</strong>
-                    <code style="font-size: 0.78rem; color: var(--ink-muted);">dev.marcellogalhardo.girya</code>
+                    <strong style="font-size: 1.08rem;">{{ .Params.app | default .Title }}</strong>
+                    {{- with .Params.package }}
+                    <code style="font-size: 0.78rem; color: var(--ink-muted);">{{ . }}</code>
+                    {{- end }}
                 </div>
                 <p class="brand-desc" style="margin: 0;">
-                    Offline-first kettlebell workout timer and training log. Zero data collection, zero internet permissions.
+                    {{ .Params.blurb | default .Description }}
                 </p>
                 <div class="brand-dl" style="margin-top: 6px;">
-                    <a href="{{ "/privacy/girya/" | relURL }}">Read policy &rarr;</a>
-                    <a href="https://play.google.com/store/apps/details?id=dev.marcellogalhardo.girya" target="_blank" rel="noopener">Google Play &#8599;</a>
+                    <a href="{{ .RelPermalink }}">Read policy &rarr;</a>
+                    {{- with .Params.storeUrl }}
+                    <a href="{{ . }}" target="_blank" rel="noopener">Google Play &#8599;</a>
+                    {{- end }}
                 </div>
             </article>
+            {{- end }}
         </div>
     </div>
 </section>
