@@ -18,9 +18,11 @@ Robin does not collect, transmit, sell, or share any personal information, posts
 
 Robin connects directly over HTTPS to the Mastodon server(s) you choose to sign in to or follow. There are no intermediary servers, ad networks, or tracking SDKs.
 
-## On-Device Storage
+## On-Device Storage & Android Backup
 
 Your OAuth access tokens, preferences, mute filters, blocked accounts, drafts, and cached timeline posts stay strictly on your device. Signing out deletes your account credentials from local storage, and uninstalling the app removes all local data.
+
+If you enable Android Auto Backup on your device, your non-sensitive app preferences, mute filters, followed servers, and drafts may be backed up by Android to your personal Google account. OAuth access tokens and timeline caches are excluded from cloud backup. The developer never has access to your backups.
 
 ## Permissions
 
