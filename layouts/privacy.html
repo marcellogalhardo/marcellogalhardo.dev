@@ -22,6 +22,9 @@
                 </p>
                 <div class="brand-dl" style="margin-top: 6px;">
                     <a href="{{ .RelPermalink }}">Read policy &rarr;</a>
+                    {{- with .Params.safetyUrl }}
+                    <a href="{{ . }}">Child safety &rarr;</a>
+                    {{- end }}
                     {{- with .Params.storeUrl }}
                     <a href="{{ . }}" target="_blank" rel="noopener">Google Play &#8599;</a>
                     {{- end }}
