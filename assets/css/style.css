@@ -816,6 +816,7 @@ input:focus-visible {
 .post-follow-actions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     flex-shrink: 0;
 }
@@ -1226,8 +1227,8 @@ input:focus-visible {
     .theme-toggle { width: 36px; height: 36px; }
     .site-footer { padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); }
     .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-    .footer-links { justify-content: center; gap: 8px 16px; }
-    .footer-links a { min-height: 40px; padding: 4px 2px; }
+    .footer-links { display: block; text-align: center; text-wrap: balance; }
+    .footer-links a { min-height: 40px; padding: 4px 10px; vertical-align: middle; }
 }
 
 @media (max-width: 640px) {
